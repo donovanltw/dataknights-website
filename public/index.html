@@ -53,6 +53,15 @@ details p{margin:12px 0 0}
 .cta{background:var(--navy);color:#fff}
 .cta h2{color:#fff}
 .cta p{color:#d7deea;max-width:620px;margin:0 auto 28px}
+.form{margin-top:32px;display:grid;gap:16px}
+.form .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{display:grid;gap:6px;font-weight:600;color:#e7edf6;font-size:.95rem}
+.form input,.form textarea{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #33456a;background:#16284b;color:#fff}
+.form input:focus,.form textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.form ::placeholder{color:#8696b3}
+.form .btn{justify-self:start;border:0;cursor:pointer;font-size:1rem}
+.form .hp{position:absolute;left:-9999px}
+.status{margin:0;color:#d7deea}
 footer{background:#0a1630;color:#9fb0c8;padding:28px 0;font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:#cfd9e8}
@@ -61,7 +70,7 @@ footer a{color:#cfd9e8}
  .hero-in{grid-template-columns:1fr;min-height:auto}
  .hero .pic{min-height:0;aspect-ratio:16/10}
  .hero .text{padding:40px 24px 24px;justify-self:start}
- .steps,.two{grid-template-columns:1fr}
+ .steps,.two,.form .grid2{grid-template-columns:1fr}
  section{padding:56px 0}
 }
 </style>
@@ -123,16 +132,35 @@ footer a{color:#cfd9e8}
  <details><summary>Will my AI always be right?</summary><p>AI can still make mistakes. Clear labels and current records reduce common sources of confusion. Check important answers against the original report.</p></details>
 </div></section>
 
-<section id="start" class="cta center"><div class="wrap">
- <h2>What's one question you wish your AI could answer?</h2>
- <p>Tell us the question and which AI tool you use. No need to send any business records in your first message.</p>
- <a class="btn" href="mailto:hello@dataknights.my?subject=Get%20started%20with%20DataKnights">Get started free &rarr;</a>
- <p style="margin-top:16px;font-size:.95rem">or email <a href="mailto:hello@dataknights.my" style="color:#fff">hello@dataknights.my</a></p>
+<section id="start" class="cta"><div class="wrap" style="max-width:720px">
+ <h2 class="center">What's one question you wish your AI could answer?</h2>
+ <p class="center">Tell us the question and which AI tool you use. No need to send any business records in your first message.</p>
+ <form id="contact" class="form" action="/api/contact" method="post">
+  <div class="grid2">
+   <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
+   <label>Work email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+   <label>Company<input name="company" maxlength="150" autocomplete="organization"></label>
+   <label>AI tool you use<input name="ai_tool" maxlength="100" placeholder="e.g. ChatGPT, Copilot, Gemini"></label>
+  </div>
+  <label>Your question<textarea name="question" required maxlength="2000" rows="4" placeholder="e.g. How much did customers pay us last month?"></textarea></label>
+  <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+  <button class="btn" type="submit">Get started free &rarr;</button>
+  <p class="status" role="status" aria-live="polite"></p>
+ </form>
 </div></section>
 
 <footer><div class="wrap">
  <span>&copy; 2026 DataKnights &middot; dataknights.my</span>
  <span>Your data stays yours. Never sold or shared.</span>
 </div></footer>
+<script>
+document.getElementById('contact').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,st=f.querySelector('.status'),b=f.querySelector('button');
+ b.disabled=true;st.textContent='Sending...';
+ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f)});
+  if(!r.ok)throw 0;f.reset();st.textContent='Thank you. We got your question and will reply by email.';}
+ catch(_){st.textContent='Sorry, that did not send. Please try again in a minute.';}
+ b.disabled=false;});
+</script>
 </body>
 </html>
