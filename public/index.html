@@ -157,12 +157,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="demo" id="demo"><div class="wrap">
  <div class="intro">
   <h2>Why did your AI give you the wrong sales figure?</h2>
-  <p>Your assistant found a sheet with a column called "Total" and added it up. Some customers haven't paid yet. The maths was right. The answer was wrong.</p>
+  <p>Your assistant found a sheet with a column called “Total” and added it up. One customer hasn't paid yet. The maths was right, but the answer was wrong.</p>
  </div>
 
  <div class="sheet" id="sheet">
   <div class="sheet-top">
-   <div class="q">You asked: <span>"How much did customers pay us last month?"</span></div>
+   <div class="q">You asked: <span>“How much did customers pay us last month?”</span></div>
    <button class="btn ghost" id="toggle" type="button" aria-pressed="false">Clean this sheet</button>
   </div>
   <table>
@@ -182,7 +182,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="answer" aria-live="polite">
    <b id="ans">RM80,000</b><small id="ans-why">Your AI added up every invoice, paid or not.</small>
   </div>
-  <p class="note"><strong>Our note on this sheet:</strong> Each row is one invoice. "Amount invoiced" is what we billed. "Amount received" is what reached the bank. For "how much did we collect", use Amount received.</p>
+  <p class="note"><strong>Our note on this sheet:</strong> Each row is one invoice. “Amount invoiced” is what we billed. “Amount received” is what reached the bank. For questions like “How much did we collect?”, use “Amount received”.</p>
  </div>
  <p class="after">This is what we do across all your records. We give every sheet clear column names and a short note on what it is for, like a well-run library. Then your AI picks the right figure.</p>
 </div></section>
@@ -202,8 +202,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <details><summary>What's the catch with free?</summary><p>There isn't one. We charge nothing to clean, organise and manage your data or to connect it to your AI. Your data is not the payment. We never sell or share it.</p></details>
   <details><summary>Who owns my data?</summary><p>You do. You choose which records to connect. Before we connect anything, we walk you through what your AI tool will be able to see.</p></details>
   <details><summary>What is MCP?</summary><p>MCP stands for Model Context Protocol. Think of it as a standard plug for AI tools. It lets compatible tools ask for information through one connection, and the permissions on that connection decide what they can see.</p></details>
-  <details><summary>Will this work with the AI I already use?</summary><p>Tell us which AI assistant you use and where your records live. We check that they can connect before you start.</p></details>
-  <details><summary>Will my AI always be right?</summary><p>No. AI can still make mistakes. Clear labels and current records remove the most common causes. Check important answers against the original report.</p></details>
+  <details><summary>Will this work with the AI I already use?</summary><p>Tell us which AI assistant you use and where your records live. We check that the two can connect before you start.</p></details>
+  <details><summary>Will my AI always be right?</summary><p>No. AI can still make mistakes. Clear labels and current records remove the most common causes of wrong answers. Check important answers against the original report.</p></details>
  </div>
 </div></section>
 
@@ -242,13 +242,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   btn.textContent=on?'Show the messy sheet':'Clean this sheet';
   h.textContent=on?'Amount invoiced':'Total';
   ans.textContent=on?'RM62,000':'RM80,000';
-  why.textContent=on?'Your AI used Amount received. Acme has not paid yet.':'Your AI added up every invoice, paid or not.';
+  why.textContent=on?'Now your AI uses “Amount received”. Acme hasn’t paid yet.':'Your AI added up every invoice, paid or not.';
  });
  var f=document.getElementById('contact');
  f.addEventListener('submit',function(e){
   e.preventDefault();
   var st=f.querySelector('.status'),b=f.querySelector('button');
-  b.disabled=true;st.textContent='Sending your question...';
+  b.disabled=true;st.textContent='Sending your question…';
   fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){
    if(!r.ok)throw r.status;
    f.reset();st.textContent='Question sent. We will reply by email.';
