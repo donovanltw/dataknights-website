@@ -8,5 +8,10 @@
   // Email Routing destination address.
   "send_email": [{ "name": "SEND_EMAIL" }],
   "vars": { "FROM_EMAIL": "form@dataknights.my" },
-  "keep_vars": true
+  "keep_vars": true,
+  // Branch and pull request previews (wrangler preview) need their own block.
+  "previews": {
+    "vars": { "FROM_EMAIL": "form@dataknights.my" },
+    "send_email": [{ "name": "SEND_EMAIL" }]
+  }
 }
