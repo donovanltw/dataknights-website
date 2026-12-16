@@ -46,7 +46,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .links{display:flex;align-items:center;gap:30px}
 .links a{color:var(--ink);text-decoration:none;font-weight:500}
 .links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
-.links .btn{padding:12px 18px;color:#fff}
+.links .btn{padding:12px 18px;color:#fff;white-space:nowrap}
 
 /* hero */
 .hero{padding:72px 0 88px}
@@ -125,6 +125,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media (max-width:880px){
  .links a:not(.btn){display:none}
+ .links .btn{padding:10px 14px;font-size:15px}
  .hero{padding:44px 0 56px}
  .hero .wrap,.demo .intro,.how .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:32px}
  .demo,.how,.contact{padding:64px 0}
