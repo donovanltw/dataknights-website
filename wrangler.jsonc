@@ -3,9 +3,10 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
-  // TO_EMAIL (where enquiries go) is set in the Cloudflare dashboard, not here,
+  // TO_EMAIL (where enquiries go) is set as a secret in the Cloudflare dashboard, not here,
   // so the address is not in this repository. It must be a verified
   // Email Routing destination address.
   "send_email": [{ "name": "SEND_EMAIL" }],
-  "vars": { "FROM_EMAIL": "form@dataknights.my" }
+  "vars": { "FROM_EMAIL": "form@dataknights.my" },
+  "keep_vars": true
 }
