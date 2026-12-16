@@ -7,9 +7,5 @@
   // so the address is not in this repository. It must be a verified
   // Email Routing destination address.
   "send_email": [{ "name": "SEND_EMAIL" }],
-  "vars": { "FROM_EMAIL": "form@dataknights.my" },
-  "routes": [
-    { "pattern": "dataknights.my", "custom_domain": true },
-    { "pattern": "www.dataknights.my", "custom_domain": true }
-  ]
+  "vars": { "FROM_EMAIL": "form@dataknights.my" }
 }
