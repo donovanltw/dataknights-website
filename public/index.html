@@ -50,12 +50,12 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 
 /* hero */
 .hero{padding:72px 0 88px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
 .hero p.lead{font-size:1.25rem;color:var(--ink-2);margin:28px 0 32px;max-width:34ch}
 .hero .promise{margin-top:22px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
 .hero .promise svg{flex:none}
-.plate{border-radius:10px;overflow:hidden;aspect-ratio:5/4}
-.plate img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.plate{border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#14213d}
+.plate video{display:block;width:100%;height:100%;object-fit:cover}
 
 /* ledger demo */
 .demo{background:var(--ledger);padding:96px 0}
@@ -126,7 +126,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media (max-width:880px){
  .links a:not(.btn){display:none}
  .links .btn{padding:10px 14px;font-size:15px}
- .hero{padding:44px 0 56px}
+ .hero{padding:20px 0 56px}
+ .hero .vid{order:-1;aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
  .hero .wrap,.demo .intro,.how .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:32px}
  .demo,.how,.contact{padding:64px 0}
  .faq{padding-bottom:64px}
@@ -152,7 +153,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <a class="btn" href="#start">Get started for free</a>
   <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d7a6a" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Your data stays yours. We never sell or share it.</p>
  </div>
- <div class="plate"><img src="images/hero.jpg" alt="The DataKnights knight guarding a tidy library of labelled business records" width="1664" height="936"></div>
+ <div class="plate vid"><video id="walk" autoplay muted loop playsinline controls preload="metadata" poster="media/walkthrough-16x9.jpg" width="1280" height="720" aria-label="42-second walkthrough: connect your apps, we clean and score your data, an expert reviews it with you, then your AI gives the right answers.">
+  <source media="(max-width:880px)" src="media/walkthrough-9x16.mp4" type="video/mp4">
+  <source src="media/walkthrough-16x9.mp4" type="video/mp4">
+ </video></div>
 </div></section>
 
 <section class="demo" id="demo"><div class="wrap">
@@ -257,6 +261,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    st.textContent='Your question was not sent. Check your connection and try again, or email hello@dataknights.my.';
   }).then(function(){b.disabled=false;});
  });
+})();
+</script>
+<script>
+(function(){var v=document.getElementById('walk');if(!v)return;
+ if(matchMedia('(max-width:880px)').matches)v.poster='media/walkthrough-9x16.jpg';
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();}
 })();
 </script>
 </body>
