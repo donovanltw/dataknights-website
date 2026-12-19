@@ -93,7 +93,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .proof .src{font-size:.88rem;margin-top:14px}
 .proof .src a{font-weight:500}
 .bars{display:grid;gap:18px;margin:0}
-.bar{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;align-items:center}
+.bar{display:grid;grid-template-columns:200px 1fr;gap:6px 18px;align-items:center}
 .bar dt{font-weight:500}
 .bar dd{margin:0;display:flex;align-items:center;gap:14px}
 .bar .track{flex:1;height:14px;border-radius:7px;background:var(--ledger);overflow:hidden}
@@ -263,13 +263,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section class="proof" aria-labelledby="proof-h"><div class="wrap">
  <div>
-  <h2 id="proof-h">We tested it. Same AI, same 60 questions.</h2>
-  <p>Only the data changed: first the messy files, then the files we cleaned.</p>
-  <p class="src">Simulated test, made-up companies. <a href="case-study">Read the case study</a></p>
+  <h2 id="proof-h">Duplicate customers fool AI. We tested it.</h2>
+  <p>A made-up distributor had 39 customers keyed in twice. We asked 2 AIs the same 20 questions, before and after cleaning.</p>
+  <p class="src">Simulated test, made-up business. <a href="case-study">Read the case study</a></p>
  </div>
  <dl class="bars">
-  <div class="bar"><dt>Messy files</dt><dd><span class="track"><span class="fill" style="width:70%"></span></span><b>70%</b></dd><small>42 of 60 answers right</small></div>
-  <div class="bar good"><dt>Cleaned files</dt><dd><span class="track"><span class="fill" style="width:98%"></span></span><b>98%</b></dd><small>59 of 60 answers right</small></div>
+  <div class="bar"><dt>Basic AI, messy file</dt><dd><span class="track"><span class="fill" style="width:30%"></span></span><b>30%</b></dd><small>6 of 20 answers right</small></div>
+  <div class="bar good"><dt>Basic AI, cleaned file</dt><dd><span class="track"><span class="fill" style="width:80%"></span></span><b>80%</b></dd><small>16 of 20 answers right</small></div>
+  <div class="bar"><dt>Strong AI, messy file</dt><dd><span class="track"><span class="fill" style="width:35%"></span></span><b>35%</b></dd><small>7 of 20 answers right</small></div>
+  <div class="bar good"><dt>Strong AI, cleaned file</dt><dd><span class="track"><span class="fill" style="width:100%"></span></span><b>100%</b></dd><small>20 of 20 answers right</small></div>
  </dl>
 </div></section>
 
