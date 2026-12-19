@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: does clean data make AI answers right? | DataKnights</title>
+<meta name="description" content="A simulated test with 3 made-up Malaysian businesses. The same AI answered 60 questions: 70% right on messy files, 98% right on cleaned files.">
+<meta property="og:title" content="Case study: does clean data make AI answers right?">
+<meta property="og:description" content="Simulated test, made-up companies. Same AI, same 60 questions: 70% right on messy files, 98% on cleaned files.">
+<meta property="og:image" content="https://dataknights.my/images/og.jpg">
+<meta property="og:url" content="https://dataknights.my/case-study">
+<link rel="icon" href="images/favicon.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(fonts/publicsans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(fonts/publicsans-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{
+ --paper:#fff;--ink:#14213d;--ink-2:#46536b;--ledger:#edf1f5;--grid:#d5dde6;
+ --teal:#0d7a6a;--teal-d:#095e52;--marker:#f5c518;--red:#b3261e;
+ --display:"Bricolage",system-ui,sans-serif;--body:"Public Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font:400 1.0625rem/1.65 var(--body);color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;font-optical-sizing:auto;text-wrap:balance}
+::selection{background:var(--marker);color:var(--ink)}
+input,textarea{caret-color:var(--marker)}
+h1{font-size:clamp(2.6rem,6.2vw,4.6rem);font-weight:800;line-height:.98;letter-spacing:-.035em}
+h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:750;line-height:1.05;letter-spacing:-.025em}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+.btn{display:inline-block;font:600 1rem/1 var(--body);background:var(--teal);color:#fff;padding:15px 24px;border-radius:6px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--teal-d)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* header */
+header{border-bottom:1px solid var(--grid)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.3rem/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand img{height:34px;width:auto}
+.links{display:flex;align-items:center;gap:30px}
+.links a{color:var(--ink);text-decoration:none;font-weight:500}
+.links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.links .btn{padding:12px 18px;color:#fff;white-space:nowrap}
+
+/* hero */
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+.hero p.lead{font-size:1.25rem;color:var(--ink-2);margin:28px 0 32px;max-width:34ch}
+.hero .promise{margin-top:22px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+.hero .promise svg{flex:none}
+.plate{border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#14213d}
+.plate video{display:block;width:100%;height:100%;object-fit:cover}
+
+/* test result highlight */
+.proof{padding:0 0 88px}
+.proof .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;border-top:1px solid var(--grid);padding-top:48px}
+.proof h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+.proof p{color:var(--ink-2);margin:14px 0 0}
+.proof .src{font-size:.88rem;margin-top:14px}
+.proof .src a{font-weight:600}
+.bars{display:grid;gap:18px;margin:0}
+.bar{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;align-items:center}
+.bar dt{font-weight:600}
+.bar dd{margin:0;display:flex;align-items:center;gap:14px}
+.bar .track{flex:1;height:14px;border-radius:7px;background:var(--ledger);overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:7px;background:var(--red)}
+.bar.good .fill{background:var(--teal)}
+.bar b{font:800 1.9rem/1 var(--display);letter-spacing:-.02em;min-width:4.2ch;text-align:right;font-variant-numeric:tabular-nums;color:var(--red)}
+.bar.good b{color:var(--teal)}
+.bar small{grid-column:2;color:var(--ink-2);font-size:.9rem}
+
+/* ledger demo */
+.demo{background:var(--ledger);padding:96px 0}
+.demo .intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:40px}
+.demo .intro p{margin:0;color:var(--ink-2)}
+.sheet{background:#fff;border:1px solid var(--grid);border-radius:8px;overflow:hidden}
+.sheet-top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--grid)}
+.q{font-weight:600}
+.q span{font-weight:400;color:var(--ink-2)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 22px;border-bottom:1px solid var(--grid)}
+th{font:600 .9rem/1.2 var(--body);color:var(--ink-2);background:#f7f9fb}
+td.num,th.num{text-align:right}
+.col-new{display:none}
+.unpaid td{transition:background .3s}
+.clean .col-new{display:table-cell}
+.clean .unpaid td{background:#fff6cf}
+.clean .unpaid .num-new{color:var(--ink-2)}
+.answer{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline;padding:22px}
+.answer b{font:800 2.2rem/1 var(--display);letter-spacing:-.02em;color:var(--red)}
+.clean .answer b{color:var(--teal)}
+.answer small{color:var(--ink-2);font-size:.95rem}
+.note{display:none;margin:0 22px 22px;padding:16px 18px;border:1px solid #f0d77a;border-radius:6px;background:#fffbea;font-size:.97rem}
+.clean .note{display:block}
+.demo .after{margin-top:28px;color:var(--ink-2)}
+
+/* how it works */
+.how{padding:104px 0}
+.how .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:72px 1fr;gap:20px;padding:28px 0;border-top:1px solid var(--grid)}
+.steps li:last-child{border-bottom:1px solid var(--grid)}
+.steps li::before{content:counter(s);font:800 3rem/.9 var(--display);color:var(--teal)}
+.steps h3{margin-bottom:6px}
+.steps p{margin:0;color:var(--ink-2)}
+
+/* ai setup (step 2) */
+.setup{background:var(--ink);color:#dfe6f0;padding:104px 0}
+.setup h2{color:#fff;max-width:18ch}
+.setup .top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:44px}
+.setup .top p{margin:0;color:#b9c5d6;font-size:1.125rem}
+.setup .top p b{color:#fff;font-weight:600}
+.setup .plate{box-shadow:0 0 0 1px #2c3d63,0 30px 60px -30px rgba(0,0,0,.6)}
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid #2c3d63}
+.boxes button{font:inherit;text-align:left;align-content:start;background:transparent;color:#9fb0c8;border:0;border-bottom:3px solid transparent;padding:20px 18px 18px 0;cursor:pointer;display:grid;gap:4px;transition:color .2s,border-color .2s}
+.boxes button b{font:700 1.15rem/1.2 var(--display);color:inherit}
+.boxes button span{font-size:.9rem}
+.boxes button:hover{color:#fff}
+.boxes button[aria-selected=true]{color:#fff;border-bottom-color:var(--marker)}
+.box-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding:36px 0 8px;align-items:start}
+.box-panel[hidden]{display:none}
+.box-panel p{color:#dfe6f0;font-size:1.125rem;margin:0}
+.box-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.box-panel li{background:#1c2b4c;border:1px solid #2c3d63;border-radius:6px;padding:12px 16px;color:#fff;font-size:.98rem}
+.box-panel li em{font-style:normal;color:var(--marker);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.box-panel:not([hidden]){animation:rise .4s cubic-bezier(.16,1,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+.setup .foot{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:44px;padding-top:32px;border-top:1px solid #2c3d63}
+.setup .foot .btn{background:var(--marker);color:var(--ink)}
+.setup .foot .btn:hover{background:#ffd84a}
+.setup .foot p{margin:0;color:#b9c5d6;font-size:.95rem;max-width:56ch}
+.setup .tech{margin-top:20px;font-size:.88rem;color:#8393ad;max-width:80ch}
+
+/* faq */
+.faq{padding:104px 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-top:1px solid var(--grid);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--grid)}
+summary{font:700 1.15rem/1.3 var(--display);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:500;color:var(--teal);font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:12px 0 0;color:var(--ink-2)}
+
+/* contact */
+.contact{background:var(--ink);color:#dfe6f0;padding:96px 0}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.contact h2{color:#fff}
+.contact p{color:#b9c5d6}
+.form{display:grid;gap:18px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form label{display:grid;gap:7px;align-content:start;font-weight:600;color:#fff;font-size:.95rem}
+.form .opt{font-weight:400;color:#9fb0c8}
+.form .lt{display:block}
+.form input,.form textarea{font:inherit;font-weight:400;padding:13px 14px;border-radius:6px;border:1px solid #3a4a6b;background:#1c2b4c;color:#fff}
+.form input::placeholder,.form textarea::placeholder{color:#8393ad}
+.form .btn{justify-self:start;background:var(--marker);color:var(--ink)}
+.form .btn:hover{background:#ffd84a}
+.form .btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.status{margin:0;min-height:1.6em;color:#fff}
+
+footer{padding:28px 0;font-size:.92rem;color:var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:880px){
+ .links a:not(.btn){display:none}
+ .links .btn{padding:10px 14px;font-size:15px}
+ .hero{padding:20px 0 56px}
+ .hero .vid{order:-1;aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
+ .setup .top,.box-panel{grid-template-columns:1fr;gap:24px}
+ .setup{padding:64px 0}
+ .boxes{grid-template-columns:1fr 1fr}
+ .boxes button{padding:14px 10px 12px 0}
+ .setup .vid{aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
+ .proof{padding-bottom:56px}
+ .proof .wrap{grid-template-columns:1fr;gap:28px;padding-top:36px}
+ .bar{grid-template-columns:1fr}
+ .bar small{grid-column:1}
+ .bar b{font-size:1.6rem}
+ .hero .wrap,.demo .intro,.how .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:32px}
+ .demo,.how,.contact{padding:64px 0}
+ .faq{padding:64px 0}
+ th,td{padding:10px 12px;font-size:.92rem}
+ .hide-sm{display:none}
+ .clean .hide-sm{display:none}
+ .steps li{grid-template-columns:52px 1fr}
+ .answer{grid-template-columns:1fr;gap:6px}
+ .steps li::before{font-size:2.3rem}
+}
+</style>
+<style>
+.cs-hero{padding:72px 0 56px}
+.cs-hero h1{font-size:clamp(2.3rem,5vw,3.8rem);max-width:16ch}
+.cs-hero .lead{font-size:1.2rem;color:var(--ink-2);margin:24px 0 0;max-width:58ch}
+.label{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:10px 14px;border:1px solid #f0d77a;background:#fffbea;border-radius:6px;font-size:.95rem}
+.cs{padding:56px 0;border-top:1px solid var(--grid)}
+.cs .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.cs .wrap>*{min-width:0}
+.cs h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.cs p,.cs li{color:var(--ink-2)}
+.cs ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.cs ul b{color:var(--ink)}
+.tbl{border:1px solid var(--grid);border-radius:8px;overflow:auto}
+.tbl table{min-width:560px}
+.tbl .num{white-space:nowrap}
+.tbl td b{font-weight:700;color:var(--ink)}
+.tbl tfoot td{font-weight:700;background:#f7f9fb;border-bottom:0}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--grid);border-radius:8px;overflow:hidden;margin:20px 0}
+.big div{padding:20px 22px}
+.big div+div{border-left:1px solid var(--grid)}
+.big small{display:block;color:var(--ink-2);font-size:.9rem}
+.big b{font:800 1.9rem/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big .bad b{color:var(--red)}
+.big .ok b{color:var(--teal)}
+@media (max-width:880px){.cs .wrap{grid-template-columns:1fr;gap:20px}.cs-hero{padding:40px 0 32px}.cs{padding:44px 0}.big{grid-template-columns:1fr}.big div+div{border-left:0;border-top:1px solid var(--grid)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+ <a class="brand" href="/"><img src="images/shield.png" alt="">DataKnights</a>
+ <div class="links"><a href="/#how">How it works</a><a href="/#ai-setup">AI setup</a><a href="case-study" aria-current="page">Case study</a><a class="btn" href="/#start">Get started for free</a></div>
+</nav></div></header>
+
+<main>
+<section class="cs-hero"><div class="wrap">
+ <h1>Does clean data make AI answers right? We tested it.</h1>
+ <p class="lead">We asked the same AI the same 60 business questions twice: first on messy files, then on the same files after our clean-up. On messy files it got 42 right (70%). On cleaned files it got 59 right (98%).</p>
+ <p class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>Simulated test, made-up companies. These are not our clients.</p>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <div><h2>How we tested</h2></div>
+ <div>
+  <p>We made 3 sample Malaysian businesses and gave their files the mess that real exports have: the same customer keyed in twice, “Sdn Bhd” written 5 ways, phone numbers in 6 styles, and prices like “RM 1,250.00” and “12,50”.</p>
+  <ul>
+   <li><b>Maju Jaya Hardware Supply</b>, a distributor: customer list from AutoCount</li>
+   <li><b>Rumah Batik Online</b>, an online seller: customer export from Shopify</li>
+   <li><b>Perkasa Plastik Industries</b>, a manufacturer: stock and price list in Excel</li>
+  </ul>
+  <p style="margin-top:1em">We wrote 20 questions per business with known true answers, like “What is the total credit limit we give our customers?” Then we cleaned each file with our cleaning kit and asked the same AI the same questions again.</p>
+ </div>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <div><h2>Results</h2></div>
+ <div>
+  <div class="tbl"><table>
+   <thead><tr><th>Business (made up)</th><th class="num">AI right, messy</th><th class="num">AI right, cleaned</th><th class="num">Duplicate rows</th></tr></thead>
+   <tbody>
+    <tr><td>Hardware distributor</td><td class="num">7 / 20</td><td class="num"><b>20 / 20</b></td><td class="num">13.9% to 0%</td></tr>
+    <tr><td>Online batik shop</td><td class="num">19 / 20</td><td class="num"><b>19 / 20</b></td><td class="num">13.6% to 0%</td></tr>
+    <tr><td>Plastics manufacturer</td><td class="num">16 / 20</td><td class="num"><b>20 / 20</b></td><td class="num">15.2% to 0%</td></tr>
+   </tbody>
+   <tfoot><tr><td>Total</td><td class="num">42 / 60 (70%)</td><td class="num">59 / 60 (98%)</td><td class="num"></td></tr></tfoot>
+  </table></div>
+ </div>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <div><h2>The RM158,000 mistake</h2></div>
+ <div>
+  <p>We asked: “What is the total credit limit we give our customers?”</p>
+  <div class="big">
+   <div class="bad"><small>AI on the messy file</small><b>RM7,445,000</b></div>
+   <div class="ok"><small>True answer, and AI on the cleaned file</small><b>RM7,287,000</b></div>
+  </div>
+  <p>That is RM158,000 of credit that does not exist. The cause: 39 customers were keyed in twice under new account codes, like “PERDANA BUILDING MATERIALS SDN. BHD.” and “PERDANA BUILDING MATERIALS S/B”. The same duplicates made the AI count 245 customers instead of 240.</p>
+ </div>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <div><h2>What we fixed</h2></div>
+ <div>
+  <ul>
+   <li>Duplicate rows: about 14% of rows, now 0%</li>
+   <li>Phone numbers in one format: 30%, now 100%</li>
+   <li>State names in one form (“P.Pinang”, “PG”, “Pulau Pinang” are all Penang): 60%, now 100%</li>
+   <li>Values in a standard format across all 3 files: about 68%, now about 99%</li>
+  </ul>
+  <p style="margin-top:1em">We deleted nothing without a record. Every change is listed for the business to check.</p>
+ </div>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <div><h2>What this test does not show</h2></div>
+ <div>
+  <ul>
+   <li>The companies and data are made up. Real files can be messier, or cleaner.</li>
+   <li>We used one strong AI that can run code, once per file. A simpler AI chat tool may do worse on messy files. We have not measured that yet.</li>
+   <li>On the online shop the score did not change (19 of 20). The AI tidied some of that mess itself, and one wrong answer came from a phone number that was never recorded. Cleaning cannot add missing data.</li>
+   <li>This test caught a bug in our own cleaning: one merged shop account kept only part of its spending. We fixed it the same day. This is why we test every clean-up against real questions.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="contact"><div class="wrap">
+ <div><h2>How many of your customers are in your system twice?</h2></div>
+ <div>
+  <p>Free data cleaning for a limited number of companies, until 31 March 2027. Send us one question you wish your AI could answer.</p>
+  <a class="btn" style="background:var(--marker);color:var(--ink)" href="/#start">Get started for free</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>&copy; 2026 DataKnights, dataknights.my</span>
+ <span>Your data stays yours. We use it only to clean it for you, we never sell or share it, and we delete our copies when you ask.</span>
+</div></footer>
+</body>
+</html>
