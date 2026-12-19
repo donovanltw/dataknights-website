@@ -231,74 +231,72 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <main>
 <section class="cs-hero"><div class="wrap">
- <h1>Does clean data make AI answers right? We tested it.</h1>
- <p class="lead">We asked the same AI the same 60 business questions twice: first on messy files, then on the same files after our clean-up. On messy files it got 42 right (70%). On cleaned files it got 59 right (98%).</p>
- <p class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>Simulated test, made-up companies. These are not our clients.</p>
+ <h1>What happens when AI reads messy business files?</h1>
+ <p class="lead">We made up 3 Malaysian businesses. We messed up their files the way real exports look. We asked AI 20 questions about each business. Then we cleaned the files and asked the same questions again.</p>
+ <p class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>A test with made-up businesses. The results are real, but these are not our clients.</p>
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>How we tested</h2></div>
+ <h2>The short answer</h2>
+ <ul>
+  <li><b>When the same customer is in your list twice, AI counts them twice.</b> After cleaning, both AIs counted customers correctly.</li>
+  <li><b>AI sometimes tidies small mess by itself, but you cannot count on it.</b> In our test it managed on 2 businesses and failed badly on the third.</li>
+  <li><b>Cleaning cannot add what was never recorded.</b> A missing phone number stays missing.</li>
+ </ul>
+</div></section>
+
+<section class="cs"><div class="wrap">
  <div>
-  <p>We made 3 sample Malaysian businesses and gave their files the mess that real exports have: the same customer keyed in twice, “Sdn Bhd” written 5 ways, phone numbers in 6 styles, and prices like “RM 1,250.00” and “12,50”.</p>
-  <ul>
-   <li><b>Maju Jaya Hardware Supply</b>, a distributor: customer list from AutoCount</li>
-   <li><b>Rumah Batik Online</b>, an online seller: customer export from Shopify</li>
-   <li><b>Perkasa Plastik Industries</b>, a manufacturer: stock and price list in Excel</li>
-  </ul>
-  <p style="margin-top:1em">We wrote 20 questions per business with known true answers, like “What is the total credit limit we give our customers?” Then we cleaned each file with our cleaning kit and asked the same AI the same questions again.</p>
+  <h2>The clearest example</h2>
+  <p>A made-up hardware distributor. Its customer list came from AutoCount.</p>
  </div>
-</div></section>
-
-<section class="cs"><div class="wrap">
- <div><h2>Results</h2></div>
  <div>
+  <p>The same customer was keyed in twice, under two account codes. AI sees two customers, and counts the RM 100,000 twice:</p>
   <div class="tbl"><table>
-   <thead><tr><th>Business (made up)</th><th class="num">AI right, messy</th><th class="num">AI right, cleaned</th><th class="num">Duplicate rows</th></tr></thead>
+   <thead><tr><th>Account</th><th>Customer name</th><th class="num">Credit limit</th></tr></thead>
    <tbody>
-    <tr><td>Hardware distributor</td><td class="num">7 / 20</td><td class="num"><b>20 / 20</b></td><td class="num">13.9% to 0%</td></tr>
-    <tr><td>Online batik shop</td><td class="num">19 / 20</td><td class="num"><b>19 / 20</b></td><td class="num">13.6% to 0%</td></tr>
-    <tr><td>Plastics manufacturer</td><td class="num">16 / 20</td><td class="num"><b>20 / 20</b></td><td class="num">15.2% to 0%</td></tr>
+    <tr><td>300-D160</td><td>Delta Interior Sdn Bhd</td><td class="num">RM 100,000</td></tr>
+    <tr><td>300-D529</td><td>Delta Interior S/B</td><td class="num">RM 100,000</td></tr>
    </tbody>
-   <tfoot><tr><td>Total</td><td class="num">42 / 60 (70%)</td><td class="num">59 / 60 (98%)</td><td class="num"></td></tr></tfoot>
   </table></div>
- </div>
-</div></section>
-
-<section class="cs"><div class="wrap">
- <div><h2>The RM158,000 mistake</h2></div>
- <div>
-  <p>We asked: “What is the total credit limit we give our customers?”</p>
+  <p>39 customers were in the list twice like this. So when we asked "What is our total credit limit?":</p>
   <div class="big">
    <div class="bad"><small>AI on the messy file</small><b>RM7,445,000</b></div>
-   <div class="ok"><small>True answer, and AI on the cleaned file</small><b>RM7,287,000</b></div>
+   <div class="ok"><small>AI on the cleaned file (the true answer)</small><b>RM7,287,000</b></div>
   </div>
-  <p>That is RM158,000 of credit that does not exist. The cause: 39 customers were keyed in twice under new account codes, like “PERDANA BUILDING MATERIALS SDN. BHD.” and “PERDANA BUILDING MATERIALS S/B”. The same duplicates made the AI count 245 customers instead of 240.</p>
+  <p>On the messy file, AI added RM158,000 of credit that does not exist. Out of 20 questions, the basic AI got 6 right on the messy file and 16 right on the cleaned file. The strong AI got 7 right, then 20.</p>
  </div>
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>What we fixed</h2></div>
  <div>
-  <ul>
-   <li>Duplicate rows: about 14% of rows, now 0%</li>
-   <li>Phone numbers in one format: 30%, now 100%</li>
-   <li>State names in one form (“P.Pinang”, “PG”, “Pulau Pinang” are all Penang): 60%, now 100%</li>
-   <li>Values in a standard format across all 3 files: about 68%, now about 99%</li>
+  <h2>All 3 businesses</h2>
+  <p>Correct answers out of 20, before and after cleaning.</p>
+ </div>
+ <div>
+  <div class="tbl"><table>
+   <thead><tr><th>Business (made up)</th><th class="num">Basic AI</th><th class="num">Strong AI</th></tr></thead>
+   <tbody>
+    <tr><td>Hardware distributor</td><td class="num">6 → <b>16</b></td><td class="num">7 → <b>20</b></td></tr>
+    <tr><td>Online batik shop</td><td class="num">18 → <b>18</b></td><td class="num">19 → <b>19</b></td></tr>
+    <tr><td>Plastics manufacturer</td><td class="num">20 → <b>14</b></td><td class="num">16 → <b>20</b></td></tr>
+   </tbody>
+  </table></div>
+  <ul style="margin-top:20px">
+   <li><b>Distributor:</b> duplicate customers. Cleaning helped both AIs the most here.</li>
+   <li><b>Online shop:</b> no change. Both AIs spotted repeat customers by their email.</li>
+   <li><b>Manufacturer:</b> the basic AI did worse after cleaning. Our file kept "Rubbish Bags" and "Garbage Bags" as two groups, because we do not guess what a business means. The basic AI then counted them apart. So before we hand over a file, we ask the business to confirm names like these.</li>
   </ul>
-  <p style="margin-top:1em">We deleted nothing without a record. Every change is listed for the business to check.</p>
  </div>
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>What this test does not show</h2></div>
- <div>
-  <ul>
-   <li>The companies and data are made up. Real files can be messier, or cleaner.</li>
-   <li>We used one strong AI that can run code, once per file. A simpler AI chat tool may do worse on messy files. We have not measured that yet.</li>
-   <li>On the online shop the score did not change (19 of 20). The AI tidied some of that mess itself, and one wrong answer came from a phone number that was never recorded. Cleaning cannot add missing data.</li>
-   <li>This test caught a bug in our own cleaning: one merged shop account kept only part of its spending. We fixed it the same day. This is why we test every clean-up against real questions.</li>
-  </ul>
- </div>
+ <h2>Please read this test with care</h2>
+ <ul>
+  <li>The businesses and their data are made up. Real files can be messier, or cleaner.</li>
+  <li>We used 2 AI models: a basic one that reads the file with no calculator, and a strong one that can run calculations. Each one answered once per file.</li>
+  <li>20 questions per business is a small test. We will repeat it with other AI tools and publish what we find.</li>
+ </ul>
 </div></section>
 
 <section class="contact"><div class="wrap">
