@@ -62,6 +62,24 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .plate{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
 .plate video{display:block;width:100%;height:100%;object-fit:cover}
 
+/* test result highlight */
+.proof{padding:0 0 88px}
+.proof .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;border-top:1px solid var(--grid);padding-top:48px}
+.proof h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+.proof p{color:var(--ink-2);margin:14px 0 0}
+.proof .src{font-size:.88rem;margin-top:14px}
+.proof .src a{font-weight:500}
+.bars{display:grid;gap:18px;margin:0}
+.bar{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;align-items:center}
+.bar dt{font-weight:500}
+.bar dd{margin:0;display:flex;align-items:center;gap:14px}
+.bar .track{flex:1;height:14px;border-radius:7px;background:var(--ledger);overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:7px;background:var(--red)}
+.bar.good .fill{background:var(--grad)}
+.bar b{font:300 2.1rem/1 var(--display);letter-spacing:-.02em;min-width:4.2ch;text-align:right;font-variant-numeric:tabular-nums;color:var(--red)}
+.bar.good b{color:var(--teal)}
+.bar small{grid-column:2;color:var(--ink-2);font-size:.9rem}
+
 /* ledger demo */
 .demo{background:var(--ledger);padding:120px 0}
 .demo .intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:40px}
@@ -166,6 +184,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .boxes{grid-template-columns:1fr 1fr}
  .boxes button{padding:14px 10px 12px 0}
  .setup .vid{aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
+ .proof{padding-bottom:56px}
+ .proof .wrap{grid-template-columns:1fr;gap:28px;padding-top:36px}
+ .bar{grid-template-columns:1fr}
+ .bar small{grid-column:1}
+ .bar b{font-size:1.6rem}
  .hero .wrap,.demo .intro,.how .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:32px}
  .demo,.how,.contact{padding:72px 0}
  .faq{padding:72px 0}
@@ -181,7 +204,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 <header><div class="wrap"><nav>
  <a class="brand" href="#" aria-label="DataKnights home"><img src="images/shield.png" alt=""><span>data<b class="grad">knights</b></span></a>
- <div class="links"><a href="#how">How it works</a><a href="#ai-setup">AI setup</a><a href="#faq">Questions</a><a class="btn" href="#start">Get started for free</a></div>
+ <div class="links"><a href="#how">How it works</a><a href="#ai-setup">AI setup</a><a href="case-study">Case study</a><a href="#faq">Questions</a><a class="btn" href="#start">Get started for free</a></div>
 </nav></div></header>
 
 <main>
@@ -196,6 +219,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <source media="(max-width:880px)" src="media/walkthrough-9x16.mp4" type="video/mp4">
   <source src="media/walkthrough-16x9.mp4" type="video/mp4">
  </video></div>
+</div></section>
+
+<section class="proof" aria-labelledby="proof-h"><div class="wrap">
+ <div>
+  <h2 id="proof-h">We tested it. Same AI, same 60 questions.</h2>
+  <p>Only the data changed: first the messy files, then the files we cleaned.</p>
+  <p class="src">Simulated test, made-up companies. <a href="case-study">Read the case study</a></p>
+ </div>
+ <dl class="bars">
+  <div class="bar"><dt>Messy files</dt><dd><span class="track"><span class="fill" style="width:70%"></span></span><b>70%</b></dd><small>42 of 60 answers right</small></div>
+  <div class="bar good"><dt>Cleaned files</dt><dd><span class="track"><span class="fill" style="width:98%"></span></span><b>98%</b></dd><small>59 of 60 answers right</small></div>
+ </dl>
 </div></section>
 
 <section class="demo" id="demo"><div class="wrap">
