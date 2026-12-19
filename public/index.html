@@ -102,7 +102,7 @@ td.num,th.num{text-align:right}
 .setup .top p b{color:#fff;font-weight:600}
 .setup .plate{box-shadow:0 0 0 1px #2c3d63,0 30px 60px -30px rgba(0,0,0,.6)}
 .boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid #2c3d63}
-.boxes button{font:inherit;text-align:left;background:transparent;color:#9fb0c8;border:0;border-bottom:3px solid transparent;padding:20px 18px 18px 0;cursor:pointer;display:grid;gap:4px;transition:color .2s,border-color .2s}
+.boxes button{font:inherit;text-align:left;align-content:start;background:transparent;color:#9fb0c8;border:0;border-bottom:3px solid transparent;padding:20px 18px 18px 0;cursor:pointer;display:grid;gap:4px;transition:color .2s,border-color .2s}
 .boxes button b{font:700 1.15rem/1.2 var(--display);color:inherit}
 .boxes button span{font-size:.9rem}
 .boxes button:hover{color:#fff}
@@ -121,7 +121,7 @@ td.num,th.num{text-align:right}
 .setup .tech{margin-top:20px;font-size:.88rem;color:#8393ad;max-width:80ch}
 
 /* faq */
-.faq{padding:0 0 104px}
+.faq{padding:104px 0}
 .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
 details{border-top:1px solid var(--grid);padding:20px 0}
 details:last-child{border-bottom:1px solid var(--grid)}
@@ -138,8 +138,9 @@ details p{margin:12px 0 0;color:var(--ink-2)}
 .contact p{color:#b9c5d6}
 .form{display:grid;gap:18px}
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.form label{display:grid;gap:7px;font-weight:600;color:#fff;font-size:.95rem}
+.form label{display:grid;gap:7px;align-content:start;font-weight:600;color:#fff;font-size:.95rem}
 .form .opt{font-weight:400;color:#9fb0c8}
+.form .lt{display:block}
 .form input,.form textarea{font:inherit;font-weight:400;padding:13px 14px;border-radius:6px;border:1px solid #3a4a6b;background:#1c2b4c;color:#fff}
 .form input::placeholder,.form textarea::placeholder{color:#8393ad}
 .form .btn{justify-self:start;background:var(--marker);color:var(--ink)}
@@ -163,11 +164,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .setup .vid{aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
  .hero .wrap,.demo .intro,.how .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:32px}
  .demo,.how,.contact{padding:64px 0}
- .faq{padding-bottom:64px}
+ .faq{padding:64px 0}
  th,td{padding:10px 12px;font-size:.92rem}
  .hide-sm{display:none}
  .clean .hide-sm{display:none}
  .steps li{grid-template-columns:52px 1fr}
+ .answer{grid-template-columns:1fr;gap:6px}
  .steps li::before{font-size:2.3rem}
 }
 </style>
@@ -295,8 +297,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="two">
    <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
    <label>Work email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-   <label>Company <span class="opt">(optional)</span><input name="company" maxlength="150" autocomplete="organization"></label>
-   <label>AI tool you use <span class="opt">(optional)</span><input name="ai_tool" maxlength="100" placeholder="ChatGPT, Copilot, Gemini"></label>
+   <label><span class="lt">Company <span class="opt">(optional)</span></span><input name="company" maxlength="150" autocomplete="organization"></label>
+   <label><span class="lt">AI tool you use <span class="opt">(optional)</span></span><input name="ai_tool" maxlength="100" placeholder="ChatGPT, Copilot, Gemini"></label>
   </div>
   <label>Your question<textarea name="question" required maxlength="2000" rows="4" placeholder="How much did customers pay us last month?"></textarea></label>
   <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
