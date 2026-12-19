@@ -28,7 +28,9 @@ img{max-width:100%;display:block}
 a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--marker);outline-offset:2px}
 .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;font-optical-sizing:auto}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;font-optical-sizing:auto;text-wrap:balance}
+::selection{background:var(--marker);color:var(--ink)}
+input,textarea{caret-color:var(--marker)}
 h1{font-size:clamp(2.6rem,6.2vw,4.6rem);font-weight:800;line-height:.98;letter-spacing:-.035em}
 h2{font-size:clamp(1.9rem,3.6vw,2.75rem);font-weight:750;line-height:1.05;letter-spacing:-.025em}
 h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
@@ -78,7 +80,7 @@ td.num,th.num{text-align:right}
 .answer b{font:800 2.2rem/1 var(--display);letter-spacing:-.02em;color:var(--red)}
 .clean .answer b{color:var(--teal)}
 .answer small{color:var(--ink-2);font-size:.95rem}
-.note{display:none;margin:0 22px 22px;padding:16px 18px;border-left:4px solid var(--marker);background:#fffbea;font-size:.97rem}
+.note{display:none;margin:0 22px 22px;padding:16px 18px;border:1px solid #f0d77a;border-radius:6px;background:#fffbea;font-size:.97rem}
 .clean .note{display:block}
 .demo .after{margin-top:28px;color:var(--ink-2)}
 
@@ -91,6 +93,32 @@ td.num,th.num{text-align:right}
 .steps li::before{content:counter(s);font:800 3rem/.9 var(--display);color:var(--teal)}
 .steps h3{margin-bottom:6px}
 .steps p{margin:0;color:var(--ink-2)}
+
+/* ai setup (step 2) */
+.setup{background:var(--ink);color:#dfe6f0;padding:104px 0}
+.setup h2{color:#fff;max-width:18ch}
+.setup .top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:44px}
+.setup .top p{margin:0;color:#b9c5d6;font-size:1.125rem}
+.setup .top p b{color:#fff;font-weight:600}
+.setup .plate{box-shadow:0 0 0 1px #2c3d63,0 30px 60px -30px rgba(0,0,0,.6)}
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid #2c3d63}
+.boxes button{font:inherit;text-align:left;background:transparent;color:#9fb0c8;border:0;border-bottom:3px solid transparent;padding:20px 18px 18px 0;cursor:pointer;display:grid;gap:4px;transition:color .2s,border-color .2s}
+.boxes button b{font:700 1.15rem/1.2 var(--display);color:inherit}
+.boxes button span{font-size:.9rem}
+.boxes button:hover{color:#fff}
+.boxes button[aria-selected=true]{color:#fff;border-bottom-color:var(--marker)}
+.box-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding:36px 0 8px;align-items:start}
+.box-panel[hidden]{display:none}
+.box-panel p{color:#dfe6f0;font-size:1.125rem;margin:0}
+.box-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.box-panel li{background:#1c2b4c;border:1px solid #2c3d63;border-radius:6px;padding:12px 16px;color:#fff;font-size:.98rem}
+.box-panel li em{font-style:normal;color:var(--marker);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.box-panel:not([hidden]){animation:rise .4s cubic-bezier(.16,1,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+.setup .foot{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:44px;padding-top:32px;border-top:1px solid #2c3d63}
+.setup .foot .btn{background:var(--marker);color:var(--ink)}
+.setup .foot .btn:hover{background:#ffd84a}
+.setup .foot p{margin:0;color:#b9c5d6;font-size:.95rem;max-width:56ch}
+.setup .tech{margin-top:20px;font-size:.88rem;color:#8393ad;max-width:80ch}
 
 /* faq */
 .faq{padding:0 0 104px}
@@ -128,6 +156,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .links .btn{padding:10px 14px;font-size:15px}
  .hero{padding:20px 0 56px}
  .hero .vid{order:-1;aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
+ .setup .top,.box-panel{grid-template-columns:1fr;gap:24px}
+ .setup{padding:64px 0}
+ .boxes{grid-template-columns:1fr 1fr}
+ .boxes button{padding:14px 10px 12px 0}
+ .setup .vid{aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
  .hero .wrap,.demo .intro,.how .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:32px}
  .demo,.how,.contact{padding:64px 0}
  .faq{padding-bottom:64px}
@@ -142,7 +175,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 <header><div class="wrap"><nav>
  <a class="brand" href="#"><img src="images/shield.png" alt="">DataKnights</a>
- <div class="links"><a href="#how">How it works</a><a href="#faq">Questions</a><a class="btn" href="#start">Get started for free</a></div>
+ <div class="links"><a href="#how">How it works</a><a href="#ai-setup">AI setup</a><a href="#faq">Questions</a><a class="btn" href="#start">Get started for free</a></div>
 </nav></div></header>
 
 <main>
@@ -193,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 
 <section class="how" id="how"><div class="wrap">
- <div><h2>How it works</h2></div>
+ <div><h2>How the free clean-up works</h2></div>
  <ol class="steps">
   <li><div><h3>Connect your data</h3><p>You choose which records to share. We help you connect them to our MCP server, a secure link between your records and your AI assistant.</p></div></li>
   <li><div><h3>We clean and label it</h3><p>We remove duplicates, flag old figures and write a plain note for every file and column, so anyone, or any AI, can tell what it means.</p></div></li>
@@ -201,10 +234,51 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  </ol>
 </div></section>
 
+<section class="setup" id="ai-setup"><div class="wrap">
+ <div class="top">
+  <h2>Step 2: Make your AI work like your best staff.</h2>
+  <p>Clean data is the start. Your AI still needs to know your words, your rules and the jobs you want it to do. <b>After your data is connected, we set this up for you.</b></p>
+ </div>
+ <div class="plate vid"><video id="setupvid" muted loop playsinline controls preload="none" poster="media/ai-setup-16x9.jpg" width="1280" height="720" aria-label="43-second walkthrough of AI setup: we teach your AI your business words, set its rules, choose its daily jobs and test it with you before it goes live.">
+  <source media="(max-width:880px)" src="media/ai-setup-9x16.mp4" type="video/mp4">
+  <source src="media/ai-setup-16x9.mp4" type="video/mp4">
+ </video></div>
+
+ <div class="boxes" role="tablist" aria-label="What we set up">
+  <button role="tab" id="tab-words" aria-controls="p-words" aria-selected="true"><b>Your words</b><span>What your terms mean</span></button>
+  <button role="tab" id="tab-rules" aria-controls="p-rules" aria-selected="false" tabindex="-1"><b>Your rules</b><span>What it must never do</span></button>
+  <button role="tab" id="tab-jobs" aria-controls="p-jobs" aria-selected="false" tabindex="-1"><b>Daily jobs</b><span>The work it does for you</span></button>
+  <button role="tab" id="tab-test" aria-controls="p-test" aria-selected="false" tabindex="-1"><b>Test with you</b><span>Before it goes live</span></button>
+ </div>
+ <div class="box-panel" role="tabpanel" id="p-words" aria-labelledby="tab-words">
+  <p>Your team says “debtor”, “GP” or “trade price” without thinking. Your AI does not know what these words mean in your business. We find them in your data and write down what each one means. You confirm each one.</p>
+  <ul><li><em>Debtor</em>: a customer who still owes us money</li><li><em>GP</em>: sales minus the cost of the goods sold</li><li><em>Trade price</em>: price for registered dealers, 10 units or more</li></ul>
+ </div>
+ <div class="box-panel" role="tabpanel" id="p-rules" aria-labelledby="tab-rules" hidden>
+  <p>These are the rules you would give a new staff member on day one. We write them down in plain words, and the AI checks them before every answer.</p>
+  <ul><li>Quote only items that are in stock</li><li>Never show cost price to customers</li><li>Discounts above 10% need a manager's OK</li></ul>
+ </div>
+ <div class="box-panel" role="tabpanel" id="p-jobs" aria-labelledby="tab-jobs" hidden>
+  <p>Pick the jobs that take your team the most time. We set up each one with the right data, words and rules. Most businesses start with three.</p>
+  <ul><li>Draft quotes from your price list</li><li>Answer stock and price questions in seconds</li><li>List overdue invoices every Monday</li></ul>
+ </div>
+ <div class="box-panel" role="tabpanel" id="p-test" aria-labelledby="tab-test" hidden>
+  <p>We ask it real questions that your team already knows the answers to, and we check every answer with you. It goes live only when you are happy with the results.</p>
+  <ul><li>“Quote 20 boxes of M8 bolts at trade price”</li><li>“Who owes us money for more than 60 days?”</li><li>“A customer wants 15% off. What do we do?”</li></ul>
+ </div>
+
+ <div class="foot">
+  <a class="btn" href="#start">Ask about AI setup</a>
+  <p>AI setup is a paid service. We agree a fixed price with you before we start, after your free clean-up.</p>
+ </div>
+ <p class="tech">For technical teams: we build your business glossary and knowledge base (ontology), guardrails and hooks, and skills and tools for the AI you already use.</p>
+</div></section>
+
 <section class="faq" id="faq"><div class="wrap">
  <div><h2>Questions people ask us</h2></div>
  <div>
   <details><summary>What's the catch with free?</summary><p>The first clean-up of your data is free. We charge only if you want us to keep it clean every month, or to build an AI tool on top of it. Your data is not the payment. We never sell or share it.</p></details>
+  <details><summary>Do I need AI setup too?</summary><p>Not always. If you only ask your AI simple questions, clean data may be enough. If you want it to draft quotes, reply to customers or send reminders, it needs your words, rules and jobs set up first. After your free clean-up, we tell you honestly which one you need.</p></details>
   <details><summary>Who owns my data?</summary><p>You do. You choose which records to connect. Before we connect anything, we walk you through what your AI tool will be able to see.</p></details>
   <details><summary>What is MCP?</summary><p>MCP stands for Model Context Protocol. Think of it as a standard plug for AI tools. It lets compatible tools ask for information through one connection, and the permissions on that connection decide what they can see.</p></details>
   <details><summary>Will this work with the AI I already use?</summary><p>Tell us which AI assistant you use and where your records live. We check that the two can connect before you start.</p></details>
@@ -261,6 +335,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    st.textContent='Your question was not sent. Check your connection and try again, or email hello@dataknights.my.';
   }).then(function(){b.disabled=false;});
  });
+})();
+</script>
+<script>
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('.boxes [role=tab]'));
+ function show(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
+ tabs.forEach(function(t,i){
+  t.addEventListener('click',function(){show(t);});
+  t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length],true);}});
+ });
+ var sv=document.getElementById('setupvid');
+ if(matchMedia('(max-width:880px)').matches)sv.poster='media/ai-setup-9x16.jpg';
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)sv.play().catch(function(){});else sv.pause();});},{threshold:.4}).observe(sv);
+ }
 })();
 </script>
 <script>
