@@ -78,6 +78,8 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .offer b{display:block;font-weight:500;font-size:1.15rem}
 .offer span{display:block;color:var(--ink-2);margin-top:4px}
 .offer i{font-style:normal;font-size:.85rem;font-weight:500;color:var(--marker)}
+.offer em{display:block;font-style:normal;margin-top:12px;padding-top:12px;border-top:1px dashed var(--grid);color:var(--ink);font-size:.98rem}
+.offer em strong{font-weight:500;color:var(--marker)}
 .offer a:hover b{text-decoration:underline;text-underline-offset:4px}
 
 /* who we are */
@@ -260,8 +262,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div>
   <p class="big">We make your business data ready for AI. We connect your records, clean them up, and plug them into the AI you already use, so it gives you the right answers.</p>
   <div class="offer">
-   <a href="#how"><i>Free</i><b>Data clean-up and connection</b><span>Duplicates removed, formats fixed, every file and column explained.</span></a>
-   <a href="#ai-setup"><i>Paid, when you are ready</i><b>AI setup</b><span>We teach your AI your words, your rules and the jobs you want it to do.</span></a>
+   <a href="#how"><i>Free</i><b>Data clean-up and connection</b><span>Duplicates removed, formats fixed, every file and column explained.</span><em><strong>Why:</strong> messy data gives wrong AI answers. In our simulated test, duplicate customers made the AI overstate credit by RM158,000.</em></a>
+   <a href="#ai-setup"><i>Paid, when you are ready</i><b>AI setup</b><span>We teach your AI your words, your rules and the jobs you want it to do.</span><em><strong>Why:</strong> AI does not know what “debtor” or “trade price” means in your business, so it guesses.</em></a>
   </div>
  </div>
 </div></section>
