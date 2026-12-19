@@ -63,6 +63,28 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .plate{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
 .plate video{display:block;width:100%;height:100%;object-fit:cover}
 
+/* what we do */
+.what{padding:0 0 96px}
+.what .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;border-top:1px solid var(--grid);padding-top:64px}
+.what .big{font-size:clamp(1.4rem,2.3vw,1.85rem);font-weight:300;line-height:1.4;margin:0 0 36px;max-width:none}
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--grid)}
+.offer a{display:block;padding:22px 24px 4px 0;text-decoration:none;color:var(--ink)}
+.offer a+a{padding-left:24px;border-left:1px solid var(--grid)}
+.offer b{display:block;font-weight:500;font-size:1.15rem}
+.offer span{display:block;color:var(--ink-2);margin-top:4px}
+.offer i{font-style:normal;font-size:.85rem;font-weight:500;color:var(--marker)}
+.offer a:hover b{text-decoration:underline;text-underline-offset:4px}
+
+/* who we are */
+.who{background:var(--ledger);padding:128px 0}
+.who .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.who p{color:var(--ink-2);font-size:1.125rem}
+.person{display:flex;gap:20px;align-items:center;margin-top:32px;padding-top:28px;border-top:1px solid var(--grid)}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.5rem;font-weight:400;letter-spacing:.02em}
+.person b{display:block;font-weight:500;font-size:1.15rem}
+.person span{color:var(--ink-2)}
+.person .avatar{color:#fff}
+
 /* test result highlight */
 .proof{padding:0 0 88px}
 .proof .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;border-top:1px solid var(--grid);padding-top:48px}
@@ -187,6 +209,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .boxes button{padding:14px 10px 12px 0}
  .setup .vid{aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
  .proof{padding-bottom:56px}
+ .what{padding-bottom:64px}
+ .what .wrap,.who .wrap{grid-template-columns:1fr;gap:24px;padding-top:44px}
+ .who{padding:72px 0}
+ .offer{grid-template-columns:1fr}
+ .offer a+a{padding-left:0;border-left:0;border-top:1px solid var(--grid)}
  .proof .wrap{grid-template-columns:1fr;gap:28px;padding-top:36px}
  .bar{grid-template-columns:1fr}
  .bar small{grid-column:1}
@@ -206,7 +233,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 <header><div class="wrap"><nav>
  <a class="brand" href="#"><img src="images/logo.png" alt="DataKnights" width="264" height="44"></a>
- <div class="links"><a href="#how">How it works</a><a href="#ai-setup">AI setup</a><a href="case-study">Case study</a><a href="#faq">Questions</a><a class="btn" href="#start">Get started for free</a></div>
+ <div class="links"><a href="#what">What we do</a><a href="#how">How it works</a><a href="#ai-setup">AI setup</a><a href="case-study">Case study</a><a href="#faq">Questions</a><a class="btn" href="#start">Get started for free</a></div>
 </nav></div></header>
 
 <main>
@@ -221,6 +248,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <source media="(max-width:880px)" src="media/walkthrough-9x16.mp4" type="video/mp4">
   <source src="media/walkthrough-16x9.mp4" type="video/mp4">
  </video></div>
+</div></section>
+
+<section class="what" id="what" aria-labelledby="what-h"><div class="wrap">
+ <div><h2 id="what-h">What we do</h2></div>
+ <div>
+  <p class="big">We make your business data ready for AI. We connect your records, clean them up, and plug them into the AI you already use, so it gives you the right answers.</p>
+  <div class="offer">
+   <a href="#how"><i>Free</i><b>Data clean-up and connection</b><span>Duplicates removed, formats fixed, every file and column explained.</span></a>
+   <a href="#ai-setup"><i>Paid, when you are ready</i><b>AI setup</b><span>We teach your AI your words, your rules and the jobs you want it to do.</span></a>
+  </div>
+ </div>
 </div></section>
 
 <section class="proof" aria-labelledby="proof-h"><div class="wrap">
@@ -315,6 +353,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <p>AI setup is a paid service. We agree a fixed price with you before we start, after your free clean-up.</p>
  </div>
  <p class="tech">For technical teams: we build your business glossary and knowledge base (ontology), guardrails and hooks, and skills and tools for the AI you already use.</p>
+</div></section>
+
+<section class="who" id="who" aria-labelledby="who-h"><div class="wrap">
+ <div><h2 id="who-h">Who we are</h2></div>
+ <div>
+  <p>DataKnights is a team of AI data specialists in Malaysia. We kept seeing the same problem: a company connects AI to its records, and the AI gives wrong answers because the data is messy. We got so sick of it that we now clean it for free.</p>
+  <p>We work with you, not around you. Nothing in your data changes without your OK.</p>
+  <div class="person"><span class="avatar" aria-hidden="true">JL</span><div><b>John Lim (PhD)</b><span>Head of AI Data. John leads every clean-up and checks the results with you.</span></div></div>
+ </div>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
