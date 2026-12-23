@@ -7,7 +7,11 @@
 <meta name="description" content="Getting wrong AI answers? You need a proper AI setup and clean data. DataKnights can help. Data clean-up is free.">
 <meta property="og:title" content="DataKnights | Getting wrong AI answers? Fix your setup and data">
 <meta property="og:description" content="Getting wrong AI answers? You need a proper AI setup and clean data. Contact us and we will help you.">
-<meta property="og:image" content="https://dataknights.my/images/og.jpg">
+<meta property="og:image" content="https://dataknights.my/images/link-preview-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DataKnights: Getting wrong AI answers? You need a proper setup and clean data.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://dataknights.my/">
 <link rel="icon" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -56,9 +60,9 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .links .btn{padding:11px 20px;color:#fff;white-space:nowrap}
 
 /* hero */
-.hero{padding:96px 0 112px}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.hero p.lead{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:28px 0 36px;max-width:34ch}
+.hero{padding:88px 0 80px}
+.hero h1{max-width:20ch}
+.hero p.lead{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:28px 0 36px;max-width:56ch}
 .hero .promise{margin-top:22px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
 .hero .promise svg{flex:none}
 .plate{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
@@ -71,7 +75,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 
 /* what we do */
 .what{padding:0 0 96px}
-.what .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;border-top:1px solid var(--grid);padding-top:64px}
+.what .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;padding-top:96px}
 .what .big{font-size:clamp(1.4rem,2.3vw,1.85rem);font-weight:300;line-height:1.4;margin:0 0 36px;max-width:none}
 .offer{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--grid)}
 .offer a{display:block;padding:22px 24px 4px 0;text-decoration:none;color:var(--ink)}
@@ -146,7 +150,7 @@ td.num,th.num{text-align:right}
 .steps h3{margin-bottom:6px}
 .steps p{margin:0;color:var(--ink-2)}
 
-/* ai setup (step 2) */
+/* video sections: step 1 (clean-up) and step 2 (ai setup) */
 .setup{background:var(--night);color:#dfe6f0;padding:128px 0}
 .setup h2{color:#fff;max-width:18ch}
 .setup .top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:44px}
@@ -209,10 +213,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .links a:not(.btn){display:none}
  .brand img{height:24px}
  .links .btn{padding:10px 14px;font-size:15px}
- .hero{padding:20px 0 56px}
- .hero .vid{order:-1;aspect-ratio:9/16;width:100%;margin:0 auto}
+ .hero{padding:40px 0 48px}
  .setup .top,.box-panel{grid-template-columns:1fr;gap:24px}
- .setup{padding:64px 0}
+ .setup{padding:64px 0;scroll-margin-top:56px}
  .boxes{grid-template-columns:1fr 1fr}
  .boxes button{padding:14px 10px 12px 0}
  .setup .vid{aspect-ratio:9/16;width:100%;margin:0 auto}
@@ -226,7 +229,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .bar{grid-template-columns:1fr}
  .bar small{grid-column:1}
  .bar b{font-size:1.6rem}
- .hero .wrap,.demo .intro,.how .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:32px}
+ .demo .intro,.how .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:32px}
  .demo,.how,.contact{padding:72px 0}
  .faq{padding:72px 0}
  th,td{padding:10px 12px;font-size:.92rem}
@@ -252,7 +255,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <a class="btn arrow" href="#start">Contact us</a>
   <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Your data stays yours. We never sell or share it.</p>
  </div>
- <div class="plate vid"><video id="walk" autoplay muted loop playsinline controls preload="metadata" poster="media/walkthrough-16x9.jpg" width="1280" height="720" aria-label="42-second walkthrough: connect your apps, we clean and score your data, an expert reviews it with you, then your AI gives the right answers.">
+</div></section>
+
+<section class="setup" id="video" aria-labelledby="video-h"><div class="wrap">
+ <div class="top">
+  <h2 id="video-h">Step 1: We clean your data and connect it.</h2>
+  <p>Connect your apps. We clean and score your data, and an expert reviews it with you. Then your AI gives the right answers. <b>This step is <mark class="free">free</mark>.</b></p>
+ </div>
+ <div class="plate vid"><video id="walk" muted loop playsinline controls preload="metadata" poster="media/walkthrough-16x9.jpg" width="1280" height="720" aria-label="42-second walkthrough: connect your apps, we clean and score your data, an expert reviews it with you, then your AI gives the right answers.">
   <source media="(max-width:880px)" src="media/walkthrough-9x16.mp4" type="video/mp4">
   <source src="media/walkthrough-16x9.mp4" type="video/mp4">
  </video><button class="fs" type="button" data-wide="media/walkthrough-16x9.mp4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
@@ -445,17 +455,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   t.addEventListener('click',function(){show(t);});
   t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length],true);}});
  });
- var sv=document.getElementById('setupvid');
- if(matchMedia('(max-width:880px)').matches)sv.poster='media/ai-setup-9x16.jpg';
- if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)sv.play().catch(function(){});else sv.pause();});},{threshold:.4}).observe(sv);
- }
 })();
 </script>
 <script>
-(function(){var v=document.getElementById('walk');if(!v)return;
- if(matchMedia('(max-width:880px)').matches)v.poster='media/walkthrough-9x16.jpg';
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+/* Section videos: tall poster on phones, play only while on screen */
+(function(){
+ var narrow=matchMedia('(max-width:880px)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ [['walk','walkthrough'],['setupvid','ai-setup']].forEach(function(x){
+  var v=document.getElementById(x[0]);
+  if(narrow)v.poster='media/'+x[1]+'-9x16.jpg';
+  if(still||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause();});},{threshold:.4}).observe(v);
+ });
 })();
 </script>
 <script>
