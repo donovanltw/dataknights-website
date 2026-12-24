@@ -54,9 +54,11 @@ header{border-bottom:1px solid var(--grid);position:sticky;top:0;z-index:10;back
 nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{display:flex;align-items:center;gap:10px;font:500 1.45rem/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .brand b{font-weight:500}
-.brand img{height:30px;width:auto}
+.brand img{height:30px;width:auto;max-width:none}
 .links{display:flex;align-items:center;gap:30px}
-.links a{color:var(--ink);text-decoration:none;font-weight:400}
+.links a{color:var(--ink);text-decoration:none;font-weight:400;white-space:nowrap}
+.links .join{font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links .join:hover{text-decoration-color:var(--marker)}
 .links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
 .links .btn{padding:11px 20px;color:#fff;white-space:nowrap}
 
@@ -189,12 +191,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .chat{padding:20px}
  .cost dl>div{grid-template-columns:1fr}
 }
+@media (max-width:1080px){.links{gap:20px}.links .w1{display:none}}
+@media (max-width:960px){.links .w2{display:none}}
+/* phones: one button, which says what the page offers */
+@media (max-width:880px){
+ .links .btn{display:none}
+ nav .links a.join:not(.btn){display:block;font-size:15px;line-height:1;padding:11px 15px;border-radius:999px;background:var(--grad);color:#fff}
+}
+@media (max-width:389px){nav .brand img{height:18px}nav .links a.join:not(.btn){font-size:14px;padding:11px 12px}}
+@media (max-width:349px){nav .brand img{height:14px}nav .links a.join:not(.btn){font-size:13px;padding:11px 10px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
  <a class="brand" href="/"><img src="images/logo.png" alt="DataKnights" width="264" height="44"></a>
- <div class="links"><a href="#list">What we take over</a><a href="#staff">For your staff</a><a href="#cost">Cost</a><a href="case-study-ai-setup">Case study</a><a class="btn" href="#start">Contact us</a></div>
+ <div class="links"><a class="join" href="#start">Let us be your AI team</a><a href="#list">What we take over</a><a href="#staff">For your staff</a><a class="w2" href="#cost">Cost</a><a class="w1" href="case-study-ai-setup">Case study</a><a class="btn" href="#start">Contact us</a></div>
 </nav></div></header>
 
 <main>
@@ -284,7 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section class="contact" id="start"><div class="wrap">
  <div>
-  <h2>Give us the list.</h2>
+  <h2>Let us be your AI team.</h2>
   <p style="margin-top:20px">Tell us what you want AI to do. We reply by email. You do not need to send any business records yet.</p>
   <p>Or call or WhatsApp John: <a href="https://wa.me/60199352588" style="color:#fff;white-space:nowrap">019-935 2588</a></p>
  </div>
