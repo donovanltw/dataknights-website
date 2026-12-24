@@ -53,9 +53,9 @@ header{border-bottom:1px solid var(--grid);position:sticky;top:0;z-index:10;back
 nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{display:flex;align-items:center;gap:10px;font:500 1.45rem/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .brand b{font-weight:500}
-.brand img{height:30px;width:auto}
+.brand img{height:30px;width:auto;max-width:none}
 .links{display:flex;align-items:center;gap:30px}
-.links a{color:var(--ink);text-decoration:none;font-weight:400}
+.links a{color:var(--ink);text-decoration:none;font-weight:400;white-space:nowrap}
 .links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
 .links .btn{padding:11px 20px;color:#fff;white-space:nowrap}
 
@@ -209,8 +209,12 @@ details p{margin:12px 0 0;color:var(--ink-2)}
 footer{padding:36px 0;font-size:.92rem;color:#97a3b3;background:var(--night);border-top:1px solid #243246}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+@media (max-width:1080px){.links{gap:20px}}
+@media (max-width:960px){.links a[href="#faq"]{display:none}}
 @media (max-width:880px){
- .links a:not(.btn){display:none}
+ .links{gap:16px}
+ .links a:not(.btn):not(.tab){display:none}
+ .links .tab{padding:10px 0}
  .brand img{height:24px}
  .links .btn{padding:10px 14px;font-size:15px}
  .hero{padding:40px 0 48px}
@@ -239,12 +243,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .answer{grid-template-columns:1fr;gap:6px}
  .steps li::before{font-size:2.3rem}
 }
+@media (max-width:389px){nav .brand img{height:20px}nav .links{gap:10px}}
+@media (max-width:349px){nav .brand img{height:16px}nav .links .btn{padding:10px 11px;font-size:14px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
  <a class="brand" href="#"><img src="images/logo.png" alt="DataKnights" width="264" height="44"></a>
- <div class="links"><a href="#what">What we do</a><a href="#how">How it works</a><a href="#ai-setup">AI setup</a><a href="case-study">Case study</a><a href="#faq">Questions</a><a class="btn" href="#start">Contact us</a></div>
+ <div class="links"><a href="#what">What we do</a><a href="#how">How it works</a><a href="#ai-setup">AI setup</a><a class="tab" href="ai-team">AI team</a><a href="case-study">Case study</a><a href="#faq">Questions</a><a class="btn" href="#start">Contact us</a></div>
 </nav></div></header>
 
 <main>
