@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Let DataKnights be your AI team</title>
-<meta name="description" content="MCP, ontology, skills, hooks, evals. You do not have to learn it all. DataKnights sets up your AI and keeps up with AI every day.">
+<meta name="description" content="AI needs clean data and a good setup. You do not have to learn how. DataKnights sets up your AI and keeps up with AI every day.">
 <link rel="canonical" href="https://dataknights.my/ai-team">
 <meta property="og:title" content="Let DataKnights be your AI team">
-<meta property="og:description" content="MCP, ontology, skills, hooks, evals. You do not have to learn it all. DataKnights sets up your AI and keeps up with AI every day.">
+<meta property="og:description" content="AI needs clean data and a good setup. You do not have to learn how. DataKnights sets up your AI and keeps up with AI every day.">
 <meta property="og:image" content="https://dataknights.my/images/link-preview-ai-team.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -66,8 +66,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .hero{padding:88px 0 80px}
 .hero h1{max-width:20ch}
 .hero p.lead{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:28px 0 36px;max-width:56ch}
-.hero .line{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:400;line-height:1.3;margin:28px 0 0;max-width:none}
-.hero .line+.lead{margin-top:14px}
+.hero .line{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:400;line-height:1.3;margin:28px 0 36px;max-width:none}
 .hero .promise{margin-top:22px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
 .hero .promise svg{flex:none}
 .plate{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
@@ -123,34 +122,24 @@ footer{padding:36px 0;font-size:.92rem;color:#97a3b3;background:var(--night);bor
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 /* what we do: plain list */
-.list{padding:112px 0 128px;background:var(--ledger)}
-.list .intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:40px}
-.list .intro p{margin:0;color:var(--ink-2)}
-.sheet{background:#fff;border:1px solid var(--grid);border-radius:16px;overflow:hidden}
-.sheet ul{list-style:none;margin:0;padding:0}
-.sheet li{display:grid;grid-template-columns:26px minmax(0,15em) minmax(0,1fr);gap:4px 20px;align-items:center;padding:17px 26px;border-bottom:1px solid var(--grid)}
-.sheet li:last-child{border-bottom:0}
-.sheet li b{font-weight:500}
-.sheet li span.plain{color:var(--ink-2)}
-.tick{width:24px;height:24px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+.list{padding:112px 0;background:var(--ledger)}
+.list .wrap,.staff .wrap,.cost .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.list ul{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:18px;align-items:center;padding:18px 0;border-top:1px solid #cfd8e2;font-size:1.35rem;line-height:1.3}
+.list li:last-child{border-bottom:1px solid #cfd8e2}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+.big-words{margin:18px 0 0;font-size:.95rem;color:var(--ink-2)}
+.setup .top.one{display:block}
 
-/* staff chats */
-.staff{padding:128px 0}
-.staff h2{max-width:20ch}
-.staff .sub{color:var(--ink-2);font-size:1.125rem;margin:20px 0 48px}
-.chats{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.chat{margin:0;display:flex;flex-direction:column;gap:14px;border:1px solid var(--grid);border-radius:20px;padding:26px}
-.chat figcaption{font-weight:500;padding-bottom:16px;border-bottom:1px solid var(--grid);margin-bottom:6px}
+/* staff chat */
+.staff{padding:112px 0}
+.chat{display:flex;flex-direction:column;gap:14px;border:1px solid var(--grid);border-radius:20px;padding:26px}
 .chat p{margin:0;max-width:86%;padding:13px 18px;border-radius:18px 18px 18px 5px;background:var(--ledger);align-self:flex-start}
 .chat p.u{align-self:flex-end;background:var(--ink);color:#fff;border-radius:18px 18px 5px 18px}
 .chat p strong{display:block;font-weight:300;font-size:2.6rem;line-height:1.1;letter-spacing:-.02em;color:var(--teal);margin-bottom:6px}
-.eg{margin:20px 0 0;font-size:.92rem;color:var(--ink-2)}
+.eg{margin:16px 0 0;font-size:.92rem;color:var(--ink-2)}
 
-/* daily learning and price */
-.daily{padding:0 0 128px}
-.daily .wrap,.cost .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
-.daily p{font-size:1.125rem;color:var(--ink-2)}
-.daily p.big{font-size:clamp(1.4rem,2.3vw,1.85rem);font-weight:300;line-height:1.4;color:var(--ink);max-width:none}
+/* price */
 .cost{padding:112px 0;background:var(--ledger)}
 .cost dl{margin:0}
 .cost dl>div{display:grid;grid-template-columns:11em 1fr;gap:8px 28px;padding:26px 0;border-top:1px solid #cfd8e2}
@@ -164,14 +153,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .brand img{height:24px}
  .links .btn{padding:10px 14px;font-size:15px}
  .hero{padding:40px 0 48px}
- .setup .top,.list .intro,.chats,.daily .wrap,.cost .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:24px}
+ .setup .top,.list .wrap,.staff .wrap,.cost .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:24px}
  .setup{padding:64px 0;scroll-margin-top:56px}
  .setup .vid{aspect-ratio:9/16;width:100%;margin:0 auto}
- .list,.staff,.cost,.faq,.contact{padding:72px 0}
- .daily{padding:0 0 72px}
- .staff .sub{margin-bottom:32px}
- .sheet li{grid-template-columns:24px 1fr;gap:4px 14px;padding:15px 18px}
- .sheet li span.plain{grid-column:2}
+ .list,.staff,.cost,.faq,.contact{padding:56px 0}
+ .list li{font-size:1.15rem;gap:14px;padding:15px 0}
  .chat{padding:20px}
  .cost dl>div{grid-template-columns:1fr}
 }
@@ -194,14 +180,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="hero"><div class="wrap">
  <h1>Let DataKnights be your <span class="grad">AI team.</span></h1>
  <p class="line">AI is the worker. We get your company ready for it.</p>
- <p class="lead">There is so much to do before AI gives good answers. Clean the data. Deploy an MCP server. Build an ontology. Write skills, hooks and evals. You do not have to learn all of this. We do it for you.</p>
  <a class="btn arrow" href="#start">Contact us</a>
 </div></section>
 
 <section class="setup" id="video" aria-labelledby="video-h"><div class="wrap">
- <div class="top">
+ <div class="top one">
   <h2 id="video-h">“I don’t have time for this.”</h2>
-  <p>You have a business to run. Watch what happens when you give the AI work to us.</p>
  </div>
  <div class="plate vid"><video id="ad" muted loop playsinline controls preload="metadata" poster="media/ai-team-16x9.jpg" width="1280" height="720" aria-label="47-second video, no sound. An owner has a long list of AI jobs to do, and the staff do not know what to ask. DataKnights takes over the list. Then the staff pick a ready question and get the right answer.">
   <source media="(max-width:880px)" src="media/ai-team-9x16.mp4" type="video/mp4">
@@ -210,65 +194,41 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 
 <section class="list" id="list" aria-labelledby="list-h"><div class="wrap">
- <div class="intro">
-  <h2 id="list-h">What we do for you</h2>
-  <p>Your AI needs these 12 things to give good answers. We set them up, so you do not have to learn them.</p>
- </div>
- <div class="sheet">
-   <ul>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Data cleaning</b><span class="plain">We remove duplicates, old prices and unclear columns.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>MCP server</b><span class="plain">A secure link that lets your AI read the records you choose.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Ontology</b><span class="plain">A map of how your customers, products and invoices connect.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Semantic layer</b><span class="plain">Which figure to use. “Sales” means this column, not that one.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Agent skills</b><span class="plain">Written steps for a job, such as how to draft your quote.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Hooks</b><span class="plain">Automatic checks that run every time, such as before a quote goes out.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Tool schemas</b><span class="plain">Exact instructions for each tool, so your AI uses it correctly.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Guardrails</b><span class="plain">Limits your AI must keep, such as “never show the cost price”.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Context window</b><span class="plain">How much your AI can read at one time. We give it only what it needs.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Access scopes</b><span class="plain">Who in your company can see what.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Evals</b><span class="plain">Real questions with known answers. We score your AI on them.</span></li>
-   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Model updates</b><span class="plain">New AI models come out all the time. We test them for you.</span></li>
+ <h2 id="list-h">What we do for you</h2>
+ <div>
+  <ul>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Clean your data</li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Connect your apps to your AI</li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Teach it your business</li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Keep your data safe</li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Check its answers and keep it updated</li>
   </ul>
+  <p class="big-words">Behind the scenes: ontology, skills, MCP, hooks, guardrails and evals.</p>
  </div>
 </div></section>
 
 <section class="staff" id="staff" aria-labelledby="staff-h"><div class="wrap">
- <h2 id="staff-h">Your staff do not need to be AI experts</h2>
- <p class="sub">We set up your AI with your business words, your rules and a set of ready questions. Your team picks one, or asks in their own words.</p>
- <div class="chats">
-  <figure class="chat"><figcaption>Before setup</figcaption>
-   <p class="u">sales?</p><p>Which sales? This month, this year, or for one customer?</p>
-   <p class="u">all of it</p><p>I found 4 sales files with different totals. Which one is right?</p>
-  </figure>
-  <figure class="chat"><figcaption>After setup</figcaption>
-   <p class="u">How much did customers pay us last month?</p>
-   <p><strong>RM62,000</strong>4 of 5 customers paid. Acme Sdn Bhd still owes RM18,000. I used the column “Amount received”.</p>
-  </figure>
- </div>
- <p class="eg">Example chats with a made-up business. <a href="case-study-ai-setup">See our simulated test of AI setup</a></p>
-</div></section>
-
-<section class="daily" aria-labelledby="daily-h"><div class="wrap">
- <h2 id="daily-h">We keep up with AI every day</h2>
+ <h2 id="staff-h">Your staff just ask</h2>
  <div>
-  <p class="big">AI changes every week. Following it is our daily work, so it does not have to be yours.</p>
-  <p>We read what is new and test the tools. We keep what works and drop what does not. You get a setup that uses what we have learned, for the AI you already use.</p>
+  <div class="chat">
+   <p class="u">How much did customers pay us last month?</p>
+   <p><strong>RM62,000</strong>4 of 5 customers paid. Acme Sdn Bhd still owes RM18,000.</p>
+  </div>
+  <p class="eg">Example with a made-up business. <a href="case-study-ai-setup">See our simulated test</a></p>
  </div>
 </div></section>
 
 <section class="cost" id="cost" aria-labelledby="cost-h"><div class="wrap">
  <h2 id="cost-h">What it costs</h2>
  <dl>
-  <div><dt><mark class="free">Free</mark></dt><dd><b>Data clean-up and connection</b>We clean your data and connect it to your AI. This is free for a limited number of companies, until 31 March 2027.</dd></div>
-  <div><dt>Fixed price</dt><dd><b>AI setup</b>Ontology, semantic layer, skills, hooks, guardrails, evals and ready questions for your staff. We agree the price with you before we start.</dd></div>
+  <div><dt><mark class="free">Free</mark></dt><dd><b>Data clean-up and connection</b>For a limited number of companies, until 31 March 2027.</dd></div>
+  <div><dt>Fixed price</dt><dd><b>AI setup</b>We agree the price with you before we start.</dd></div>
  </dl>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
  <h2>Questions people ask us</h2>
  <div>
-  <details><summary>Do I need my own IT person?</summary><p>No. We do the setup with you. If you have an IT person, we work with them.</p></details>
-  <details><summary>Do we have to change our AI tool?</summary><p>Usually not. Tell us which AI you use and where your records are. We check that the two can connect before you start.</p></details>
   <details><summary>Who can see our data?</summary><p>You choose which records to connect and who in your company can see them. We use your data only to do this work. We never sell or share it, and we delete our copies when you ask.</p></details>
   <details><summary>Will the AI always be right?</summary><p>No. AI can still make mistakes. Clean data and a proper setup remove the most common causes. Check important answers against the original report.</p></details>
  </div>
@@ -277,7 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="contact" id="start"><div class="wrap">
  <div>
   <h2>Let us be your AI team.</h2>
-  <p style="margin-top:20px">Tell us what you want AI to do. We reply by email. You do not need to send any business records yet.</p>
+  <p style="margin-top:20px">Tell us what you want AI to do. We reply by email.</p>
   <p>Or call or WhatsApp John: <a href="https://wa.me/60199352588" style="color:#fff;white-space:nowrap">019-935 2588</a></p>
  </div>
  <form id="contact" class="form" action="/api/contact" method="post">
