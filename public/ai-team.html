@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let DataKnights be your IT AI team</title>
+<meta name="description" content="Data, tools, skills, hooks, ontology, prompts. You do not have to learn it all. DataKnights sets up your AI and follows new AI every day.">
+<link rel="canonical" href="https://dataknights.my/ai-team">
+<meta property="og:title" content="Let DataKnights be your IT AI team">
+<meta property="og:description" content="Data, tools, skills, hooks, ontology, prompts. You do not have to learn it all. DataKnights sets up your AI and follows new AI every day.">
+<meta property="og:image" content="https://dataknights.my/images/link-preview-ai-team.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DataKnights: Let us be your IT AI team.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://dataknights.my/ai-team">
+<link rel="icon" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Outfit";src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+ --paper:#fff;--ink:#17222e;--ink-2:#4d5866;--ledger:#f2f5f9;--grid:#dfe5ec;--night:#111b27;
+ --teal:#0d8a7a;--teal-d:#0a6b5f;--marker:#2f6bf0;--red:#c0262d;
+ --grad:linear-gradient(110deg,#0d9488 0%,#2563eb 55%,#7c3aed 100%);
+ --display:"Outfit",system-ui,sans-serif;--body:"Outfit",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font:400 1.0625rem/1.65 var(--body);color:var(--ink);background:var(--paper);border-top:4px solid transparent;border-image:var(--grad) 1}
+.free{background:var(--grad);color:#fff;font-weight:600;padding:.05em .4em;border-radius:.35em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;font-optical-sizing:auto;text-wrap:balance}
+::selection{background:var(--marker);color:var(--ink)}
+input,textarea{caret-color:var(--marker)}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:300;line-height:1.04;letter-spacing:-.025em}
+h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:300;line-height:1.12;letter-spacing:-.015em}
+h3{font-size:1.25rem;font-weight:500;letter-spacing:0}
+p{margin:0 0 1em;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:12px;font:500 1rem/1 var(--body);background:var(--ink);color:#fff;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:#2b3a4c}
+.btn.arrow::after{content:"";width:30px;height:30px;margin:-8px -14px -8px 0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317222e' stroke-width='2'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .2s}
+.btn.arrow:hover::after{transform:translateX(3px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* header */
+header{border-bottom:1px solid var(--grid);position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:500 1.45rem/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand b{font-weight:500}
+.brand img{height:30px;width:auto}
+.links{display:flex;align-items:center;gap:30px}
+.links a{color:var(--ink);text-decoration:none;font-weight:400}
+.links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.links .btn{padding:11px 20px;color:#fff;white-space:nowrap}
+
+/* hero */
+.hero{padding:88px 0 80px}
+.hero h1{max-width:20ch}
+.hero p.lead{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:28px 0 36px;max-width:56ch}
+.hero .promise{margin-top:22px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+.hero .promise svg{flex:none}
+.plate{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
+.plate video{display:block;width:100%;height:100%;object-fit:cover}
+.plate{position:relative}
+.fs{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:8px;font:500 .95rem/1 var(--body);color:#fff;background:rgba(17,27,39,.78);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 16px;cursor:pointer;backdrop-filter:blur(6px)}
+.fs:hover{background:rgba(17,27,39,.95)}
+.fs svg{flex:none}
+.plate video:fullscreen{object-fit:contain;background:#000}
+
+/* video sections: step 1 (clean-up) and step 2 (ai setup) */
+.setup{background:var(--night);color:#dfe6f0;padding:128px 0}
+.setup h2{color:#fff;max-width:18ch}
+.setup .top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:44px}
+.setup .top p{margin:0;color:#b9c5d6;font-size:1.125rem}
+.setup .top p b{color:#fff;font-weight:500}
+.setup .plate{box-shadow:0 0 0 1px #2c3d63,0 30px 60px -30px rgba(0,0,0,.6)}
+.setup .foot{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:44px;padding-top:32px;border-top:1px solid #2c3d63}
+.setup .foot .btn{background:#fff;color:var(--ink)}
+.setup .foot .btn:hover{background:#e6ecf3}
+.setup .foot .btn.arrow::after{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat}
+.setup .foot p{margin:0;color:#b9c5d6;font-size:.95rem;max-width:56ch}
+/* faq */
+.faq{padding:128px 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-top:1px solid var(--grid);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--grid)}
+summary{font:400 1.2rem/1.3 var(--display);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;color:var(--marker);font-size:1.6rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:12px 0 0;color:var(--ink-2)}
+
+/* contact */
+.contact{background:var(--night);color:#dfe6f0;padding:128px 0}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.contact h2{color:#fff}
+.contact p{color:#b9c5d6}
+.form{display:grid;gap:18px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form label{display:grid;gap:7px;align-content:start;font-weight:500;color:#fff;font-size:.95rem}
+.form .opt{font-weight:400;color:#9fb0c8}
+.form .lt{display:block}
+.form input,.form textarea{font:inherit;font-weight:400;padding:13px 16px;border-radius:12px;border:1px solid #33445a;background:#1a2635;color:#fff}
+.form input::placeholder,.form textarea::placeholder{color:#8393ad}
+.form .btn{justify-self:start;background:#fff;color:var(--ink)}
+.form .btn:hover{background:#e6ecf3}
+.form .btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.status{margin:0;min-height:1.6em;color:#fff}
+
+footer{padding:36px 0;font-size:.92rem;color:#97a3b3;background:var(--night);border-top:1px solid #243246}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* the to-do list: hand it over */
+.list{padding:112px 0 128px;background:var(--ledger)}
+.list .intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:40px}
+.list .intro p{margin:0;color:var(--ink-2)}
+.sheet{background:#fff;border:1px solid var(--grid);border-radius:16px;overflow:hidden}
+.sheet-top{display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--grid)}
+.sheet-top p{margin:0;font-weight:500}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:grid;grid-template-columns:26px minmax(0,15em) minmax(0,1fr) 9.4em;gap:4px 20px;align-items:center;padding:17px 26px;border-bottom:1px solid var(--grid)}
+.sheet li:last-child{border-bottom:0}
+.sheet li b{font-weight:500}
+.sheet li span.plain{color:var(--ink-2)}
+.tick{width:24px;height:24px;border-radius:50%;border:2px solid #b9c3cf;display:grid;place-items:center;transition:background .25s,border-color .25s;transition-delay:calc(var(--i)*55ms)}
+.tick svg{opacity:0;transition:opacity .2s;transition-delay:calc(var(--i)*55ms)}
+.who{justify-self:end;display:grid;font-weight:500;font-size:.95rem;line-height:1;text-align:center}
+.who>*{grid-area:1/1;justify-self:end;padding:9px 16px;border-radius:999px;transition:transform .25s,opacity .25s;transition-delay:calc(var(--i)*55ms)}
+.who .me{background:var(--ledger)}
+.who .dk{background:var(--grad);color:#fff;opacity:0;transform:scaleY(.1)}
+.given .who .me{opacity:0;transform:scaleY(.1)}
+.given .who .dk{opacity:1;transform:none}
+.given .tick{background:var(--teal);border-color:var(--teal)}
+.given .tick svg{opacity:1}
+.sheet li.yours{display:none;background:#eaf1fe}
+.given li.yours{display:grid}
+.yours .me{background:var(--ink);color:#fff}
+.given .yours .who .me{opacity:1;transform:none}
+.yours .tick svg{display:none}
+.given .yours .tick{background:none;border-color:#b9c3cf}
+
+/* staff chats */
+.staff{padding:128px 0}
+.staff h2{max-width:20ch}
+.staff .sub{color:var(--ink-2);font-size:1.125rem;margin:20px 0 48px}
+.chats{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.chat{margin:0;display:flex;flex-direction:column;gap:14px;border:1px solid var(--grid);border-radius:20px;padding:26px}
+.chat figcaption{font-weight:500;padding-bottom:16px;border-bottom:1px solid var(--grid);margin-bottom:6px}
+.chat p{margin:0;max-width:86%;padding:13px 18px;border-radius:18px 18px 18px 5px;background:var(--ledger);align-self:flex-start}
+.chat p.u{align-self:flex-end;background:var(--ink);color:#fff;border-radius:18px 18px 5px 18px}
+.chat p strong{display:block;font-weight:300;font-size:2.6rem;line-height:1.1;letter-spacing:-.02em;color:var(--teal);margin-bottom:6px}
+.eg{margin:20px 0 0;font-size:.92rem;color:var(--ink-2)}
+
+/* daily learning and price */
+.daily{padding:0 0 128px}
+.daily .wrap,.cost .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.daily p{font-size:1.125rem;color:var(--ink-2)}
+.daily p.big{font-size:clamp(1.4rem,2.3vw,1.85rem);font-weight:300;line-height:1.4;color:var(--ink);max-width:none}
+.cost{padding:112px 0;background:var(--ledger)}
+.cost dl{margin:0}
+.cost dl>div{display:grid;grid-template-columns:11em 1fr;gap:8px 28px;padding:26px 0;border-top:1px solid #cfd8e2}
+.cost dl>div:last-child{border-bottom:1px solid #cfd8e2}
+.cost dt{font-size:1.25rem;font-weight:500}
+.cost dd{margin:0;color:var(--ink-2)}
+.cost dd b{display:block;color:var(--ink);font-weight:500}
+
+@media (max-width:880px){
+ .links a:not(.btn){display:none}
+ .brand img{height:24px}
+ .links .btn{padding:10px 14px;font-size:15px}
+ .hero{padding:40px 0 48px}
+ .setup .top,.list .intro,.chats,.daily .wrap,.cost .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:24px}
+ .setup{padding:64px 0;scroll-margin-top:56px}
+ .setup .vid{aspect-ratio:9/16;width:100%;margin:0 auto}
+ .list,.staff,.cost,.faq,.contact{padding:72px 0}
+ .daily{padding:0 0 72px}
+ .staff .sub{margin-bottom:32px}
+ .sheet li{grid-template-columns:24px 1fr auto;gap:4px 14px;padding:15px 18px}
+ .sheet li span.plain{grid-column:2/-1;grid-row:2}
+ .sheet-top{padding:16px 18px}
+ .chat{padding:20px}
+ .cost dl>div{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+ <a class="brand" href="/"><img src="images/logo.png" alt="DataKnights" width="264" height="44"></a>
+ <div class="links"><a href="#list">What we take over</a><a href="#staff">For your staff</a><a href="#cost">Cost</a><a href="case-study-ai-setup">Case study</a><a class="btn" href="#start">Contact us</a></div>
+</nav></div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <h1>Let DataKnights be your <span class="grad">IT AI team.</span></h1>
+ <p class="lead">There is so much to do to get great AI decisions. Clean the data. Configure tools, skills, hooks and an ontology. Teach your staff to prompt. You do not have to learn all of this. We do it for you.</p>
+ <a class="btn arrow" href="#start">Contact us</a>
+</div></section>
+
+<section class="setup" id="video" aria-labelledby="video-h"><div class="wrap">
+ <div class="top">
+  <h2 id="video-h">“This is such a waste of time.”</h2>
+  <p>You have a business to run. Watch what happens when you give the AI work to us.</p>
+ </div>
+ <div class="plate vid"><video id="ad" muted loop playsinline controls preload="metadata" poster="media/ai-team-16x9.jpg" width="1280" height="720" aria-label="44-second video, no sound. An owner has a long list of AI jobs to do, and the staff do not know what to ask. DataKnights takes over the list. Then the staff pick a ready question and get the right answer.">
+  <source media="(max-width:880px)" src="media/ai-team-9x16.mp4" type="video/mp4">
+  <source src="media/ai-team-16x9.mp4" type="video/mp4">
+ </video><button class="fs" type="button" data-wide="media/ai-team-16x9.mp4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
+</div></section>
+
+<section class="list" id="list" aria-labelledby="list-h"><div class="wrap">
+ <div class="intro">
+  <h2 id="list-h">The list you should not have to do</h2>
+  <p>Good AI answers need all of this. Most owners have never heard of half of it, and that is normal. Here is each job in plain words.</p>
+ </div>
+ <div class="sheet" id="sheet">
+  <div class="sheet-top"><p id="count" aria-live="polite">10 jobs for you</p><button class="btn" id="give" type="button" aria-pressed="false">Give it to DataKnights</button></div>
+  <ul>
+   <li style="--i:0"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Clean the data</b><span class="plain">Remove duplicates, old prices and unclear columns.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
+   <li style="--i:1"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Connect your apps</b><span class="plain">A secure link, so your AI can read your records.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
+   <li style="--i:2"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Tools</b><span class="plain">What your AI can use, such as your stock list or price list.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
+   <li style="--i:3"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Skills</b><span class="plain">Written steps for a job, such as how to draft your quote.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
+   <li style="--i:4"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Hooks</b><span class="plain">Automatic checks, such as “never show the cost price”.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
+   <li style="--i:5"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Ontology</b><span class="plain">A map of your business words and how they connect.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
+   <li style="--i:6"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Access</b><span class="plain">Who in your company can see what.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
+   <li style="--i:7"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Tests</b><span class="plain">Real questions with known answers, checked with you.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
+   <li style="--i:8"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Staff questions</b><span class="plain">Ready questions, so your team knows what to ask.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
+   <li style="--i:9"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>New AI</b><span class="plain">New models and tools come out all the time. We follow them.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
+   <li class="yours" style="--i:10"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Ask a question</b><span class="plain">This is the only job left for you and your team.</span><span class="who"><span class="me">Me</span></span></li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="staff" id="staff" aria-labelledby="staff-h"><div class="wrap">
+ <h2 id="staff-h">Your staff do not need to learn prompting</h2>
+ <p class="sub">We set up your AI with your business words, your rules and a set of ready questions. Your team picks one, or asks in their own words.</p>
+ <div class="chats">
+  <figure class="chat"><figcaption>Before setup</figcaption>
+   <p class="u">sales?</p><p>Which sales? This month, this year, or for one customer?</p>
+   <p class="u">all of it</p><p>I found 4 sales files with different totals. Which one is right?</p>
+  </figure>
+  <figure class="chat"><figcaption>After setup</figcaption>
+   <p class="u">How much did customers pay us last month?</p>
+   <p><strong>RM62,000</strong>4 of 5 customers paid. Acme Sdn Bhd still owes RM18,000. I used the column “Amount received”.</p>
+  </figure>
+ </div>
+ <p class="eg">Example chats with a made-up business. <a href="case-study-ai-setup">See our simulated test of AI setup</a></p>
+</div></section>
+
+<section class="daily" aria-labelledby="daily-h"><div class="wrap">
+ <h2 id="daily-h">We learn new AI every day</h2>
+ <div>
+  <p class="big">AI changes every week. Following it is our daily work, so it does not have to be yours.</p>
+  <p>We read what is new and test the tools. We keep what works and drop what does not. You get a setup that uses what we have learned, for the AI you already use.</p>
+ </div>
+</div></section>
+
+<section class="cost" id="cost" aria-labelledby="cost-h"><div class="wrap">
+ <h2 id="cost-h">What it costs</h2>
+ <dl>
+  <div><dt><mark class="free">Free</mark></dt><dd><b>Data clean-up and connection</b>We clean your data and connect it to your AI. This is free for a limited number of companies, until 31 March 2027.</dd></div>
+  <div><dt>Fixed price</dt><dd><b>AI setup</b>Tools, skills, hooks, ontology, rules and ready questions. We agree the price with you before we start.</dd></div>
+ </dl>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+ <h2>Questions people ask us</h2>
+ <div>
+  <details><summary>Do I need my own IT person?</summary><p>No. We do the setup with you. If you have an IT person, we work with them.</p></details>
+  <details><summary>Do we have to change our AI tool?</summary><p>Usually not. Tell us which AI you use and where your records are. We check that the two can connect before you start.</p></details>
+  <details><summary>Who can see our data?</summary><p>You choose which records to connect and who in your company can see them. We use your data only to do this work. We never sell or share it, and we delete our copies when you ask.</p></details>
+  <details><summary>Will the AI always be right?</summary><p>No. AI can still make mistakes. Clean data and a proper setup remove the most common causes. Check important answers against the original report.</p></details>
+ </div>
+</div></section>
+
+<section class="contact" id="start"><div class="wrap">
+ <div>
+  <h2>Give us the list.</h2>
+  <p style="margin-top:20px">Tell us what you want AI to do. We reply by email. You do not need to send any business records yet.</p>
+  <p>Or call or WhatsApp John: <a href="https://wa.me/60199352588" style="color:#fff;white-space:nowrap">019-935 2588</a></p>
+ </div>
+ <form id="contact" class="form" action="/api/contact" method="post">
+  <div class="two">
+   <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
+   <label>Work email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+   <label><span class="lt">Company <span class="opt">(optional)</span></span><input name="company" maxlength="150" autocomplete="organization"></label>
+   <label><span class="lt">AI tool you use <span class="opt">(optional)</span></span><input name="ai_tool" maxlength="100" placeholder="ChatGPT, Copilot, Gemini"></label>
+  </div>
+  <label>What do you want AI to do for you?<textarea name="question" required maxlength="2000" rows="4" placeholder="Draft quotes from our price list, and tell us who owes us money."></textarea></label>
+  <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+  <button class="btn" type="submit">Send</button>
+  <p class="status" role="status" aria-live="polite"></p>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>&copy; 2026 DataKnights, dataknights.my</span>
+ <span>Your data stays yours. We use it only to clean it for you, we never sell or share it, and we delete our copies when you ask.</span>
+</div></footer>
+
+<script>
+(function(){
+ var sheet=document.getElementById('sheet'),btn=document.getElementById('give'),count=document.getElementById('count');
+ btn.addEventListener('click',function(){
+  var on=sheet.classList.toggle('given');
+  btn.setAttribute('aria-pressed',on);
+  btn.textContent=on?'Take it back':'Give it to DataKnights';
+  count.textContent=on?'1 job for you, 10 for DataKnights':'10 jobs for you';
+  [].forEach.call(sheet.querySelectorAll('li:not(.yours) .who'),function(w){w.children[0].setAttribute('aria-hidden',on);w.children[1].setAttribute('aria-hidden',!on);});
+ });
+ var f=document.getElementById('contact');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var st=f.querySelector('.status'),b=f.querySelector('button');
+  b.disabled=true;st.textContent='Sending…';
+  fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){
+   if(!r.ok)throw r.status;
+   f.reset();st.textContent='Sent. We will reply by email.';
+  }).catch(function(){
+   st.textContent='Your message was not sent. Check your connection and try again, or email hello@dataknights.my.';
+  }).then(function(){b.disabled=false;});
+ });
+ /* Video: tall poster on phones, plays only while on screen */
+ var v=document.getElementById('ad');
+ if(matchMedia('(max-width:880px)').matches)v.poster='media/ai-team-9x16.jpg';
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window)
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause();});},{threshold:.4}).observe(v);
+})();
+</script>
+<script>
+/* Full screen button: plays the wide (landscape) version full screen and turns the phone sideways where the browser allows it */
+(function(){
+ [].slice.call(document.querySelectorAll('.fs')).forEach(function(b){
+  var v=b.parentNode.querySelector('video'),narrow=null;
+  b.addEventListener('click',function(){
+   var t=v.currentTime;
+   if(matchMedia('(max-width:880px)').matches&&v.currentSrc.indexOf('9x16')>-1){narrow=v.currentSrc;v.src=b.getAttribute('data-wide');v.currentTime=t;}
+   v.muted=true;v.play().catch(function(){});
+   var go=v.requestFullscreen||v.webkitRequestFullscreen;
+   if(go){Promise.resolve(go.call(v)).then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape');}).catch(function(){});}
+   else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}
+  });
+  function back(){
+   if(document.fullscreenElement||document.webkitFullscreenElement)return;
+   if(screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock();}catch(e){}}
+   if(narrow){var t=v.currentTime;v.src=narrow;narrow=null;v.currentTime=t;v.play().catch(function(){});}
+  }
+  document.addEventListener('fullscreenchange',back);document.addEventListener('webkitfullscreenchange',back);
+  v.addEventListener('webkitendfullscreen',back);
+ });
+})();
+</script>
+</body>
+</html>
