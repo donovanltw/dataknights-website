@@ -136,7 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .chat{display:flex;flex-direction:column;gap:14px;border:1px solid var(--grid);border-radius:20px;padding:26px}
 .chat p{margin:0;max-width:86%;padding:13px 18px;border-radius:18px 18px 18px 5px;background:var(--ledger);align-self:flex-start}
 .chat p.u{align-self:flex-end;background:var(--ink);color:#fff;border-radius:18px 18px 5px 18px}
-.chat p strong{display:block;font-weight:300;font-size:2.6rem;line-height:1.1;letter-spacing:-.02em;color:var(--teal);margin-bottom:6px}
+.staff .sub{margin:18px 0 0;color:var(--ink-2)}
 .eg{margin:16px 0 0;font-size:.92rem;color:var(--ink-2)}
 
 /* price */
@@ -187,7 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div class="top one">
   <h2 id="video-h">“I don’t have time for this.”</h2>
  </div>
- <div class="plate vid"><video id="ad" muted loop playsinline controls preload="metadata" poster="media/ai-team-16x9.jpg" width="1280" height="720" aria-label="47-second video, no sound. An owner has a long list of AI jobs to do, and the staff do not know what to ask. DataKnights takes over the list. Then the staff pick a ready question and get the right answer.">
+ <div class="plate vid"><video id="ad" muted loop playsinline controls preload="metadata" poster="media/ai-team-16x9.jpg" width="1280" height="720" aria-label="30-second video, no sound. An owner has five jobs to do before AI works, and has no time. AI is the worker, and DataKnights gets the company ready for it by doing the five jobs. Then the AI speaks first: it says that hand soap will run out and offers to prepare the order.">
   <source media="(max-width:880px)" src="media/ai-team-9x16.mp4" type="video/mp4">
   <source src="media/ai-team-16x9.mp4" type="video/mp4">
  </video><button class="fs" type="button" data-wide="media/ai-team-16x9.mp4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
@@ -208,13 +208,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 
 <section class="staff" id="staff" aria-labelledby="staff-h"><div class="wrap">
- <h2 id="staff-h">Your staff just ask</h2>
+ <div>
+  <h2 id="staff-h">Your AI speaks first</h2>
+  <p class="sub">Your staff do not need to know what to ask.</p>
+ </div>
  <div>
   <div class="chat">
-   <p class="u">How much did customers pay us last month?</p>
-   <p><strong>RM62,000</strong>4 of 5 customers paid. Acme Sdn Bhd still owes RM18,000.</p>
+   <p>Good morning. Hand soap will run out in 6 days. Shall I prepare an order for 100?</p>
+   <p class="u">Yes, prepare it</p>
+   <p>Done. The order is ready for you to check.</p>
   </div>
-  <p class="eg">Example with a made-up business. <a href="case-study-ai-setup">See our simulated test</a></p>
+  <p class="eg">Example with a made-up shop.</p>
  </div>
 </div></section>
 
