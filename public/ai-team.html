@@ -122,34 +122,17 @@ details p{margin:12px 0 0;color:var(--ink-2)}
 footer{padding:36px 0;font-size:.92rem;color:#97a3b3;background:var(--night);border-top:1px solid #243246}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-/* the to-do list: hand it over */
+/* what we do: plain list */
 .list{padding:112px 0 128px;background:var(--ledger)}
 .list .intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:40px}
 .list .intro p{margin:0;color:var(--ink-2)}
 .sheet{background:#fff;border:1px solid var(--grid);border-radius:16px;overflow:hidden}
-.sheet-top{display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--grid)}
-.sheet-top p{margin:0;font-weight:500}
 .sheet ul{list-style:none;margin:0;padding:0}
-.sheet li{display:grid;grid-template-columns:26px minmax(0,15em) minmax(0,1fr) 9.4em;gap:4px 20px;align-items:center;padding:17px 26px;border-bottom:1px solid var(--grid)}
+.sheet li{display:grid;grid-template-columns:26px minmax(0,15em) minmax(0,1fr);gap:4px 20px;align-items:center;padding:17px 26px;border-bottom:1px solid var(--grid)}
 .sheet li:last-child{border-bottom:0}
 .sheet li b{font-weight:500}
 .sheet li span.plain{color:var(--ink-2)}
-.tick{width:24px;height:24px;border-radius:50%;border:2px solid #b9c3cf;display:grid;place-items:center;transition:background .25s,border-color .25s;transition-delay:calc(var(--i)*55ms)}
-.tick svg{opacity:0;transition:opacity .2s;transition-delay:calc(var(--i)*55ms)}
-.who{justify-self:end;display:grid;font-weight:500;font-size:.95rem;line-height:1;text-align:center}
-.who>*{grid-area:1/1;justify-self:end;padding:9px 16px;border-radius:999px;transition:transform .25s,opacity .25s;transition-delay:calc(var(--i)*55ms)}
-.who .me{background:var(--ledger)}
-.who .dk{background:var(--grad);color:#fff;opacity:0;transform:scaleY(.1)}
-.given .who .me{opacity:0;transform:scaleY(.1)}
-.given .who .dk{opacity:1;transform:none}
-.given .tick{background:var(--teal);border-color:var(--teal)}
-.given .tick svg{opacity:1}
-.sheet li.yours{display:none;background:#eaf1fe}
-.given li.yours{display:grid}
-.yours .me{background:var(--ink);color:#fff}
-.given .yours .who .me{opacity:1;transform:none}
-.yours .tick svg{display:none}
-.given .yours .tick{background:none;border-color:#b9c3cf}
+.tick{width:24px;height:24px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
 
 /* staff chats */
 .staff{padding:128px 0}
@@ -187,9 +170,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .list,.staff,.cost,.faq,.contact{padding:72px 0}
  .daily{padding:0 0 72px}
  .staff .sub{margin-bottom:32px}
- .sheet li{grid-template-columns:24px 1fr auto;gap:4px 14px;padding:15px 18px}
- .sheet li span.plain{grid-column:2/-1;grid-row:2}
- .sheet-top{padding:16px 18px}
+ .sheet li{grid-template-columns:24px 1fr;gap:4px 14px;padding:15px 18px}
+ .sheet li span.plain{grid-column:2}
  .chat{padding:20px}
  .cost dl>div{grid-template-columns:1fr}
 }
@@ -229,25 +211,23 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section class="list" id="list" aria-labelledby="list-h"><div class="wrap">
  <div class="intro">
-  <h2 id="list-h">The list you should not have to do</h2>
-  <p>Good AI answers need all of this. Most owners have never heard of half of it, and that is normal. Here is what each one means.</p>
+  <h2 id="list-h">What we do for you</h2>
+  <p>Your AI needs these 12 things to give good answers. We set them up, so you do not have to learn them.</p>
  </div>
- <div class="sheet" id="sheet">
-  <div class="sheet-top"><p id="count" aria-live="polite">12 jobs for you</p><button class="btn" id="give" type="button" aria-pressed="false">Give it to DataKnights</button></div>
-  <ul>
-   <li style="--i:0"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Data cleaning</b><span class="plain">Remove duplicates, old prices and unclear columns.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:1"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>MCP server</b><span class="plain">A secure link that lets your AI read the records you choose.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:2"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Ontology</b><span class="plain">A map of how your customers, products and invoices connect.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:3"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Semantic layer</b><span class="plain">Which figure to use. “Sales” means this column, not that one.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:4"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Agent skills</b><span class="plain">Written steps for a job, such as how to draft your quote.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:5"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Hooks</b><span class="plain">Automatic checks that run every time, such as before a quote goes out.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:6"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Tool schemas</b><span class="plain">Exact instructions for each tool, so your AI uses it correctly.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:7"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Guardrails</b><span class="plain">Limits your AI must keep, such as “never show the cost price”.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:8"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Context window</b><span class="plain">How much your AI can read at one time. We give it only what it needs.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:9"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Access scopes</b><span class="plain">Who in your company can see what.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:12"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Evals</b><span class="plain">Real questions with known answers. We score your AI on them.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li style="--i:11"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Model updates</b><span class="plain">New AI models come out all the time. We test them for you.</span><span class="who"><span class="me">Me</span><span class="dk" aria-hidden="true">DataKnights</span></span></li>
-   <li class="yours" style="--i:12"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Ask a question</b><span class="plain">This is the only job left for you and your team.</span><span class="who"><span class="me">Me</span></span></li>
+ <div class="sheet">
+   <ul>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Data cleaning</b><span class="plain">We remove duplicates, old prices and unclear columns.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>MCP server</b><span class="plain">A secure link that lets your AI read the records you choose.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Ontology</b><span class="plain">A map of how your customers, products and invoices connect.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Semantic layer</b><span class="plain">Which figure to use. “Sales” means this column, not that one.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Agent skills</b><span class="plain">Written steps for a job, such as how to draft your quote.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Hooks</b><span class="plain">Automatic checks that run every time, such as before a quote goes out.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Tool schemas</b><span class="plain">Exact instructions for each tool, so your AI uses it correctly.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Guardrails</b><span class="plain">Limits your AI must keep, such as “never show the cost price”.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Context window</b><span class="plain">How much your AI can read at one time. We give it only what it needs.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Access scopes</b><span class="plain">Who in your company can see what.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Evals</b><span class="plain">Real questions with known answers. We score your AI on them.</span></li>
+   <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Model updates</b><span class="plain">New AI models come out all the time. We test them for you.</span></li>
   </ul>
  </div>
 </div></section>
@@ -322,14 +302,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <script>
 (function(){
- var sheet=document.getElementById('sheet'),btn=document.getElementById('give'),count=document.getElementById('count');
- btn.addEventListener('click',function(){
-  var on=sheet.classList.toggle('given');
-  btn.setAttribute('aria-pressed',on);
-  btn.textContent=on?'Take it back':'Give it to DataKnights';
-  count.textContent=on?'1 job for you, 12 for DataKnights':'12 jobs for you';
-  [].forEach.call(sheet.querySelectorAll('li:not(.yours) .who'),function(w){w.children[0].setAttribute('aria-hidden',on);w.children[1].setAttribute('aria-hidden',!on);});
- });
  var f=document.getElementById('contact');
  f.addEventListener('submit',function(e){
   e.preventDefault();
