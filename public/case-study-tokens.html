@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: how many tokens does AI setup save? | DataKnights</title>
+<meta name="description" content="A simulated test with 3 made-up businesses and 3 Claude models. With clean data and our setup, AI used about half the tokens per question and got every answer right.">
+<meta property="og:title" content="Case study: how many tokens does AI setup save?">
+<meta property="og:description" content="A simulated test with 3 made-up businesses and 3 Claude models. With clean data and our setup, AI used about half the tokens per question and got every answer right.">
+<meta property="og:image" content="https://dataknights.my/images/link-preview-v2.jpg">
+<meta property="og:url" content="https://dataknights.my/case-study-tokens">
+<link rel="icon" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Outfit";src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+ --paper:#fff;--ink:#17222e;--ink-2:#4d5866;--ledger:#f2f5f9;--grid:#dfe5ec;--night:#111b27;
+ --teal:#0d8a7a;--teal-d:#0a6b5f;--marker:#2f6bf0;--red:#c0262d;
+ --grad:linear-gradient(110deg,#0d9488 0%,#2563eb 55%,#7c3aed 100%);
+ --display:"Outfit",system-ui,sans-serif;--body:"Outfit",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font:400 1.0625rem/1.65 var(--body);color:var(--ink);background:var(--paper);border-top:4px solid transparent;border-image:var(--grad) 1}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;font-optical-sizing:auto;text-wrap:balance}
+::selection{background:var(--marker);color:var(--ink)}
+input,textarea{caret-color:var(--marker)}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:300;line-height:1.04;letter-spacing:-.025em}
+h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:300;line-height:1.12;letter-spacing:-.015em}
+h3{font-size:1.25rem;font-weight:500;letter-spacing:0}
+p{margin:0 0 1em;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:12px;font:500 1rem/1 var(--body);background:var(--ink);color:#fff;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:#2b3a4c}
+.btn.arrow::after{content:"";width:30px;height:30px;margin:-8px -14px -8px 0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317222e' stroke-width='2'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .2s}
+.btn.arrow:hover::after{transform:translateX(3px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* header */
+header{border-bottom:1px solid var(--grid);position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:500 1.45rem/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand b{font-weight:500}
+.brand img{height:30px;width:auto;max-width:none}
+.links{display:flex;align-items:center;gap:30px}
+.links a{color:var(--ink);text-decoration:none;font-weight:400;white-space:nowrap}
+.links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.links .btn{padding:11px 20px;color:#fff;white-space:nowrap}
+
+/* hero */
+.hero{padding:96px 0 112px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero p.lead{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:28px 0 36px;max-width:34ch}
+.hero .promise{margin-top:22px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+.hero .promise svg{flex:none}
+.plate{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
+.plate video{display:block;width:100%;height:100%;object-fit:cover}
+
+/* what we do */
+.what{padding:0 0 96px}
+.what .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;border-top:1px solid var(--grid);padding-top:64px}
+.what .big{font-size:clamp(1.4rem,2.3vw,1.85rem);font-weight:300;line-height:1.4;margin:0 0 36px;max-width:none}
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--grid)}
+.offer a{display:block;padding:22px 24px 4px 0;text-decoration:none;color:var(--ink)}
+.offer a+a{padding-left:24px;border-left:1px solid var(--grid)}
+.offer b{display:block;font-weight:500;font-size:1.15rem}
+.offer span{display:block;color:var(--ink-2);margin-top:4px}
+.offer i{font-style:normal;font-size:.85rem;font-weight:500;color:var(--marker)}
+.offer a:hover b{text-decoration:underline;text-underline-offset:4px}
+
+/* who we are */
+.who{background:var(--ledger);padding:128px 0}
+.who .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.who p{color:var(--ink-2);font-size:1.125rem}
+.person{display:flex;gap:20px;align-items:center;margin-top:32px;padding-top:28px;border-top:1px solid var(--grid)}
+.avatar{flex:none;width:72px;height:72px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.5rem;font-weight:400;letter-spacing:.02em}
+.person b{display:block;font-weight:500;font-size:1.15rem}
+.person span{color:var(--ink-2)}
+.person .avatar{color:#fff}
+
+/* test result highlight */
+.proof{padding:0 0 88px}
+.proof .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;border-top:1px solid var(--grid);padding-top:48px}
+.proof h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+.proof p{color:var(--ink-2);margin:14px 0 0}
+.proof .src{font-size:.88rem;margin-top:14px}
+.proof .src a{font-weight:500}
+.bars{display:grid;gap:18px;margin:0}
+.bar{display:grid;grid-template-columns:200px 1fr;gap:6px 18px;align-items:center}
+.bar dt{font-weight:500}
+.bar dd{margin:0;display:flex;align-items:center;gap:14px}
+.bar .track{flex:1;height:14px;border-radius:7px;background:var(--ledger);overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:7px;background:var(--red)}
+.bar.good .fill{background:var(--grad)}
+.bar b{font:300 2.1rem/1 var(--display);letter-spacing:-.02em;min-width:4.2ch;text-align:right;font-variant-numeric:tabular-nums;color:var(--red)}
+.bar.good b{color:var(--teal)}
+.bar small{grid-column:2;color:var(--ink-2);font-size:.9rem}
+
+/* ledger demo */
+.demo{background:var(--ledger);padding:120px 0}
+.demo .intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:40px}
+.demo .intro p{margin:0;color:var(--ink-2)}
+.sheet{background:#fff;border:1px solid var(--grid);border-radius:16px;overflow:hidden}
+.sheet-top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--grid)}
+.q{font-weight:500}
+.q span{font-weight:400;color:var(--ink-2)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 22px;border-bottom:1px solid var(--grid)}
+th{font:500 .9rem/1.2 var(--body);color:var(--ink-2);background:#f7f9fb}
+td.num,th.num{text-align:right}
+.col-new{display:none}
+.unpaid td{transition:background .3s}
+.clean .col-new{display:table-cell}
+.clean .unpaid td{background:#eaf1fe}
+.clean .unpaid .num-new{color:var(--ink-2)}
+.answer{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline;padding:22px}
+.answer b{font:300 2.4rem/1 var(--display);letter-spacing:-.02em;color:var(--red)}
+.clean .answer b{color:var(--teal)}
+.answer small{color:var(--ink-2);font-size:.95rem}
+.note{display:none;margin:0 22px 22px;padding:16px 18px;border:1px solid #c9dafc;border-radius:12px;background:#f3f7ff;font-size:.97rem}
+.clean .note{display:block}
+.demo .after{margin-top:28px;color:var(--ink-2)}
+
+/* how it works */
+.how{padding:128px 0}
+.how .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:72px 1fr;gap:20px;padding:28px 0;border-top:1px solid var(--grid)}
+.steps li:last-child{border-bottom:1px solid var(--grid)}
+.steps li::before{content:counter(s);font:200 3.4rem/.9 var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps h3{margin-bottom:6px}
+.steps p{margin:0;color:var(--ink-2)}
+
+/* ai setup (step 2) */
+.setup{background:var(--night);color:#dfe6f0;padding:128px 0}
+.setup h2{color:#fff;max-width:18ch}
+.setup .top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:44px}
+.setup .top p{margin:0;color:#b9c5d6;font-size:1.125rem}
+.setup .top p b{color:#fff;font-weight:500}
+.setup .plate{box-shadow:0 0 0 1px #2c3d63,0 30px 60px -30px rgba(0,0,0,.6)}
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid #2c3d63}
+.boxes button{font:inherit;text-align:left;align-content:start;background:transparent;color:#9fb0c8;border:0;border-bottom:3px solid transparent;padding:20px 18px 18px 0;cursor:pointer;display:grid;gap:4px;transition:color .2s,border-color .2s}
+.boxes button b{font:500 1.15rem/1.2 var(--display);color:inherit}
+.boxes button span{font-size:.9rem}
+.boxes button:hover{color:#fff}
+.boxes button[aria-selected=true]{color:#fff;border-image:var(--grad) 1}
+.box-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding:36px 0 8px;align-items:start}
+.box-panel[hidden]{display:none}
+.box-panel p{color:#dfe6f0;font-size:1.125rem;margin:0}
+.box-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.box-panel li{background:#1a2635;border:1px solid #2a3a4e;border-radius:12px;padding:12px 16px;color:#fff;font-size:.98rem}
+.box-panel li em{font-style:normal;color:#7fb2ff;font-weight:500}
+@media (prefers-reduced-motion:no-preference){.box-panel:not([hidden]){animation:rise .4s cubic-bezier(.16,1,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+.setup .foot{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;margin-top:44px;padding-top:32px;border-top:1px solid #2c3d63}
+.setup .foot .btn{background:#fff;color:var(--ink)}
+.setup .foot .btn:hover{background:#e6ecf3}
+.setup .foot .btn.arrow::after{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat}
+.setup .foot p{margin:0;color:#b9c5d6;font-size:.95rem;max-width:56ch}
+.setup .tech{margin-top:20px;font-size:.88rem;color:#8393ad;max-width:80ch}
+
+/* faq */
+.faq{padding:128px 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-top:1px solid var(--grid);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--grid)}
+summary{font:400 1.2rem/1.3 var(--display);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;color:var(--marker);font-size:1.6rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:12px 0 0;color:var(--ink-2)}
+
+/* contact */
+.contact{background:var(--night);color:#dfe6f0;padding:128px 0}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.contact h2{color:#fff}
+.contact p{color:#b9c5d6}
+.form{display:grid;gap:18px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form label{display:grid;gap:7px;align-content:start;font-weight:500;color:#fff;font-size:.95rem}
+.form .opt{font-weight:400;color:#9fb0c8}
+.form .lt{display:block}
+.form input,.form textarea{font:inherit;font-weight:400;padding:13px 16px;border-radius:12px;border:1px solid #33445a;background:#1a2635;color:#fff}
+.form input::placeholder,.form textarea::placeholder{color:#8393ad}
+.form .btn{justify-self:start;background:#fff;color:var(--ink)}
+.form .btn:hover{background:#e6ecf3}
+.form .btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.status{margin:0;min-height:1.6em;color:#fff}
+
+footer{padding:36px 0;font-size:.92rem;color:#97a3b3;background:var(--night);border-top:1px solid #243246}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:1080px){.links{gap:20px}}
+@media (max-width:880px){
+ .links{gap:16px}
+ .links a:not(.btn):not(.tab){display:none}
+ .links .tab{padding:10px 0}
+ .brand img{height:24px}
+ .links .btn{padding:10px 14px;font-size:15px}
+ .hero{padding:20px 0 56px}
+ .hero .vid{order:-1;aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
+ .setup .top,.box-panel{grid-template-columns:1fr;gap:24px}
+ .setup{padding:64px 0}
+ .boxes{grid-template-columns:1fr 1fr}
+ .boxes button{padding:14px 10px 12px 0}
+ .setup .vid{aspect-ratio:9/16;max-height:72vh;width:auto;margin:0 auto}
+ .proof{padding-bottom:56px}
+ .what{padding-bottom:64px}
+ .what .wrap,.who .wrap{grid-template-columns:1fr;gap:24px;padding-top:44px}
+ .who{padding:72px 0}
+ .offer{grid-template-columns:1fr}
+ .offer a+a{padding-left:0;border-left:0;border-top:1px solid var(--grid)}
+ .proof .wrap{grid-template-columns:1fr;gap:28px;padding-top:36px}
+ .bar{grid-template-columns:1fr}
+ .bar small{grid-column:1}
+ .bar b{font-size:1.6rem}
+ .hero .wrap,.demo .intro,.how .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:1fr;gap:32px}
+ .demo,.how,.contact{padding:72px 0}
+ .faq{padding:72px 0}
+ th,td{padding:10px 12px;font-size:.92rem}
+ .hide-sm{display:none}
+ .clean .hide-sm{display:none}
+ .steps li{grid-template-columns:52px 1fr}
+ .answer{grid-template-columns:1fr;gap:6px}
+ .steps li::before{font-size:2.3rem}
+}
+@media (max-width:389px){nav .brand img{height:20px}nav .links{gap:10px}}
+@media (max-width:349px){nav .brand img{height:16px}nav .links .btn{padding:10px 11px;font-size:14px}}
+</style>
+<style>
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{background:#e6ecf3}
+.btn.light.arrow::after{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat}
+.cs-hero{padding:96px 0 72px}
+.cs-hero h1{font-size:clamp(2.3rem,5vw,3.8rem);max-width:16ch}
+.cs-hero .lead{font-size:1.2rem;color:var(--ink-2);margin:24px 0 0;max-width:58ch}
+.label{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:10px 16px;border:1px solid #c9dafc;background:#f3f7ff;border-radius:999px;font-size:.95rem}
+.cs{padding:72px 0;border-top:1px solid var(--grid)}
+.cs .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.cs .wrap>*{min-width:0}
+.cs h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.cs p,.cs li{color:var(--ink-2)}
+.cs ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.cs ul b{color:var(--ink)}
+.tbl{border:1px solid var(--grid);border-radius:16px;overflow:auto}
+.tbl table{min-width:560px}
+.tbl .num{white-space:nowrap}
+.tbl td b{font-weight:600;color:var(--ink)}
+.tbl tfoot td{font-weight:600;background:#f7f9fb;border-bottom:0}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--grid);border-radius:16px;overflow:hidden;margin:20px 0}
+.big div{padding:20px 22px}
+.big div+div{border-left:1px solid var(--grid)}
+.big small{display:block;color:var(--ink-2);font-size:.9rem}
+.big b{font:300 2.1rem/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big .bad b{color:var(--red)}
+.big .ok b{color:var(--teal)}
+@media (max-width:880px){.cs .wrap{grid-template-columns:1fr;gap:20px}.cs-hero{padding:40px 0 32px}.cs{padding:44px 0}.big{grid-template-columns:1fr}.big div+div{border-left:0;border-top:1px solid var(--grid)}}
+</style>
+<style>
+.chart{margin:8px 0 0}
+.chart h3{font-size:1.05rem;margin:0 0 4px}
+.chart .sub{font-size:.92rem;color:var(--ink-2);margin:0 0 16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem;color:var(--ink-2);margin:0 0 18px;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.k-off{background:#6b7785}.k-on{background:var(--grad)}
+.grp{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--grid)}
+.grp:last-child{border-bottom:1px solid var(--grid)}
+.grp>b{font-weight:500;grid-row:span 2;align-self:center}
+.grp>b small{display:block;font-weight:400;color:var(--ink-2);font-size:.85rem}
+.row{display:flex;align-items:center;gap:12px;cursor:default}
+.row .track{flex:1;height:14px;position:relative}
+.row .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:#6b7785}
+.row.on .fill{background:var(--grad)}
+.row .v{font-variant-numeric:tabular-nums;min-width:4.6ch;text-align:right;font-weight:500;color:var(--ink)}
+.row:hover .fill,.row:focus .fill{filter:brightness(1.12)}
+.axis{display:grid;grid-template-columns:170px 1fr;gap:18px;font-size:.8rem;color:var(--ink-2);margin-top:6px}
+.axis span{display:flex;justify-content:space-between;padding-right:calc(4.6ch + 12px)}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--night);color:#fff;font-size:.88rem;line-height:1.35;padding:8px 12px;border-radius:8px;max-width:280px;opacity:0;transition:opacity .12s}
+.tip.show{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--grid);border-radius:16px;overflow:hidden;margin:0 0 8px}
+.stats div{padding:20px 22px}
+.stats div+div{border-left:1px solid var(--grid)}
+.stats small{display:block;color:var(--ink-2);font-size:.9rem}
+.stats b{font:300 2.4rem/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats b span{color:#6b7785}
+.stats b em{font-style:normal;color:var(--teal)}
+details.data{margin-top:16px;border:0;padding:0}
+details.data summary{font:500 .95rem/1.3 var(--body);color:var(--teal);justify-content:flex-start}
+details.data summary::after{content:none}
+details.data .tbl{margin-top:12px}
+.parts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--grid)}
+.parts li{padding:16px 18px 16px 0;border-bottom:1px solid var(--grid)}
+.parts li:nth-child(even){padding-left:18px;border-left:1px solid var(--grid)}
+.parts b{display:block;color:var(--ink);font-weight:500}
+@media (max-width:880px){.grp,.axis{grid-template-columns:1fr}.grp>b{grid-row:auto}.axis>i{display:none}.stats{grid-template-columns:1fr}.stats div+div{border-left:0;border-top:1px solid var(--grid)}.parts{grid-template-columns:1fr}.parts li:nth-child(even){padding-left:0;border-left:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+ <a class="brand" href="/"><img src="images/logo.png" alt="DataKnights" width="264" height="44"></a>
+ <div class="links"><a href="/#what">What we do</a><a href="/#how">How it works</a><a href="/#ai-setup">AI setup</a><a class="tab" href="ai-team">AI team</a><a href="case-study" aria-current="page">Case study</a><a class="btn" href="/#start">Contact us</a></div>
+</nav></div></header>
+
+<main>
+<section class="cs-hero"><div class="wrap">
+ <h1>In our test, clean data and setup cut AI tokens by about half</h1>
+ <p class="lead">AI use is measured in tokens. We asked 3 AI models the same 6 questions, first with messy files, then with clean data and our setup.</p>
+ <p class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>A test with made-up businesses. The results are measured, but these are not our clients.</p>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <h2>The short answer</h2>
+ <div>
+  <div class="stats">
+   <div><small>Tokens per question, average</small><b><span>24.8k</span> → <em>12.9k</em></b></div>
+   <div><small>Right answers</small><b><span>5/18</span> → <em>18/18</em></b></div>
+  </div>
+  <p style="margin-top:20px">Without the setup, the AI spends tokens on cleaning the file and guessing what your words mean.</p>
+ </div>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <div>
+  <h2>Tokens per question, by AI model</h2>
+  <p>Average of 6 questions. Shorter is better.</p>
+ </div>
+ <div class="chart">
+  <ul class="legend"><li><i class="k-off"></i>Messy files</li><li><i class="k-on"></i>Clean data + setup</li></ul>
+  <div class="grp"><b>Small AI<small>Claude Haiku 5.5, 47% fewer</small></b>
+   <div class="row" tabindex="0" data-tip="Small AI, without setup: 28,669 tokens per question on average"><span class="track"><span class="fill" style="width:95.6%"></span></span><span class="v">28.7k</span></div>
+   <div class="row on" tabindex="0" data-tip="Small AI, with setup: 15,078 tokens per question on average"><span class="track"><span class="fill" style="width:50.3%"></span></span><span class="v">15.1k</span></div>
+  </div>
+  <div class="grp"><b>Medium AI<small>Claude Sonnet 5.6, 52% fewer</small></b>
+   <div class="row" tabindex="0" data-tip="Medium AI, without setup: 25,174 tokens per question on average"><span class="track"><span class="fill" style="width:83.9%"></span></span><span class="v">25.2k</span></div>
+   <div class="row on" tabindex="0" data-tip="Medium AI, with setup: 12,025 tokens per question on average"><span class="track"><span class="fill" style="width:40.1%"></span></span><span class="v">12.0k</span></div>
+  </div>
+  <div class="grp"><b>Large AI<small>Claude Opus 5.6, 43% fewer</small></b>
+   <div class="row" tabindex="0" data-tip="Large AI, without setup: 20,619 tokens per question on average"><span class="track"><span class="fill" style="width:68.7%"></span></span><span class="v">20.6k</span></div>
+   <div class="row on" tabindex="0" data-tip="Large AI, with setup: 11,684 tokens per question on average"><span class="track"><span class="fill" style="width:38.9%"></span></span><span class="v">11.7k</span></div>
+  </div>
+  <div class="axis"><i></i><span><span>0</span><span>15k</span><span>30k</span></span></div>
+ </div>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <h2>A small AI can do the job</h2>
+ <div>
+  <p>With the setup, the small AI got all 6 answers right. The large AI without the setup got 2 of 6. At list prices of December 2026, each token of the small AI costs 1/40 of the large one.</p>
+  <details class="data"><summary>Show all the numbers as a table</summary>
+   <div class="tbl"><table>
+    <thead><tr><th>AI model</th><th>Files</th><th class="num">Tokens, 6 questions</th><th class="num">Right</th><th class="num">Price per 1M tokens, in / out</th></tr></thead>
+    <tbody>
+     <tr><td>Small (Haiku 5.5)</td><td>Messy</td><td class="num">172,016</td><td class="num">1 / 6</td><td class="num">US$0.10 / 0.50</td></tr>
+     <tr><td>Small (Haiku 5.5)</td><td>Clean + setup</td><td class="num"><b>90,465</b></td><td class="num"><b>6 / 6</b></td><td class="num">US$0.10 / 0.50</td></tr>
+     <tr><td>Medium (Sonnet 5.6)</td><td>Messy</td><td class="num">151,044</td><td class="num">2 / 6</td><td class="num">US$2 / 10</td></tr>
+     <tr><td>Medium (Sonnet 5.6)</td><td>Clean + setup</td><td class="num"><b>72,152</b></td><td class="num"><b>6 / 6</b></td><td class="num">US$2 / 10</td></tr>
+     <tr><td>Large (Opus 5.6)</td><td>Messy</td><td class="num">123,716</td><td class="num">2 / 6</td><td class="num">US$4 / 20</td></tr>
+     <tr><td>Large (Opus 5.6)</td><td>Clean + setup</td><td class="num"><b>70,101</b></td><td class="num"><b>6 / 6</b></td><td class="num">US$4 / 20</td></tr>
+    </tbody>
+   </table></div>
+  </details>
+ </div>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <h2>Please read this test with care</h2>
+ <ul>
+  <li>This is a small test: 36 runs, each question asked once per model and setup.</li>
+  <li>We wrote the questions and the setup. 4 of the 6 questions use business words, such as "VIP", that only the setup explains. For the 2 plain questions, the messy files gave 5 of 6 right answers, and the setup saved 40% of the tokens.</li>
+  <li>We counted the tokens for the question, the files and the answer, once each. We left out the AI app's own fixed instructions, which are the same with and without the setup. With them, the saving in our test tool was 15%.</li>
+  <li>If you pay a fixed monthly price for your AI, fewer tokens do not lower the bill. You can ask more before you reach your limit.</li>
+  <li>We tested Claude models only, not ChatGPT or Gemini.</li>
+  <li>Our <a href="case-study-ai-setup">earlier test</a> showed only 2 to 3% fewer tokens. It compared clean data with and without setup, asked 14 questions at once and counted the fixed instructions.</li>
+ </ul>
+</div></section>
+
+<section class="contact"><div class="wrap">
+ <div><h2>Get more from your AI</h2></div>
+ <div>
+  <p>Start with free data cleaning, for a limited number of companies until 31 March 2027. When you are ready, we set up your AI with your words and rules.</p>
+  <a class="btn arrow light" href="/#start">Contact us</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>&copy; 2026 DataKnights, dataknights.my</span>
+ <span>Your data stays yours. We use it only to clean it for you, we never sell or share it, and we delete our copies when you ask.</span>
+</div></footer>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<script>
+(function(){var t=document.getElementById('tip');
+function show(e,el){t.textContent=el.dataset.tip;t.classList.add('show');var r=el.getBoundingClientRect();var x=e&&e.clientX!=null?e.clientX:r.left+r.width/2,y=e&&e.clientY!=null?e.clientY:r.top;t.style.left=Math.min(x+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=Math.max(y-t.offsetHeight-12,8)+'px'}
+document.querySelectorAll('[data-tip]').forEach(function(el){el.addEventListener('mousemove',function(e){show(e,el)});el.addEventListener('focus',function(){show(null,el)});el.addEventListener('mouseleave',function(){t.classList.remove('show')});el.addEventListener('blur',function(){t.classList.remove('show')})})})();
+</script>
+</body>
+</html>
