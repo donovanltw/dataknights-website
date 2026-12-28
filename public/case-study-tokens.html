@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case study: how many tokens does AI setup save? | DataKnights</title>
-<meta name="description" content="A simulated test with 3 made-up businesses and 3 Claude models. With clean data and our setup, AI used about half the tokens per question and got every answer right.">
-<meta property="og:title" content="Case study: how many tokens does AI setup save?">
-<meta property="og:description" content="A simulated test with 3 made-up businesses and 3 Claude models. With clean data and our setup, AI used about half the tokens per question and got every answer right.">
+<title>Case study: how much AI cost does setup save? | DataKnights</title>
+<meta name="description" content="A simulated test with 3 made-up businesses. With clean data and our setup, the estimated AI cost of 1,000 questions fell from US$82 to US$47 on a large AI model, and every answer was right.">
+<meta property="og:title" content="Case study: how much AI cost does setup save?">
+<meta property="og:description" content="A simulated test with 3 made-up businesses. With clean data and our setup, the estimated AI cost of 1,000 questions fell from US$82 to US$47 on a large AI model, and every answer was right.">
 <meta property="og:image" content="https://dataknights.my/images/link-preview-v2.jpg">
 <meta property="og:url" content="https://dataknights.my/case-study-tokens">
 <link rel="icon" href="images/favicon.png">
@@ -311,17 +311,17 @@ details.data .tbl{margin-top:12px}
 
 <main>
 <section class="cs-hero"><div class="wrap">
- <h1>In our test, clean data and setup cut AI tokens by about half</h1>
- <p class="lead">AI use is measured in tokens. We asked 3 AI models the same 6 questions, first with messy files, then with clean data and our setup.</p>
- <p class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>A test with made-up businesses. The results are measured, but these are not our clients.</p>
+ <h1>In our test, clean data and setup cut AI cost by about half</h1>
+ <p class="lead">AI companies charge by the token, a small piece of text. We asked 3 AI models the same 6 questions, first with messy files, then with clean data and our setup.</p>
+ <p class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>A test with made-up businesses, not our clients. Tokens and answers are measured, dollars are estimated.</p>
 </div></section>
 
 <section class="cs"><div class="wrap">
  <h2>The short answer</h2>
  <div>
   <div class="stats">
-   <div><small>Tokens per question, average</small><b><span>24.8k</span> → <em>12.9k</em></b></div>
-   <div><small>Right answers</small><b><span>5/18</span> → <em>18/18</em></b></div>
+   <div><small>Large AI, estimated cost of 1,000 questions</small><b><span>US$82</span> → <em>US$47</em></b></div>
+   <div><small>Right answers, all 3 AI models</small><b><span>5/18</span> → <em>18/18</em></b></div>
   </div>
   <p style="margin-top:20px">Without the setup, the AI spends tokens on cleaning the file and guessing what your words mean.</p>
  </div>
@@ -330,19 +330,19 @@ details.data .tbl{margin-top:12px}
 <section class="cs"><div class="wrap">
  <div>
   <h2>Tokens per question, by AI model</h2>
-  <p>Average of 6 questions. Shorter is better.</p>
+  <p>Average of 6 questions. Shorter is better. Under each name is the cost.</p>
  </div>
  <div class="chart">
   <ul class="legend"><li><i class="k-off"></i>Messy files</li><li><i class="k-on"></i>Clean data + setup</li></ul>
-  <div class="grp"><b>Small AI<small>Claude Haiku 5.5, 47% fewer</small></b>
+  <div class="grp"><b>Small AI<small>US$2.87 → US$1.51 per 1,000 questions</small></b>
    <div class="row" tabindex="0" data-tip="Small AI, without setup: 28,669 tokens per question on average"><span class="track"><span class="fill" style="width:95.6%"></span></span><span class="v">28.7k</span></div>
    <div class="row on" tabindex="0" data-tip="Small AI, with setup: 15,078 tokens per question on average"><span class="track"><span class="fill" style="width:50.3%"></span></span><span class="v">15.1k</span></div>
   </div>
-  <div class="grp"><b>Medium AI<small>Claude Sonnet 5.6, 52% fewer</small></b>
+  <div class="grp"><b>Medium AI<small>US$50 → US$24 per 1,000 questions</small></b>
    <div class="row" tabindex="0" data-tip="Medium AI, without setup: 25,174 tokens per question on average"><span class="track"><span class="fill" style="width:83.9%"></span></span><span class="v">25.2k</span></div>
    <div class="row on" tabindex="0" data-tip="Medium AI, with setup: 12,025 tokens per question on average"><span class="track"><span class="fill" style="width:40.1%"></span></span><span class="v">12.0k</span></div>
   </div>
-  <div class="grp"><b>Large AI<small>Claude Opus 5.6, 43% fewer</small></b>
+  <div class="grp"><b>Large AI<small>US$82 → US$47 per 1,000 questions</small></b>
    <div class="row" tabindex="0" data-tip="Large AI, without setup: 20,619 tokens per question on average"><span class="track"><span class="fill" style="width:68.7%"></span></span><span class="v">20.6k</span></div>
    <div class="row on" tabindex="0" data-tip="Large AI, with setup: 11,684 tokens per question on average"><span class="track"><span class="fill" style="width:38.9%"></span></span><span class="v">11.7k</span></div>
   </div>
@@ -353,17 +353,17 @@ details.data .tbl{margin-top:12px}
 <section class="cs"><div class="wrap">
  <h2>A small AI can do the job</h2>
  <div>
-  <p>With the setup, the small AI got all 6 answers right. The large AI without the setup got 2 of 6. At list prices of December 2026, each token of the small AI costs 1/40 of the large one.</p>
+  <p>With the setup, the small AI got all 6 answers right. The large AI without the setup got 2 of 6. So 1,000 questions can cost <b>US$1.51 instead of US$82</b>.</p>
   <details class="data"><summary>Show all the numbers as a table</summary>
    <div class="tbl"><table>
-    <thead><tr><th>AI model</th><th>Files</th><th class="num">Tokens, 6 questions</th><th class="num">Right</th><th class="num">Price per 1M tokens, in / out</th></tr></thead>
+    <thead><tr><th>AI model</th><th>Files</th><th class="num">Tokens, 6 questions</th><th class="num">Right</th><th class="num">Price per 1M tokens, in / out</th><th class="num">Cost of 1,000 questions</th></tr></thead>
     <tbody>
-     <tr><td>Small (Haiku 5.5)</td><td>Messy</td><td class="num">172,016</td><td class="num">1 / 6</td><td class="num">US$0.10 / 0.50</td></tr>
-     <tr><td>Small (Haiku 5.5)</td><td>Clean + setup</td><td class="num"><b>90,465</b></td><td class="num"><b>6 / 6</b></td><td class="num">US$0.10 / 0.50</td></tr>
-     <tr><td>Medium (Sonnet 5.6)</td><td>Messy</td><td class="num">151,044</td><td class="num">2 / 6</td><td class="num">US$2 / 10</td></tr>
-     <tr><td>Medium (Sonnet 5.6)</td><td>Clean + setup</td><td class="num"><b>72,152</b></td><td class="num"><b>6 / 6</b></td><td class="num">US$2 / 10</td></tr>
-     <tr><td>Large (Opus 5.6)</td><td>Messy</td><td class="num">123,716</td><td class="num">2 / 6</td><td class="num">US$4 / 20</td></tr>
-     <tr><td>Large (Opus 5.6)</td><td>Clean + setup</td><td class="num"><b>70,101</b></td><td class="num"><b>6 / 6</b></td><td class="num">US$4 / 20</td></tr>
+     <tr><td>Small (Haiku 5.5)</td><td>Messy</td><td class="num">172,016</td><td class="num">1 / 6</td><td class="num">US$0.10 / 0.50</td><td class="num">US$2.87</td></tr>
+     <tr><td>Small (Haiku 5.5)</td><td>Clean + setup</td><td class="num"><b>90,465</b></td><td class="num"><b>6 / 6</b></td><td class="num">US$0.10 / 0.50</td><td class="num">US$1.51</td></tr>
+     <tr><td>Medium (Sonnet 5.6)</td><td>Messy</td><td class="num">151,044</td><td class="num">2 / 6</td><td class="num">US$2 / 10</td><td class="num">US$50.35</td></tr>
+     <tr><td>Medium (Sonnet 5.6)</td><td>Clean + setup</td><td class="num"><b>72,152</b></td><td class="num"><b>6 / 6</b></td><td class="num">US$2 / 10</td><td class="num">US$24.05</td></tr>
+     <tr><td>Large (Opus 5.6)</td><td>Messy</td><td class="num">123,716</td><td class="num">2 / 6</td><td class="num">US$4 / 20</td><td class="num">US$82.48</td></tr>
+     <tr><td>Large (Opus 5.6)</td><td>Clean + setup</td><td class="num"><b>70,101</b></td><td class="num"><b>6 / 6</b></td><td class="num">US$4 / 20</td><td class="num">US$46.73</td></tr>
     </tbody>
    </table></div>
   </details>
@@ -376,6 +376,7 @@ details.data .tbl{margin-top:12px}
   <li>This is a small test: 36 runs, each question asked once per model and setup.</li>
   <li>We wrote the questions and the setup. 4 of the 6 questions use business words, such as "VIP", that only the setup explains. For the 2 plain questions, the messy files gave 5 of 6 right answers, and the setup saved 40% of the tokens.</li>
   <li>We counted the tokens for the question, the files and the answer, once each. We left out the AI app's own fixed instructions, which are the same with and without the setup. With them, the saving in our test tool was 15%.</li>
+  <li>The dollar figures are estimates. We multiplied the tokens by the list price for input tokens on 28 December 2026. Tokens that the AI writes cost 5 times more, and an AI app adds its own instructions, so a real bill is higher and the saving can be different.</li>
   <li>If you pay a fixed monthly price for your AI, fewer tokens do not lower the bill. You can ask more before you reach your limit.</li>
   <li>We tested Claude models only, not ChatGPT or Gemini.</li>
   <li>Our <a href="case-study-ai-setup">earlier test</a> showed only 2 to 3% fewer tokens. It compared clean data with and without setup, asked 14 questions at once and counted the fixed instructions.</li>
