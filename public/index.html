@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DataKnights | Getting wrong AI answers? Fix your setup and data</title>
-<meta name="description" content="Getting wrong AI answers? You need a proper AI setup and clean data. DataKnights can help. Data clean-up is free.">
+<title>DataKnights | Don’t hire an AI team. Rent ours.</title>
+<meta name="description" content="We set up AI for your business, and keep improving it every month. Data clean-up is free.">
 <meta property="og:title" content="DataKnights | Getting wrong AI answers? Fix your setup and data">
 <meta property="og:description" content="Getting wrong AI answers? You need a proper AI setup and clean data. Contact us and we will help you.">
 <meta property="og:image" content="https://dataknights.my/images/link-preview-v2.jpg">
@@ -74,6 +74,9 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .plate video:fullscreen{object-fit:contain;background:#000}
 
 /* what we do */
+.wrong{border-top:1px solid var(--grid);padding:64px 0 72px}
+.wrong .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.wrong p{font-size:1.15rem;color:var(--ink-2)}
 .what{padding:0 0 96px}
 .what .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;padding-top:96px}
 .what .big{font-size:clamp(1.4rem,2.3vw,1.85rem);font-weight:300;line-height:1.4;margin:0 0 36px;max-width:none}
@@ -225,6 +228,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .setup .vid{aspect-ratio:9/16;width:100%;margin:0 auto}
  .proof{padding-bottom:56px}
  .what{padding-bottom:64px}
+ .wrong{padding:44px 0 48px}
+ .wrong .wrap{grid-template-columns:1fr;gap:18px}
  .what .wrap,.who .wrap{grid-template-columns:1fr;gap:24px;padding-top:44px}
  .who{padding:72px 0}
  .offer{grid-template-columns:1fr}
@@ -256,11 +261,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <main>
 <section class="hero"><div class="wrap">
  <div>
-  <h1>Getting wrong AI answers? <span class="grad">You need a proper setup and clean data.</span></h1>
-  <p class="lead">Contact us and we will help you. We clean your data and connect it to the AI you already use, <mark class="free">free</mark>. Then we set up your AI to give the right answers.</p>
+  <h1>Don’t hire an AI team. <span class="grad">Rent ours.</span></h1>
+  <p class="lead">We set up AI for your business, and keep improving it every month.</p>
   <a class="btn arrow" href="#start">Contact us</a>
   <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Your data stays yours. We never sell or share it.</p>
  </div>
+</div></section>
+
+<section class="wrong" aria-labelledby="wrong-h"><div class="wrap">
+ <h2 id="wrong-h">Getting wrong AI answers? <span class="grad">You need a proper setup and clean data.</span></h2>
+ <p>We clean your data and connect it to the AI you already use, <mark class="free">free</mark>. Then we set up your AI to give the right answers.</p>
 </div></section>
 
 <section class="setup" id="video" aria-labelledby="video-h"><div class="wrap">
@@ -393,7 +403,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="faq" id="faq"><div class="wrap">
  <div><h2>Questions people ask us</h2></div>
  <div>
-  <details><summary>What's the catch with free?</summary><p>The first clean-up of your data is <mark class="free">free</mark>. We charge only if you want us to keep it clean every month, or to build an AI tool on top of it. Your data is not the payment. We never sell or share it.</p></details>
+  <details><summary>What's the catch with free?</summary><p>The first clean-up of your data is <mark class="free">free</mark>. We charge only if you want us to set up your AI, or to keep improving it every month. Your data is not the payment. We never sell or share it.</p></details>
   <details><summary>Do I need AI setup too?</summary><p>Not always. If you only ask your AI simple questions, clean data may be enough. If you want it to draft quotes, reply to customers or send reminders, it needs your words, rules and jobs set up first. After your <mark class="free">free</mark> clean-up, we tell you honestly which one you need.</p></details>
   <details><summary>Who owns my data?</summary><p>You do. You choose which records to connect. Before we connect anything, we walk you through what your AI tool will be able to see.</p></details>
   <details><summary>What is MCP?</summary><p>MCP stands for Model Context Protocol. Think of it as a standard plug for AI tools. It lets compatible tools ask for information through one connection, and the permissions on that connection decide what they can see.</p></details>
