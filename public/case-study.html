@@ -271,6 +271,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .big div+div{border-left:1px solid var(--grid)}
 .big small{display:block;color:var(--ink-2);font-size:.9rem}
 .big b{font:300 2.1rem/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big .v{margin:8px 0 0}.big .v strong{font-weight:600}.big .bad strong{color:var(--red)}.big .ok strong{color:var(--teal)}
 .big .bad b{color:var(--red)}
 .big .ok b{color:var(--teal)}
 .chart{border:1px solid var(--grid);border-radius:16px;padding:20px 22px;margin:0 0 20px}
@@ -370,14 +371,10 @@ details.nums{border:0;padding:0}details.nums summary{font:500 .95rem/1.3 var(--b
 <section class="cs"><div class="wrap">
  <div><h2>Why duplicates fool AI</h2></div>
  <div>
-  <ul>
-   <li>Our messy test file had some customers in it two times.</li>
-   <li>We asked: “How many customers are in Johor?”</li>
-   <li>The basic AI counted the duplicates.</li>
-  </ul>
+  <h3>“How many customers are in Johor?”</h3>
   <div class="big">
-   <div class="bad"><small>Basic AI with the messy file</small><b>26</b></div>
-   <div class="ok"><small>Basic AI with the clean file</small><b>23</b></div>
+   <div class="bad"><small>Messy file: the AI said</small><b>26</b><p class="v"><strong>❌ Wrong.</strong> It counted some customers two times.</p></div>
+   <div class="ok"><small>Clean file: the AI said</small><b>23</b><p class="v"><strong>✅ Right.</strong></p></div>
   </div>
  </div>
 </div></section>
