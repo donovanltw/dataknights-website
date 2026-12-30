@@ -60,6 +60,7 @@ p{margin:0 0 1em}
 <p><a class="btn" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=DataKnights&amp;connectorUrl=https%3A%2F%2Fconnect.dataknights.my%2Fmcp" target="_blank" rel="noopener">Add DataKnights to Claude</a></p>
 <picture><source media="(max-width:640px)" srcset="images/claude-setup/2-add-phone.webp" width="342" height="744"><img class="shot" src="images/claude-setup/2-add.webp" width="720" height="555" alt="The window Add custom connector, with the address connect.dataknights.my and the button Continue" loading="lazy"></picture>
 <p>Claude shows two warnings. The first says that a link (our button) filled in the address. The second says that Anthropic, the company behind Claude, has not checked our app. Go on only if the address is <b>https://connect.dataknights.my/mcp</b>.</p>
+<p class="small">You see an error after Continue? Our system can need two minutes to start. Wait two minutes, then click the button again.</p>
 <p class="small">Your company has a Claude Team or Enterprise plan? The Owner of the plan adds DataKnights first. <a href="https://connect.dataknights.my/guide/ai">See how</a>.</p></section>
 
 <section class="panel"><h2>3. Sign in and allow</h2>
@@ -69,7 +70,7 @@ p{margin:0 0 1em}
 <picture><source media="(max-width:640px)" srcset="images/claude-setup/3-allow-phone.webp" width="684" height="1416"><img class="shot" src="images/claude-setup/3-allow.webp" width="960" height="1110" alt="The DataKnights page: Claude wants to read the clean data of Your Company. Buttons Allow and Do not allow" loading="lazy"></picture>
 <p>Claude opens again and shows <b>Connected</b>.</p>
 <picture><img class="shot" src="images/claude-setup/3-connected.webp" width="474" height="330" alt="The DataKnights page in Claude with the word Connected" loading="lazy"></picture>
-<p class="small">You see an error? Our page can need one minute to start. Wait one minute, then click Connect again. No DataKnights account? <a href="https://connect.dataknights.my/signup">Start free</a>.</p></section>
+<p class="small">You see an error? Our system can need two minutes to start. Wait two minutes, then click Connect again. No DataKnights account? <a href="https://connect.dataknights.my/signup">Start free</a>.</p></section>
 
 <section class="panel"><h2>4. Say hi</h2>
 <p>Click the button. It copies this message and opens Claude. Paste the message in the box and send it.</p>
@@ -93,7 +94,7 @@ You use a different AI app? <a href="https://connect.dataknights.my/guide/ai">Se
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click',function(){navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){b.textContent='Copied'},function(){})});
 });
-// Connect sleeps after 15 quiet minutes and needs about one minute to start. Wake it now, so that it is ready at step 2.
+// Connect sleeps after 15 quiet minutes and needs up to two minutes to start (100 seconds on 30 Dec 2026). Wake it now, so that it is ready at step 2.
 // While this page is on the screen, keep it awake for one hour at most.
 (function(){
   var start=Date.now();
