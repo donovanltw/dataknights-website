@@ -73,7 +73,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .setup{background:var(--night);color:#dfe6f0;padding:128px 0}
 .setup h2{color:#fff}
 .owners{padding:96px 0}
-.owners ul{list-style:none;margin:0;padding:0}
+.owners ul{list-style:none;margin:36px 0 0;padding:0}
 .owners li{padding:18px 0;border-top:1px solid #2c3d63;color:#b9c5d6;font-size:1.125rem}
 .owners li b{display:block;color:#fff;font-weight:500}
 .owners li span{display:block;font-size:.95rem;margin-top:4px}
@@ -146,7 +146,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 /* how we work: clean data first, then the setup */
 .see{background:var(--ledger);padding:96px 0;scroll-margin-top:72px}
-.see .wrap,.owners .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.owners .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:80px;align-items:center}
+.owners .plate{border-radius:20px;overflow:hidden;aspect-ratio:9/16;background:#fff}
+.owners video{display:block;width:100%;height:100%;object-fit:cover}
+.owners video:fullscreen{object-fit:contain;background:#000}
+.see .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
 .see .pts{margin:0;gap:14px}
 
 @media (max-width:880px){
@@ -159,7 +163,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
  .hero p.lead{margin:20px 0 16px}
  .setup,.faq,.contact{padding:64px 0}
- .see{padding:56px 0}.see .wrap,.owners .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
+ .see{padding:56px 0}.see .wrap,.owners .wrap{grid-template-columns:minmax(0,1fr);gap:24px}.owners ul{display:none}.owners .plate{width:100%;max-width:280px;margin:0 auto}#video{scroll-margin-top:56px}
  .setup{scroll-margin-top:56px}
  .owners{padding:56px 0 64px}
 
@@ -259,14 +263,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  </ul>
 </div></section>
 
-<section class="setup owners" id="owners" aria-labelledby="owners-h"><div class="wrap">
+<section class="setup owners" id="video" aria-labelledby="owners-h"><div class="wrap">
+ <div id="owners">
  <h2 id="owners-h">Which owner are you?</h2>
  <ul>
-  <li>“I don’t even know what to ask AI.” <b>Get an AI that asks you first.</b></li>
   <li>“I tried AI. The answers were too general.” <b>It does not know your business. We teach it.</b></li>
   <li>“AI gave me a wrong answer. It sounded sure.” <b>Give it your rules. Then we check it.</b><span>An AI can still be wrong.</span></li>
+  <li>“I don’t even know what to ask AI.” <b>Get an AI that asks you first.</b></li>
   <li>“I have no time to learn AI. Should I hire someone?” <b>Don’t hire an AI team. Rent ours.</b></li>
  </ul>
+ </div>
+ <div class="plate"><video id="ad" muted loop playsinline controls preload="none" poster="media/four-owners-v4-9x16.jpg" width="1080" height="1920" aria-label="28-second video, no sound. Four business owners talk about AI. One got answers that were too general. One got a wrong answer. One does not know what to ask. One has no time to learn AI. DataKnights sets up the AI, checks it and keeps improving it.">
+  <source src="media/four-owners-v4-9x16.mp4" type="video/mp4">
+ </video></div>
 </div></section>
 
 <section class="cost" id="cost" aria-labelledby="cost-h"><div class="wrap">
@@ -332,6 +341,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    st.textContent='Your message was not sent. Check your connection and try again, or email hello@dataknights.my.';
   }).then(function(){b.disabled=false;});
  });
+ /* Video: loads and plays only while on screen */
+ var v=document.getElementById('ad');
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window)
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause();});},{threshold:.4}).observe(v);
 })();
 </script>
 </body>
