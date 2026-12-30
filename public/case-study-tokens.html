@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI cost fell from US$82 to US$47 in our test | DataKnights</title>
-<meta name="description" content="In our test, the estimated cost of 1,000 questions to a large AI fell from US$82 to US$47 with clean data and our setup.">
-<meta property="og:title" content="AI cost fell from US$82 to US$47 in our test">
-<meta property="og:description" content="In our test, the estimated cost of 1,000 questions to a large AI fell from US$82 to US$47 with clean data and our setup.">
+<title>Same AI. Same question. Only one answer was right. | DataKnights</title>
+<meta name="description" content="In our test, an AI gave a wrong total with messy files. With clean data and our setup, all 18 answers were right.">
+<meta property="og:title" content="Same AI. Same question. Only one answer was right.">
+<meta property="og:description" content="In our test, an AI gave a wrong total with messy files. With clean data and our setup, all 18 answers were right.">
 <meta property="og:image" content="https://dataknights.my/images/link-preview-v2.jpg">
 <meta property="og:url" content="https://dataknights.my/case-study-tokens">
 <link rel="icon" href="images/favicon.png">
@@ -274,27 +274,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .legend li{display:flex;align-items:center;gap:8px}
 .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .k-off{background:#6b7785}.k-on{background:var(--grad)}
-.grp{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--grid)}
-.grp:last-child{border-bottom:1px solid var(--grid)}
-.grp>b{font-weight:500;grid-row:span 2;align-self:center}
-.grp>b small{display:block;font-weight:400;color:var(--ink-2);font-size:.85rem}
-.row{display:flex;align-items:center;gap:12px;cursor:default}
-.row .track{flex:1;height:14px;position:relative}
-.row .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:#6b7785}
-.row.on .fill{background:var(--grad)}
-.row .v{font-variant-numeric:tabular-nums;min-width:4.6ch;text-align:right;font-weight:500;color:var(--ink)}
-.row:hover .fill,.row:focus .fill{filter:brightness(1.12)}
-.axis{display:grid;grid-template-columns:170px 1fr;gap:18px;font-size:.8rem;color:var(--ink-2);margin-top:6px}
-.axis span{display:flex;justify-content:space-between;padding-right:calc(4.6ch + 12px)}
 .tip{position:fixed;z-index:50;pointer-events:none;background:var(--night);color:#fff;font-size:.88rem;line-height:1.35;padding:8px 12px;border-radius:8px;max-width:280px;opacity:0;transition:opacity .12s}
 .tip.show{opacity:1}
-.stats{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--grid);border-radius:16px;overflow:hidden;margin:0 0 8px}
-.stats div{padding:20px 22px}
-.stats div+div{border-left:1px solid var(--grid)}
-.stats small{display:block;color:var(--ink-2);font-size:.9rem}
-.stats b{font:300 2.1rem/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stats b span{color:#6b7785}
-.stats b em{font-style:normal;color:var(--teal)}
 details.data{margin-top:16px;border:0;padding:0}
 details.data summary{font:500 .95rem/1.3 var(--body);color:var(--teal);justify-content:flex-start}
 details.data summary::after{content:none}
@@ -313,6 +294,37 @@ details.data .tbl{margin-top:12px}
 .fs:hover{background:rgba(17,27,39,.95)}
 .fs svg{flex:none}
 @media (max-width:880px){.film{padding-bottom:36px}.film .plate{aspect-ratio:9/16;max-width:440px;margin:0 auto}}
+/* story: one question, then the counts, then the cost */
+.st-hero{padding:72px 0 80px}
+.st-hero h1{max-width:19ch}
+.qa{margin-top:40px}
+.qa small{display:block;font-size:.95rem;color:var(--ink-2)}
+.ask{display:inline-block;margin:0 0 18px;padding:16px 22px;border-radius:18px 18px 18px 5px;background:var(--ledger);font-size:1.25rem;max-width:none}
+.ask .m{margin-top:4px}
+.cs ul.legend{display:flex;padding:0;margin:0 0 22px;gap:8px 22px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ans>div{border:1px solid var(--grid);border-radius:20px;padding:24px 26px}
+.ans b{display:block;font:300 clamp(2.2rem,4.6vw,3.4rem)/1.15 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.ans p{margin:0;color:var(--ink-2)}
+.ans strong{font-weight:600;color:var(--ink)}
+.ans svg{width:1.05em;height:1.05em;margin-right:6px;vertical-align:-.15em;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.no b{color:var(--red)}.no svg{stroke:var(--red)}
+.yes{border-color:var(--teal)!important}.yes b{color:var(--teal)}.yes svg{stroke:var(--teal)}
+.k-on{background:var(--teal)}.k-no{background:#fff;box-shadow:inset 0 0 0 1.5px #6b7785}
+.ub{margin:0 0 22px}
+.ub p{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;color:var(--ink);max-width:none}
+.ub b{font-weight:600}
+.cells{display:grid;grid-template-columns:repeat(18,1fr);gap:3px}
+.cells i{height:24px;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 1.5px #6b7785}
+.cells .r{background:var(--teal);box-shadow:none}
+.cb{margin:0 0 20px}
+.cb p{margin:0 0 6px;color:var(--ink)}
+.cb div{display:flex;align-items:center;gap:12px;padding-right:72px;position:relative}
+.cb i{height:24px;border-radius:0 4px 4px 0;background:#6b7785}
+.cb.on i{background:var(--teal)}
+.cb b{font-weight:600;margin-right:-72px;white-space:nowrap}
+.fine{font-size:.92rem;margin:14px 0 0}
+@media (max-width:880px){.st-hero{padding:32px 0 48px}.qa{margin-top:24px}.ans{grid-template-columns:1fr;gap:12px}.ans>div{padding:18px 20px}.ask{font-size:1.1rem;padding:14px 18px}}
 </style>
 </head>
 <body>
@@ -322,44 +334,37 @@ details.data .tbl{margin-top:12px}
 </nav></div></header>
 
 <main>
-<section class="cs-hero"><div class="wrap">
- <h1>In our test, AI cost fell from US$82 to US$47.</h1>
- <p class="lead">We estimated the cost of 1,000 questions to a large AI. First, the files were messy. Then we used clean data and our setup.</p>
-</div></section>
-
-<section class="film" aria-label="Video"><div class="wrap">
- <div class="plate"><video id="cost" muted loop playsinline controls preload="metadata" poster="media/token-cost-16x9.jpg" width="1280" height="720" aria-label="18-second video, no sound. Estimated AI cost of 1,000 questions in our simulated test. Large AI with messy files: US$82, 2 of 6 answers right. Large AI with clean data and setup: US$47, 6 of 6 right. Small AI with clean data and setup: US$1.51, 6 of 6 right.">
-  <source media="(max-width:880px)" src="media/token-cost-9x16.mp4" type="video/mp4">
-  <source src="media/token-cost-16x9.mp4" type="video/mp4">
- </video><button class="fs" type="button" data-wide="media/token-cost-16x9.mp4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
-</div></section>
-
-<section class="cs"><div class="wrap">
- <div><h2>The result</h2></div>
- <div>
-  <div class="stats">
-   <div><small>Large AI, estimated cost of 1,000 questions</small><b><span>US$82</span> → <em>US$47</em></b></div>
-   <div><small>Right answers, all 3 AIs</small><b><span>5 of 18</span> → <em>18 of 18</em></b></div>
+<section class="cs-hero st-hero"><div class="wrap">
+ <h1>Same AI. Same question. Only one answer was right.</h1>
+ <div class="qa">
+  <p class="ask"><small>We asked about a made-up company</small>“What is our total credit exposure, in RM?”<small class="m">It means: how much credit do we give our credit customers?</small></p>
+  <div class="ans">
+   <div class="no"><small>With messy files</small><b>RM7,287,000</b><p><strong><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Wrong.</strong> RM1.5 million too high. It also counted customers who pay cash.</p></div>
+   <div class="yes"><small>With clean data and our setup</small><b>RM5,792,000</b><p><strong><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Right.</strong> It knew the company’s rule: count credit customers only.</p></div>
   </div>
-  <ul style="margin-top:20px">
-   <li><b>Messy files waste AI.</b> The AI uses tokens to clean the file and to guess your words.</li>
-   <li><b>AI companies charge for tokens.</b> A token is a small piece of text.</li>
-   <li><b>Fewer tokens, lower cost.</b> The 3 AIs used 48% fewer tokens in total.</li>
-  </ul>
-  <p style="margin-top:18px;font-size:.92rem;color:var(--ink-2)">We made the test files ourselves. These costs are estimates. With the AI app’s own instructions counted, the token saving was 15%, not 48%.</p>
  </div>
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>A small AI can do the job</h2><p>Cost of 1,000 questions.</p></div>
+ <div><h2>With our setup, all 18 answers were right.</h2><p>We asked 3 AIs 6 questions each, one time.</p></div>
  <div>
-  <ul>
-   <li><b>Small AI with our setup:</b> 6 of 6 right. Estimated cost: US$1.51.</li>
-   <li><b>Large AI without our setup:</b> 2 of 6 right. Estimated cost: US$82.</li>
-  </ul>
+  <ul class="legend"><li><i class="k-on"></i>Right answer</li><li><i class="k-no"></i>Not right</li></ul>
+  <div class="ub"><p>Messy files<b>5 of 18</b></p><div class="cells" role="img" aria-label="Messy files: 5 of 18 answers were right"><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="ub"><p>Clean data and our setup<b>18 of 18</b></p><div class="cells" role="img" aria-label="Clean data and our setup: 18 of 18 answers were right"><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i></div></div>
+  <p class="fine">4 of the 6 questions use company words. Only our setup explains these words.</p>
+ </div>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <div><h2>The estimated AI cost also fell.</h2><p>Cost of 1,000 questions to the most expensive AI in the test.</p></div>
+ <div>
+  <div class="cb" tabindex="0" data-tip="Messy files: US$82.48 for 1,000 questions"><p>Messy files</p><div><i style="width:100%"></i><b>US$82</b></div></div>
+  <div class="cb on" tabindex="0" data-tip="Clean data and our setup: US$46.73 for 1,000 questions"><p>Clean data and our setup</p><div><i style="width:56.7%"></i><b>US$47</b></div></div>
+  <p class="fine">We made the test files ourselves. These costs are estimates. With the AI app’s own instructions counted, the saving was 12% for this AI and 15% for all 3 AIs.</p>
+  <p class="fine">If you pay a fixed monthly price for AI, your bill stays the same.</p>
   <details class="data"><summary>Show all the numbers</summary>
    <div class="tbl"><table>
-    <thead><tr><th>AI model</th><th>Files</th><th class="num">Tokens, 6 questions</th><th class="num">Right</th><th class="num">Price per 1M tokens, in / out</th><th class="num">Cost of 1,000 questions</th></tr></thead>
+    <thead><tr><th>AI model</th><th>Files</th><th class="num">Tokens (pieces of text), 6 questions</th><th class="num">Right</th><th class="num">Price per 1M tokens, in / out</th><th class="num">Cost of 1,000 questions</th></tr></thead>
     <tbody>
      <tr><td>Small (Haiku 5.5)</td><td>Messy</td><td class="num">172,016</td><td class="num">1 / 6</td><td class="num">US$0.10 / 0.50</td><td class="num">US$2.87</td></tr>
      <tr><td>Small (Haiku 5.5)</td><td>Clean + setup</td><td class="num"><b>90,465</b></td><td class="num"><b>6 / 6</b></td><td class="num">US$0.10 / 0.50</td><td class="num">US$1.51</td></tr>
@@ -373,30 +378,8 @@ details.data .tbl{margin-top:12px}
  </div>
 </div></section>
 
-<section class="cs"><div class="wrap">
- <div><h2>Tokens for each question, by AI</h2><p>Average of 6 questions. A shorter bar is better.</p></div>
- <div>
-  <div class="chart">
-  <ul class="legend"><li><i class="k-off"></i>Messy files</li><li><i class="k-on"></i>Clean data + setup</li></ul>
-  <div class="grp"><b>Small AI<small>US$2.87 → US$1.51 per 1,000 questions</small></b>
-   <div class="row" tabindex="0" data-tip="Small AI, without setup: 28,669 tokens per question on average"><span class="track"><span class="fill" style="width:95.6%"></span></span><span class="v">28.7k</span></div>
-   <div class="row on" tabindex="0" data-tip="Small AI, with setup: 15,078 tokens per question on average"><span class="track"><span class="fill" style="width:50.3%"></span></span><span class="v">15.1k</span></div>
-  </div>
-  <div class="grp"><b>Medium AI<small>US$50 → US$24 per 1,000 questions</small></b>
-   <div class="row" tabindex="0" data-tip="Medium AI, without setup: 25,174 tokens per question on average"><span class="track"><span class="fill" style="width:83.9%"></span></span><span class="v">25.2k</span></div>
-   <div class="row on" tabindex="0" data-tip="Medium AI, with setup: 12,025 tokens per question on average"><span class="track"><span class="fill" style="width:40.1%"></span></span><span class="v">12.0k</span></div>
-  </div>
-  <div class="grp"><b>Large AI<small>US$82 → US$47 per 1,000 questions</small></b>
-   <div class="row" tabindex="0" data-tip="Large AI, without setup: 20,619 tokens per question on average"><span class="track"><span class="fill" style="width:68.7%"></span></span><span class="v">20.6k</span></div>
-   <div class="row on" tabindex="0" data-tip="Large AI, with setup: 11,684 tokens per question on average"><span class="track"><span class="fill" style="width:38.9%"></span></span><span class="v">11.7k</span></div>
-  </div>
-  <div class="axis"><i></i><span><span>0</span><span>15k</span><span>30k</span></span></div>
-  </div>
- </div>
-</div></section>
-
 <section class="contact"><div class="wrap">
- <div><h2>Get more from your AI.</h2></div>
+ <div><h2>Does your AI know your company’s rules?</h2></div>
  <div>
   <p>Current promo: we clean your data and set up your AI for free. The promo is for a limited number of companies, until 31 March 2027.</p>
   <a class="btn arrow light" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp">Talk to us for free</a>
@@ -413,38 +396,6 @@ details.data .tbl{margin-top:12px}
 (function(){var t=document.getElementById('tip');
 function show(e,el){t.textContent=el.dataset.tip;t.classList.add('show');var r=el.getBoundingClientRect();var x=e&&e.clientX!=null?e.clientX:r.left+r.width/2,y=e&&e.clientY!=null?e.clientY:r.top;t.style.left=Math.min(x+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=Math.max(y-t.offsetHeight-12,8)+'px'}
 document.querySelectorAll('[data-tip]').forEach(function(el){el.addEventListener('mousemove',function(e){show(e,el)});el.addEventListener('focus',function(){show(null,el)});el.addEventListener('mouseleave',function(){t.classList.remove('show')});el.addEventListener('blur',function(){t.classList.remove('show')})})})();
-</script>
-<script>
-/* Video: tall poster on phones, plays only while on screen */
-(function(){
- var v=document.getElementById('cost');
- if(matchMedia('(max-width:880px)').matches)v.poster='media/token-cost-9x16.jpg';
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window)
-  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause();});},{threshold:.4}).observe(v);
-})();
-</script>
-<script>
-/* Full screen button: plays the wide (landscape) version full screen and turns the phone sideways where the browser allows it */
-(function(){
- [].slice.call(document.querySelectorAll('.fs')).forEach(function(b){
-  var v=b.parentNode.querySelector('video'),narrow=null;
-  b.addEventListener('click',function(){
-   var t=v.currentTime;
-   if(matchMedia('(max-width:880px)').matches&&v.currentSrc.indexOf('9x16')>-1){narrow=v.currentSrc;v.src=b.getAttribute('data-wide');v.currentTime=t;}
-   v.muted=true;v.play().catch(function(){});
-   var go=v.requestFullscreen||v.webkitRequestFullscreen;
-   if(go){Promise.resolve(go.call(v)).then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape');}).catch(function(){});}
-   else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}
-  });
-  function back(){
-   if(document.fullscreenElement||document.webkitFullscreenElement)return;
-   if(screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock();}catch(e){}}
-   if(narrow){var t=v.currentTime;v.src=narrow;narrow=null;v.currentTime=t;v.play().catch(function(){});}
-  }
-  document.addEventListener('fullscreenchange',back);document.addEventListener('webkitfullscreenchange',back);
-  v.addEventListener('webkitendfullscreen',back);
- });
-})();
 </script>
 </body>
 </html>
