@@ -3,7 +3,7 @@
 One-page site for https://dataknights.my, hosted on Cloudflare Workers (static assets).
 
 - `public/` the site (index.html, images)
-- `public/ai-team.html` landing page for the "Your AI team" ad (https://dataknights.my/ai-team)
+- `/ai-team` (used by the "Your AI team" ad) and `/video` (printed cards) are redirects in `public/_redirects`. Keep them.
 - `src/worker.js` serves the site and handles the Get started form (`POST /api/contact`), which emails the enquiry using Cloudflare Email Routing
 - `wrangler.jsonc` Cloudflare config
 
