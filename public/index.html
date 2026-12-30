@@ -68,19 +68,12 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .hero .first{margin:16px 0 0}
 .hero .promise{margin-top:14px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
 .hero .promise svg{flex:none}
-.plate{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
-.plate video{display:block;width:100%;height:100%;object-fit:cover}
-.plate{position:relative}
-.plate video:fullscreen{object-fit:contain;background:#000}
 
-/* video */
+/* owners */
 .setup{background:var(--night);color:#dfe6f0;padding:128px 0}
 .setup h2{color:#fff}
-.setup .plate{box-shadow:0 0 0 1px #2c3d63,0 30px 60px -30px rgba(0,0,0,.6)}
 .owners{padding:96px 0}
-.owners .wrap{display:grid;grid-template-columns:1fr 340px;gap:80px;align-items:center}
-.owners .plate{aspect-ratio:9/16;background:#fff}
-.owners ul{list-style:none;margin:36px 0 0;padding:0}
+.owners ul{list-style:none;margin:0;padding:0}
 .owners li{padding:18px 0;border-top:1px solid #2c3d63;color:#b9c5d6;font-size:1.125rem}
 .owners li b{display:block;color:#fff;font-weight:500}
 .owners li span{display:block;font-size:.95rem;margin-top:4px}
@@ -96,7 +89,6 @@ summary::after{content:"+";font-weight:300;color:var(--marker);font-size:1.6rem;
 details[open] summary::after{content:"\2212"}
 details p{margin:12px 0 0;color:var(--ink-2)}
 details ul{margin:12px 0 0;padding-left:1.2em;display:grid;gap:6px;color:var(--ink-2)}
-
 
 /* contact */
 .contact{background:var(--night);color:#dfe6f0;padding:128px 0}
@@ -120,7 +112,6 @@ details ul{margin:12px 0 0;padding-left:1.2em;display:grid;gap:6px;color:var(--i
 
 footer{padding:36px 0;font-size:.92rem;color:#97a3b3;background:var(--night);border-top:1px solid #243246}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
 
 /* example team: owner at the top, the jobs below */
 .hero #ai-team h2{margin-bottom:6px}
@@ -153,14 +144,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .person{display:flex;gap:20px;align-items:center;scroll-margin-top:96px}
 .person .avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.35rem}
 
-/* one line that leads to the page What we do */
-.see{background:var(--ledger);padding:56px 0;scroll-margin-top:72px}
-.see p{margin:0;max-width:none;font-size:1.5rem;font-weight:300;line-height:1.4}
-
-/* test result, below the headline */
-.hero .proof{grid-column:1/-1;border-top:1px solid var(--grid);padding-top:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px 64px;align-items:center;scroll-margin-top:96px}
-.hero .proof h2{margin:0;font-size:1.9rem;font-weight:300}
-.proof .pts{margin:0}
+/* how we work: clean data first, then the setup */
+.see{background:var(--ledger);padding:96px 0;scroll-margin-top:72px}
+.see .wrap,.owners .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.see .pts{margin:0;gap:14px}
 
 @media (max-width:880px){
  .links{gap:16px}
@@ -172,12 +159,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
  .hero p.lead{margin:20px 0 16px}
  .setup,.faq,.contact{padding:64px 0}
- .see{padding:40px 0}.see p{font-size:1.25rem}
+ .see{padding:56px 0}.see .wrap,.owners .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
  .setup{scroll-margin-top:56px}
  .owners{padding:56px 0 64px}
- .owners .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
- .owners ul{display:none}
- .owners .plate{width:100%;max-width:360px;margin:0 auto}
+
 }
 @media (max-width:880px){.ff{display:none}}
 @media (max-width:429px){nav .brand img{height:19px}nav .links{gap:12px}}
@@ -200,11 +185,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .cost{padding:64px 0}
  .cost dl{margin:24px 0 32px}
  .cost dl>div{grid-template-columns:minmax(0,1fr);padding:16px 0}
- .owners .plate{max-width:280px}
+
 }
 .hero h2{font-size:1.5rem;font-weight:400;line-height:1.25;margin-bottom:20px}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-@media (max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.hero .proof{order:1;grid-template-columns:minmax(0,1fr);padding-top:32px}.hero #ai-team{order:2}.hero .proof h2{font-size:1.6rem}}
+@media (max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}}
 </style>
 </head>
 <body>
@@ -238,22 +223,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <li class="who"><b>Inventory</b><p>“Hand soap is low. Do you want to make a restock plan today?”</p></li>
    </ul>
   </div>
-  <p class="eg">How does it know? We clean your data, write down your rules and set a daily check. Example with a made-up shop.</p>
- </div>
- <div class="proof" id="proof">
-  <h2>First, we clean your data.</h2>
-  <ul class="pts">
-   <li><b>This is the foundation.</b> Many small companies do not have it.</li>
-   <li>Without it, your AI can count the same customer two times. <a href="what-we-do">See what we do</a></li>
-   <li>In our test, clean data and our setup gave more right answers. <a href="case-study">See our tests</a></li>
-  </ul>
+  <p class="eg">The chart and the chat below are an example with a made-up shop.</p>
  </div>
 </div></section>
 
 <section class="talk" id="example" aria-labelledby="example-h"><div class="wrap">
  <div>
   <h2 id="example-h">The owner says yes. The AI finds the reason.</h2>
-  <p class="eg">Example with a made-up shop.</p>
  </div>
  <div class="chat">
   <b>Your AI</b>
@@ -269,9 +245,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  </div>
 </div></section>
 
-<!-- Ids how, what and ai-setup keep old links working -->
+<!-- Ids how, what, ai-setup and proof keep old links working -->
 <section class="see" id="how"><div class="wrap" id="what">
- <p id="ai-setup">We are AI and data experts. We fix your data and teach your AI your business. <a href="what-we-do">See how we do it</a></p>
+ <h2 id="ai-setup">First, we clean your data. Then we set up your AI.</h2>
+ <ul class="pts" id="proof">
+  <li><b>We are AI and data experts.</b> We teach your AI your words and your rules. <a href="what-we-do">See what we do</a></li>
+  <li><b>Clean data is the foundation.</b> Many small companies do not have it.</li>
+  <li>Without it, your AI can count the same customer two times.</li>
+  <li>In our test, clean data and our setup gave more right answers. <a href="case-study">See our tests</a></li>
+ </ul>
+</div></section>
+
+<section class="setup owners" id="owners" aria-labelledby="owners-h"><div class="wrap">
+ <h2 id="owners-h">Which owner are you?</h2>
+ <ul>
+  <li>“I don’t even know what to ask AI.” <b>Get an AI that asks you first.</b></li>
+  <li>“I tried AI. The answers were too general.” <b>It does not know your business. We teach it.</b></li>
+  <li>“AI gave me a wrong answer. It sounded sure.” <b>Give it your rules. Then we check it.</b><span>An AI can still be wrong.</span></li>
+  <li>“I have no time to learn AI. Should I hire someone?” <b>Don’t hire an AI team. Rent ours.</b></li>
+ </ul>
 </div></section>
 
 <section class="cost" id="cost" aria-labelledby="cost-h"><div class="wrap">
@@ -283,20 +275,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div><dt>We check and improve it every month</dt><dd><b>Monthly fee</b><span>Agreed before we start</span></dd></div>
  </dl>
  <div class="person" id="who"><span class="avatar" aria-hidden="true">JL</span><div><b>John Lim, Head of AI Data</b><span>John leads each clean-up and checks the results with you. We do not change your data without your approval.</span></div></div>
-</div></section>
-
-<section class="setup owners" id="video" aria-labelledby="video-h"><div class="wrap">
- <div>
-  <h2 id="video-h">Which owner are you?</h2>
-  <ul>
-   <li>“I tried AI. The answers were too general.” <b>It does not know your business. We teach it.</b></li>
-   <li>“AI gave me a wrong answer. It sounded sure.” <b>Give it your rules. Then we check it.</b><span>An AI can still be wrong.</span></li>
-   <li>“I have no time to learn AI. Should I hire someone?” <b>Don’t hire an AI team. Rent ours.</b></li>
-  </ul>
- </div>
- <div class="plate"><video id="ad" muted loop playsinline controls preload="none" poster="media/four-owners-v3-9x16.jpg" width="1080" height="1920" aria-label="23-second video, no sound. Three business owners talk about AI. One got answers that were too general. One got a wrong answer. One has no time to learn AI. DataKnights sets up the AI, checks it and keeps improving it.">
-  <source src="media/four-owners-v3-9x16.mp4" type="video/mp4">
- </video></div>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
@@ -350,10 +328,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    st.textContent='Your message was not sent. Check your connection and try again, or email hello@dataknights.my.';
   }).then(function(){b.disabled=false;});
  });
- /* Video: loads and plays only while on screen */
- var v=document.getElementById('ad');
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window)
-  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause();});},{threshold:.4}).observe(v);
 })();
 </script>
 </body>
