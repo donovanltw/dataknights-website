@@ -160,13 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 /* test result, below the headline */
 .hero .proof{grid-column:1/-1;border-top:1px solid var(--grid);padding-top:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px 64px;align-items:center;scroll-margin-top:96px}
 .hero .proof h2{margin:0;font-size:1.9rem;font-weight:300}
-.proof .say p{color:var(--ink-2);margin:10px 0 0}
-.proof dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.proof dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.proof dd{margin:0;font:300 3.6rem/1 var(--display);letter-spacing:-.03em}
-.proof dt{margin-top:8px;font-size:.95rem;line-height:1.4;color:var(--ink-2)}
-.proof .bad dd{color:var(--red)}.proof .good dd{color:var(--teal)}
-.proof .eg{grid-column:1/-1;margin:0;max-width:none}
+.proof .pts{margin:0}
 
 @media (max-width:880px){
  .links{gap:16px}
@@ -210,7 +204,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 }
 .hero h2{font-size:1.5rem;font-weight:400;line-height:1.25;margin-bottom:20px}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-@media (max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.hero .proof{order:1;grid-template-columns:minmax(0,1fr);padding-top:32px}.hero #ai-team{order:2}.hero .proof h2{font-size:1.6rem}.proof dl{gap:20px}.proof dd{font-size:3.2rem}}
+@media (max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.hero .proof{order:1;grid-template-columns:minmax(0,1fr);padding-top:32px}.hero #ai-team{order:2}.hero .proof h2{font-size:1.6rem}}
 </style>
 </head>
 <body>
@@ -247,15 +241,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <p class="eg">How does it know? We clean your data, write down your rules and set a daily check. Example with a made-up shop.</p>
  </div>
  <div class="proof" id="proof">
-  <div class="say">
-   <h2>In our test, wrong answers went to zero.</h2>
-   <p>We asked a basic AI the same 60 questions, before and after our clean-up and setup.</p>
-  </div>
-  <dl>
-   <div class="bad"><dt>Right answers with messy data</dt><dd>46%</dd></div>
-   <div class="good"><dt>Right answers with clean data and our setup</dt><dd>86%</dd></div>
-  </dl>
-  <p class="eg">The other 14%: the AI said “I do not know”. We made up the companies and the questions. <a href="case-study">See our tests</a></p>
+  <h2>First, we clean your data.</h2>
+  <ul class="pts">
+   <li><b>This is the foundation.</b> Many small companies do not have it.</li>
+   <li>Without it, your AI can count the same customer two times. <a href="what-we-do">See what we do</a></li>
+   <li>In our test, clean data and our setup gave more right answers. <a href="case-study">See our tests</a></li>
+  </ul>
  </div>
 </div></section>
 
