@@ -65,7 +65,8 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
 .hero h1{max-width:12ch}
 .hero p.lead{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:28px 0 36px;max-width:56ch}
-.hero .promise{margin-top:22px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+.hero .first{margin:16px 0 0}
+.hero .promise{margin-top:14px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
 .hero .promise svg{flex:none}
 .plate{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
 .plate video{display:block;width:100%;height:100%;object-fit:cover}
@@ -203,6 +204,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .jobs ul{grid-template-columns:1fr;gap:28px}
  .jobs h3{margin-bottom:10px}
 }
+@media (max-width:880px){.ff{display:none}}
 @media (max-width:429px){nav .brand img{height:19px}nav .links{gap:12px}}
 @media (max-width:374px){nav .links{gap:9px}nav .links .btn{padding:10px;font-size:13px}nav .links .tab{font-size:14px}nav .brand img{height:16px}}
 @media (max-width:339px){nav .brand img{height:14px}}
@@ -211,7 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 <header><div class="wrap"><nav>
  <a class="brand" href="/"><img src="images/logo.png" alt="DataKnights" width="264" height="44"></a>
- <div class="links"><a class="tab" href="/#ai-team">AI team</a><a href="/#how">How it works</a><a href="/#faq">Questions</a><a href="case-study">Our tests</a><a class="btn" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20to%20know%20more%20about%20your%20AI%20team.">WhatsApp us</a></div>
+ <div class="links"><a class="tab" href="/#ai-team">AI team</a><a href="/#how">How it works</a><a href="/#faq">Questions</a><a href="case-study">Our tests</a><a class="btn" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp"><span>Talk to us<span class="ff"> for free</span></span></a></div>
 </nav></div></header>
 
 <main>
@@ -219,7 +221,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div>
   <h1>Don’t hire an AI team. <span class="grad">Rent ours.</span></h1>
   <p class="lead">We are AI and data experts. We fix your data. We teach your AI your business. Then it tells you who owes you money, what to restock and how sales are going.</p>
-  <a class="btn arrow" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20to%20know%20more%20about%20your%20AI%20team.">WhatsApp us</a>
+  <a class="btn arrow" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp">Talk to us for free</a>
+  <p class="first">Ask us anything about your AI. You do not pay for the first talk.</p>
   <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Your data stays yours. We never sell or share it.</p>
  </div>
  <div id="staff">
@@ -327,7 +330,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div>
   <h2>What do you want AI to do for you?</h2>
   <p style="margin-top:20px">Write one sentence. Do not send business records yet.</p>
-  <p><a class="btn arrow" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20to%20know%20more%20about%20your%20AI%20team.">WhatsApp us</a></p>
+  <p><a class="btn arrow" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp">Talk to us for free</a></p>
   <p>John, 019-935 2588. You can also use the form. We reply by email.</p>
  </div>
  <form id="contact" class="form" action="/api/contact" method="post">
