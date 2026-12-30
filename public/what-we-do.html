@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we do | DataKnights</title>
+<meta name="description" content="We are AI and data experts. We fix your data and teach your AI your business. See examples of before and after.">
+<link rel="canonical" href="https://dataknights.my/what-we-do">
+<meta property="og:title" content="What we do | DataKnights">
+<meta property="og:description" content="We are AI and data experts. We fix your data and teach your AI your business. See examples of before and after.">
+<meta property="og:image" content="https://dataknights.my/images/link-preview-ai-team.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DataKnights: Let us be your AI team.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://dataknights.my/what-we-do">
+<link rel="icon" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Outfit";src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+ --paper:#fff;--ink:#17222e;--ink-2:#4d5866;--ledger:#f2f5f9;--grid:#dfe5ec;--night:#111b27;
+ --teal:#0d8a7a;--teal-d:#0a6b5f;--marker:#2f6bf0;--red:#c0262d;
+ --grad:linear-gradient(110deg,#0d9488 0%,#2563eb 55%,#7c3aed 100%);
+ --display:"Outfit",system-ui,sans-serif;--body:"Outfit",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font:400 1.0625rem/1.65 var(--body);color:var(--ink);background:var(--paper);border-top:4px solid transparent;border-image:var(--grad) 1}
+.free{background:var(--grad);color:#fff;font-weight:600;padding:.05em .4em;border-radius:.35em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;font-optical-sizing:auto;text-wrap:balance}
+::selection{background:var(--marker);color:var(--ink)}
+input,textarea{caret-color:var(--marker)}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:300;line-height:1.04;letter-spacing:-.025em}
+h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:300;line-height:1.12;letter-spacing:-.015em}
+h3{font-size:1.25rem;font-weight:500;letter-spacing:0}
+p{margin:0 0 1em;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:12px;font:500 1rem/1 var(--body);background:var(--ink);color:#fff;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:#2b3a4c}
+.btn.arrow::after{content:"";width:30px;height:30px;margin:-8px -14px -8px 0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317222e' stroke-width='2'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .2s}
+.btn.arrow:hover::after{transform:translateX(3px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* header */
+header{border-bottom:1px solid var(--grid);position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:500 1.45rem/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand b{font-weight:500}
+.brand img{height:30px;width:auto;max-width:none}
+.links{display:flex;align-items:center;gap:30px}
+.links a{color:var(--ink);text-decoration:none;font-weight:400;white-space:nowrap}
+.links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.links .btn{padding:11px 20px;color:#fff;white-space:nowrap}
+
+/* hero */
+.hero{padding:88px 0 96px}
+.hero p.lead{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:28px 0 18px;max-width:56ch}
+.pts{margin:0 0 32px;padding-left:1.2em;display:grid;gap:10px;font-size:1.125rem;color:var(--ink-2)}
+.pts b{font-weight:500;color:var(--ink)}
+.hero .first{margin:16px 0 0}
+.hero .promise{margin-top:14px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+.hero .promise svg{flex:none}
+.plate{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--night)}
+.plate video{display:block;width:100%;height:100%;object-fit:cover}
+.plate{position:relative}
+.plate video:fullscreen{object-fit:contain;background:#000}
+
+/* video */
+.setup{background:var(--night);color:#dfe6f0;padding:128px 0}
+.setup h2{color:#fff}
+.setup .plate{box-shadow:0 0 0 1px #2c3d63,0 30px 60px -30px rgba(0,0,0,.6)}
+.owners{padding:96px 0}
+.owners .wrap{display:grid;grid-template-columns:1fr 340px;gap:80px;align-items:center}
+.owners .plate{aspect-ratio:9/16;background:#fff}
+.owners ul{list-style:none;margin:36px 0 0;padding:0}
+.owners li{padding:18px 0;border-top:1px solid #2c3d63;color:#b9c5d6;font-size:1.125rem}
+.owners li b{display:block;color:#fff;font-weight:500}
+.owners li span{display:block;font-size:.95rem;margin-top:4px}
+
+/* faq */
+.faq{padding:112px 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-top:1px solid var(--grid);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--grid)}
+summary{font:400 1.2rem/1.3 var(--display);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;color:var(--marker);font-size:1.6rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:12px 0 0;color:var(--ink-2)}
+details ul{margin:12px 0 0;padding-left:1.2em;display:grid;gap:6px;color:var(--ink-2)}
+
+
+/* contact */
+.contact{background:var(--night);color:#dfe6f0;padding:128px 0}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.contact h2{color:#fff}
+.contact p{color:#b9c5d6}
+.contact p .btn{background:#fff;color:var(--ink);margin:10px 0}
+.contact p .btn:hover{background:#e6ecf3}
+.form{display:grid;gap:18px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form label{display:grid;gap:7px;align-content:start;font-weight:500;color:#fff;font-size:.95rem}
+.form .opt{font-weight:400;color:#9fb0c8}
+.form .lt{display:block}
+.form input,.form textarea{font:inherit;font-weight:400;padding:13px 16px;border-radius:12px;border:1px solid #33445a;background:#1a2635;color:#fff}
+.form input::placeholder,.form textarea::placeholder{color:#8393ad}
+.form .btn{justify-self:start;background:#fff;color:var(--ink)}
+.form .btn:hover{background:#e6ecf3}
+.form .btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.status{margin:0;min-height:1.6em;color:#fff}
+
+footer{padding:36px 0;font-size:.92rem;color:#97a3b3;background:var(--night);border-top:1px solid #243246}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+
+/* example team: owner at the top, the jobs below */
+.hero #ai-team h2{margin-bottom:6px}
+.each{color:var(--ink-2);font-size:1.125rem;margin:0 0 20px}
+.team .who{border:1px solid var(--grid);border-radius:16px;padding:14px 18px;background:#fff}
+.team .top{background:var(--ink);border-color:var(--ink);color:#fff}
+.team b{display:block;font-weight:600;font-size:.92rem;color:var(--teal-d)}
+.team .top b{color:#7fe0d2}
+.team p{margin:2px 0 0;line-height:1.5}
+.team ul{list-style:none;margin:0 0 0 22px;padding:0}
+.team li{position:relative;margin:14px 0 0 26px}
+.team li::before{content:"";position:absolute;left:-27px;top:-15px;width:26px;height:calc(50% + 15px);border:solid #b9c5d6;border-width:0 0 2px 2px;border-radius:0 0 0 10px}
+.team li:not(:last-child)::after{content:"";position:absolute;left:-27px;top:0;bottom:-1px;border-left:2px solid #b9c5d6}
+.eg{margin:14px 0 0;font-size:.92rem;color:var(--ink-2)}
+
+/* the two things we do, each with a before and after */
+.do{background:var(--ledger);padding:112px 0}
+.do h2{max-width:20ch}
+.do .sub{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:18px 0 44px}
+.two-things{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two-things article{background:#fff;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:24px;min-width:0;scroll-margin-top:96px}
+.do h3{font-size:1.7rem;font-weight:400;line-height:1.2}
+.do h3 small{display:block;font-size:1rem;color:var(--ink-2);margin-top:4px}
+.ba{display:grid;gap:12px;align-content:start}
+.ba>div{border-radius:12px;padding:14px 18px;min-width:0}
+.ba>div>b{display:block;font-weight:600;font-size:.9rem}
+.ba p{margin:0}
+.ba .q{font-weight:500}
+.was{background:#fcf0f0}.was>b{color:var(--red)}
+.now{background:#e9f6f3}.now>b{color:var(--teal-d)}
+.ba table{width:100%;border-collapse:collapse;font-size:1rem}
+.ba td{padding:4px 0}.ba td+td{text-align:right;padding-left:10px}
+.do ul{margin:0;padding-left:1.2em;display:grid;gap:8px;color:var(--ink-2)}
+.do li b{color:var(--ink);font-weight:500}
+.do .price{margin:auto 0 0;padding-top:20px;border-top:1px solid var(--grid);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.do .price b{font-weight:500;font-size:1.2rem}
+.do .price span{color:var(--ink-2);font-size:.95rem}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;padding-top:32px;border-top:1px solid #cfd8e2;align-items:center}
+.more b{display:block;font-weight:500;font-size:1.15rem}
+.more div>span{color:var(--ink-2)}
+.person{display:flex;gap:20px;align-items:center;scroll-margin-top:96px}
+.person .avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.35rem}
+
+/* test result, below the headline */
+.hero .proof{grid-column:1/-1;border-top:1px solid var(--grid);padding-top:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px 64px;align-items:center;scroll-margin-top:96px}
+.hero .proof h2{margin:0;font-size:1.9rem;font-weight:300}
+.proof .say p{color:var(--ink-2);margin:10px 0 0}
+.proof dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.proof dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.proof dd{margin:0;font:300 3.6rem/1 var(--display);letter-spacing:-.03em}
+.proof dt{margin-top:8px;font-size:.95rem;line-height:1.4;color:var(--ink-2)}
+.proof .bad dd{color:var(--red)}.proof .good dd{color:var(--teal)}
+.proof .eg{grid-column:1/-1;margin:0;max-width:none}
+
+@media (max-width:880px){
+ .links{gap:16px}
+ .links a:not(.btn):not(.tab){display:none}
+ .links .tab{padding:10px 0}
+ .brand img{height:24px}
+ .links .btn{padding:10px 14px;font-size:15px}
+ .hero{padding:40px 0 56px}
+ .faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
+ .hero p.lead{margin:20px 0 16px}
+ .do,.setup,.faq,.contact{padding:64px 0}
+ .do .sub{font-size:1.15rem;margin:14px 0 28px}
+ .two-things,.more{grid-template-columns:minmax(0,1fr);gap:20px}
+ .two-things article{padding:24px 20px;gap:20px;scroll-margin-top:72px}
+ .more{margin-top:28px;padding-top:24px}
+ .ba table{font-size:.94rem}
+ .setup{scroll-margin-top:56px}
+ .owners{padding:56px 0 64px}
+ .owners .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+ .owners ul{display:none}
+ .owners .plate{width:100%;max-width:360px;margin:0 auto}
+}
+@media (max-width:880px){.ff{display:none}}
+@media (max-width:429px){nav .brand img{height:19px}nav .links{gap:12px}}
+@media (max-width:374px){nav .links{gap:9px}nav .links .btn{padding:10px;font-size:13px}nav .links .tab{font-size:14px}nav .brand img{height:16px}}
+@media (max-width:339px){nav .brand img{height:14px}}
+
+/* cost */
+.cost{padding:112px 0;scroll-margin-top:24px}
+.cost dl{margin:36px 0 44px}
+.cost dl>div{display:grid;grid-template-columns:1fr 1.4fr;gap:4px 28px;padding:18px 0;border-top:1px solid var(--grid);align-items:baseline}
+.cost dl>div:last-child{border-bottom:1px solid var(--grid)}
+.cost dt{font-size:1.2rem}
+.cost dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.cost dd b{font-weight:500;font-size:1.2rem}
+.cost dd span,.cost .person span:not(.avatar){color:var(--ink-2)}
+.cost .person b{display:block;font-weight:500;font-size:1.15rem}
+.contact .mail h3{color:#fff;font-weight:400}
+.contact .mail .form{margin-top:24px}
+@media (max-width:880px){
+ .cost{padding:64px 0}
+ .cost dl{margin:24px 0 32px}
+ .cost dl>div{grid-template-columns:minmax(0,1fr);padding:16px 0}
+ .owners .plate{max-width:280px}
+}
+.hero h2{font-size:1.5rem;font-weight:400;line-height:1.25;margin-bottom:20px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+@media (max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.hero .proof{order:1;grid-template-columns:minmax(0,1fr);padding-top:32px}.hero #ai-team{order:2}.hero .proof h2{font-size:1.6rem}.proof dl{gap:20px}.proof dd{font-size:3.2rem}}
+.do h1{max-width:20ch;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.1}
+.links .tab[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.next{padding:64px 0}
+.next .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+ <a class="brand" href="/"><img src="images/logo.png" alt="DataKnights" width="264" height="44"></a>
+ <div class="links"><a class="tab" href="what-we-do" aria-current="page">What we do</a><a href="/#cost">Cost</a><a href="/#faq">Questions</a><a href="case-study">Our tests</a><a class="btn" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp"><span>Talk to us<span class="ff"> for free</span></span></a></div>
+</nav></div></header>
+
+<main>
+<section class="do" id="how" aria-labelledby="do-h"><div class="wrap" id="what">
+ <h1 id="do-h">Your AI does not know your business. We fix that.</h1>
+ <p class="sub">We are AI and data experts. We do two things:</p>
+ <div class="two-things">
+  <article>
+   <h3>1. We fix your data <small>Data cleaning</small></h3>
+   <div class="ba">
+    <div class="was"><b>Before</b><table>
+     <tr><td>Ah Seng Hardware</td><td>KL</td></tr>
+     <tr><td>AH SENG HARDWARE</td><td>K.L.</td></tr></table></div>
+    <div class="now"><b>After</b><table>
+     <tr><td>AH SENG HARDWARE</td><td>Kuala Lumpur</td></tr></table></div>
+   </div>
+   <ul>
+    <li>The same customer is in your list two times. <b>We make it one.</b></li>
+    <li>“KL”, “K.L.” and “Kuala Lumpur” <b>become one name.</b></li>
+    <li>A phone number is in the email column. <b>We find it.</b></li>
+    <li>Not sure? <b>We ask you first.</b></li>
+   </ul>
+  </article>
+  <article id="ai-setup">
+   <h3>2. We teach your AI <small>AI setup</small></h3>
+   <div class="ba">
+    <p class="q">How many VIPs do we have?</p>
+    <div class="was"><b>Before</b><p>I do not know.</p></div>
+    <div class="now"><b>After</b><p>14. A VIP is a customer who spent RM1,500 or more.</p></div>
+   </div>
+   <ul>
+    <li><b>Your words:</b> what is a “slow payer”?</li>
+    <li><b>Your rules:</b> who gets a discount?</li>
+    <li><b>Your way of work:</b> the steps your team follows.</li>
+   </ul>
+  </article>
+ </div>
+ <p class="eg">Examples with made-up data.</p>
+</div></section>
+<section class="next"><div class="wrap">
+ <a class="btn arrow" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp">Talk to us for free</a>
+ <a class="back" href="/">Back to the home page</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>&copy; 2026 DataKnights, dataknights.my</span>
+ <span>We use your data only for this work. We delete our copies when you ask.</span>
+</div></footer>
+
+</body>
+</html>
