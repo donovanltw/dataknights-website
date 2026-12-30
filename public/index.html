@@ -125,6 +125,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 /* example team: owner at the top, the jobs below */
 .hero #ai-team h2{margin-bottom:6px}
 .each{color:var(--ink-2);font-size:1.125rem;margin:0 0 20px}
+/* example chat for the owner */
+.talk{padding-bottom:88px}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.talk .chat{display:flex;flex-direction:column;gap:8px;border:1px solid var(--grid);border-radius:20px;padding:26px;background:#fff;box-shadow:0 30px 60px -40px rgba(23,34,46,.45)}
+.talk .chat b{font-weight:500;font-size:.92rem}
+.talk .chat .m{max-width:90%;padding:13px 18px;border-radius:18px 18px 18px 5px;background:var(--ledger);align-self:flex-start}
+.talk .chat .m+b{margin-top:12px}
+.talk .chat .u{align-self:flex-end}
+.talk .chat .m.u{background:var(--ink);color:#fff;border-radius:18px 18px 5px 18px}
+.talk .chat p{margin:0}
+.talk .chat ul{margin:8px 0 0;padding-left:1.2em}
+.talk .chat li{margin:6px 0 0}
+.talk .chat li b{font-weight:600;font-size:inherit}
+@media (max-width:880px){.talk .wrap{grid-template-columns:minmax(0,1fr);gap:24px}.talk .chat{padding:20px}}
 .team .who{border:1px solid var(--grid);border-radius:16px;padding:14px 18px;background:#fff}
 .team .top{background:var(--ink);border-color:var(--ink);color:#fff}
 .team b{display:block;font-weight:600;font-size:.92rem;color:var(--teal-d)}
@@ -223,14 +237,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <h2>You do not know what to ask AI? It asks you first.</h2>
   <p class="each">Each person gets their own questions.</p>
   <div class="team">
-   <div class="who top"><b>Owner</b><p>“Sales for last week are ready. Do you want to see them?”</p></div>
+   <div class="who top"><b>Owner</b><p>“Sales last week were RM42,300, down 8%. Do you want to know why?”</p></div>
    <ul>
     <li class="who"><b>Finance</b><p>“Three invoices are late. Do you want to see them?”</p></li>
     <li class="who"><b>Sales</b><p>“Two of your customers pay late. Do you want to talk to them today?”</p></li>
     <li class="who"><b>Inventory</b><p>“Hand soap is low. Do you want to make a restock plan today?”</p></li>
    </ul>
   </div>
-  <p class="eg">How does it know? We clean your data, write down your rules and set a daily check. Example with a made-up company.</p>
+  <p class="eg">How does it know? We clean your data, write down your rules and set a daily check. Example with a made-up shop.</p>
  </div>
  <div class="proof" id="proof">
   <div class="say">
@@ -242,6 +256,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <div class="good"><dt>Right answers with clean data and our setup</dt><dd>86%</dd></div>
   </dl>
   <p class="eg">The other 14%: the AI said “I do not know”. We made up the companies and the questions. <a href="case-study">See our tests</a></p>
+ </div>
+</div></section>
+
+<section class="talk" id="example" aria-labelledby="example-h"><div class="wrap">
+ <div>
+  <h2 id="example-h">The owner says yes. The AI finds the reason.</h2>
+  <p class="eg">Example with a made-up shop.</p>
+ </div>
+ <div class="chat">
+  <b>Your AI</b>
+  <div class="m"><p>Good morning. Sales last week were RM42,300, down 8%. Do you want to know why?</p></div>
+  <b class="u">You</b>
+  <div class="m u"><p>Yes.</p></div>
+  <b>Your AI</b>
+  <div class="m"><p>One product caused most of it. Hand soap was out of stock for 3 days, so you lost about RM2,900 in sales.</p>
+   <ul>
+    <li><b>Today:</b> order 100 cartons of hand soap. The draft is ready for you to check.</li>
+    <li><b>This week:</b> 4 other products can also run out. Do you want a restock plan?</li>
+   </ul></div>
  </div>
 </div></section>
 
