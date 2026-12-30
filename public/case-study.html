@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case study: does clean data make AI answers right? | DataKnights</title>
-<meta name="description" content="A simulated test with 3 made-up Malaysian businesses. The same AI answered 60 questions: 70% right on messy files, 98% right on cleaned files.">
-<meta property="og:title" content="Case study: does clean data make AI answers right?">
-<meta property="og:description" content="Simulated test, made-up companies. Same AI, same 60 questions: 70% right on messy files, 98% on cleaned files.">
+<title>We tested AI before and after our work | DataKnights</title>
+<meta name="description" content="Simulated test. Made-up companies, not our clients. With our AI setup, a large AI went from 67% to 100% right. With clean data only, a strong AI went from 80% to 98%.">
+<meta property="og:title" content="We tested AI before and after our work">
+<meta property="og:description" content="Simulated test. Made-up companies, not our clients. With our AI setup, a large AI went from 67% to 100% right. With clean data only, a strong AI went from 80% to 98%.">
 <meta property="og:image" content="https://dataknights.my/images/link-preview-v2.jpg">
 <meta property="og:url" content="https://dataknights.my/case-study">
 <link rel="icon" href="images/favicon.png">
@@ -257,11 +257,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .cs .wrap>*{min-width:0}
 .cs h2{font-size:clamp(1.6rem,3vw,2.2rem)}
 .cs p,.cs li{color:var(--ink-2)}
+.cs h2+p{margin-top:10px}
 .cs ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
 .cs ul b{color:var(--ink)}
 .tbl{border:1px solid var(--grid);border-radius:16px;overflow:auto}
 .tbl table{min-width:560px}
 .tbl .num{white-space:nowrap}
+.tbl.fit table{min-width:0}
+@media (max-width:880px){.tbl.fit th,.tbl.fit td{padding:10px 8px;font-size:.88rem}}
 .tbl td b{font-weight:600;color:var(--ink)}
 .tbl tfoot td{font-weight:600;background:#f7f9fb;border-bottom:0}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--grid);border-radius:16px;overflow:hidden;margin:20px 0}
@@ -294,14 +297,41 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <main>
 <section class="cs-hero"><div class="wrap">
- <h1>After DataKnights cleaning, AI got more answers right.</h1>
- <div class="big" style="max-width:640px">
-  <div><small>Strong AI, 60 questions × 2 runs</small><b><span style="color:var(--red)">80%</span> → <span style="color:var(--teal)">98%</span></b></div>
-  <div><small>Basic AI, 60 questions × 2 runs</small><b><span style="color:var(--red)">58%</span> → <span style="color:var(--teal)">69%</span></b></div>
+ <h1>In our test, our setup took AI from 67% to 100% right.</h1>
+ <p class="lead">We did two tests. One test shows our AI setup. The other test shows our data cleaning.</p>
+ <p class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>Simulated test. Made-up companies, not our clients.</p>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <div><h2>Test 1: our AI setup</h2><p>The data was already clean. Then we added our setup.</p></div>
+ <div>
+  <div class="big">
+   <div><small>Large AI</small><b><span style="color:var(--red)">67%</span> → <span style="color:var(--teal)">100%</span></b></div>
+   <div><small>Small AI</small><b><span style="color:var(--red)">58%</span> → <span style="color:var(--teal)">100%</span></b></div>
+  </div>
+  <ul>
+   <li><b>Without our setup, AI guesses.</b> It does not know what “VIP” means in your business.</li>
+   <li><b>With our setup, AI knows.</b> It gave the same right answer in all 3 runs.</li>
+   <li><b>Be careful with the 100%.</b> We wrote the questions and the setup. A real company will probably score lower at first.</li>
+  </ul>
+  <p style="margin-top:20px"><a href="case-study-ai-setup"><b>See the full setup test</b></a></p>
  </div>
- <p class="lead">Biggest gain: a customer list with duplicate customers. The strong AI went from 65% to 100% right, and the basic AI from 30% to 60%.</p>
- <p class="lead" style="font-size:1rem;margin-top:12px">How we tested: 3 made-up Malaysian businesses, messy files like real exports, 20 questions each, asked before and after cleaning. Each AI answered every question twice.</p>
- <p class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>A test with made-up businesses. The results are real, but these are not our clients.</p>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <div><h2>Test 2: our data cleaning</h2><p>The files were messy. Then we cleaned them. There was no AI setup in this test.</p></div>
+ <div>
+  <div class="big">
+   <div><small>Strong AI</small><b><span style="color:var(--red)">80%</span> → <span style="color:var(--teal)">98%</span></b></div>
+   <div><small>Basic AI</small><b><span style="color:var(--red)">58%</span> → <span style="color:var(--teal)">69%</span></b></div>
+  </div>
+  <ul>
+   <li><b>Messy data fools AI.</b> It counts the same customer two times.</li>
+   <li><b>Strong AI + clean data = answers you can trust.</b> It was right both times on 59 of 60 questions.</li>
+   <li><b>Basic AI improves less.</b> It had no calculator, so it still adds numbers wrongly.</li>
+   <li><b>Do not compare the two tests.</b> They used different questions.</li>
+  </ul>
+ </div>
 </div></section>
 
 <section class="film" id="video" aria-label="Video"><div class="wrap">
@@ -312,103 +342,81 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 
 <section class="cs"><div class="wrap">
- <h2>The short answer</h2>
- <ul>
-  <li><b>When the same customer is in your list twice, AI counts them twice.</b> After cleaning, both AIs counted customers correctly.</li>
-  <li><b>AI sometimes tidies small mess by itself, but you cannot count on it.</b> On the same messy file, the strong AI got 7 of 20 right one time and 19 the next. On the cleaned file it got 20 both times.</li>
-  <li><b>Cleaning cannot add what was never recorded.</b> A missing phone number stays missing.</li>
- </ul>
-</div></section>
-
-<section class="cs"><div class="wrap">
+ <div><h2>One customer, counted two times</h2></div>
  <div>
-  <h2>The clearest example</h2>
-  <p>A made-up hardware distributor. Its customer list came from AutoCount.</p>
- </div>
- <div>
-  <p>The same customer was keyed in twice, under two account codes. AI sees two customers, and counts the RM 100,000 twice:</p>
-  <div class="tbl"><table>
+  <ul>
+   <li>One customer was in the list two times, with two account codes.</li>
+   <li>AI saw two customers. It counted RM 100,000 two times.</li>
+   <li>39 customers had this problem.</li>
+  </ul>
+  <div style="margin-top:20px"><div class="tbl"><table>
    <thead><tr><th>Account</th><th>Customer name</th><th class="num">Credit limit</th></tr></thead>
    <tbody>
     <tr><td>300-D160</td><td>Delta Interior Sdn Bhd</td><td class="num">RM 100,000</td></tr>
     <tr><td>300-D529</td><td>Delta Interior S/B</td><td class="num">RM 100,000</td></tr>
    </tbody>
-  </table></div>
-  <p>39 customers were in the list twice like this. So when we asked "What is our total credit limit?":</p>
+  </table></div></div>
+  <p style="margin-top:20px">We asked: “What is our total credit limit?”</p>
   <div class="big">
-   <div class="bad"><small>AI on the messy file</small><b>RM7,445,000</b></div>
-   <div class="ok"><small>AI on the cleaned file (the true answer)</small><b>RM7,287,000</b></div>
+   <div class="bad"><small>Messy file: RM158,000 too high</small><b>RM7,445,000</b></div>
+   <div class="ok"><small>Clean file: the true answer</small><b>RM7,287,000</b></div>
   </div>
-  <p>On the messy file, AI added RM158,000 of credit that does not exist. In the first run, out of 20 questions, the basic AI got 6 right on the messy file and 16 right on the cleaned file. The strong AI got 7 right, then 20.</p>
  </div>
 </div></section>
 
 <section class="cs"><div class="wrap">
+ <div><h2>Full results of the cleaning test</h2><p>Right answers, before and after we cleaned the data. Each company score has 40 answers.</p></div>
  <div>
-  <h2>All 3 businesses</h2>
-  <p>Correct answers out of 40 (20 questions, 2 runs), before and after cleaning.</p>
- </div>
- <div>
-  <div class="tbl"><table>
-   <thead><tr><th>Business (made up)</th><th class="num">Basic AI</th><th class="num">Strong AI</th></tr></thead>
+  <div class="tbl fit"><table>
+   <thead><tr><th>Company (made up)</th><th class="num">Basic AI</th><th class="num">Strong AI</th></tr></thead>
    <tbody>
-    <tr><td>Hardware distributor</td><td class="num">12 → <b>24</b></td><td class="num">26 → <b>40</b></td></tr>
-    <tr><td>Online batik shop</td><td class="num">30 → <b>34</b></td><td class="num">38 → <b>38</b></td></tr>
-    <tr><td>Plastics manufacturer</td><td class="num">27 → <b>25</b></td><td class="num">32 → <b>40</b></td></tr>
+    <tr><td>Hardware distributor</td><td class="num">30% → <b>60%</b></td><td class="num">65% → <b>100%</b></td></tr>
+    <tr><td>Online batik shop</td><td class="num">75% → <b>85%</b></td><td class="num">95% → <b>95%</b></td></tr>
+    <tr><td>Plastics manufacturer</td><td class="num">68% → <b>63%</b></td><td class="num">80% → <b>100%</b></td></tr>
    </tbody>
+   <tfoot><tr><td>All 3 companies</td><td class="num">58% → 69%</td><td class="num">80% → 98%</td></tr><tr><td>Right in both runs</td><td class="num">42% → 53%</td><td class="num">70% → 98%</td></tr></tfoot>
   </table></div>
   <ul style="margin-top:20px">
-   <li><b>Distributor:</b> duplicate customers. Cleaning helped both AIs the most here.</li>
-   <li><b>Online shop:</b> little change. Both AIs mostly spotted repeat customers by their email.</li>
-   <li><b>Manufacturer:</b> the basic AI did worse after cleaning. Our file kept "Rubbish Bags" and "Garbage Bags" as two groups, because we do not guess what a business means. The basic AI then counted them apart. So before we hand over a file, we ask the business to confirm names like these.</li>
+   <li><b>Distributor: the biggest gain.</b> The list had many duplicate customers.</li>
+   <li><b>Batik shop: a small gain.</b> The strong AI was already right on 95% of the messy file.</li>
+   <li><b>Manufacturer: the basic AI got worse.</b> Our clean file kept “Rubbish Bags” and “Garbage Bags” as two groups. The basic AI counted them separately. We must ask the owner about names like these.</li>
   </ul>
  </div>
 </div></section>
 
 <section class="cs"><div class="wrap">
+ <div><h2>Limits of the cleaning test</h2></div>
  <div>
-  <h2>Accuracy, reliability and cost</h2>
-  <p>Does a smaller, cheaper AI also do better on clean data? Yes, but less. The basic AI has no calculator, so it still makes adding-up mistakes on any file.</p>
-  <p>The strong AI on cleaned files is the setup you can trust: it gave the same right answer both times on 59 of 60 questions.</p>
- </div>
- <div>
-  <div class="chart"><h3>Accuracy</h3><p class="sub">Share of answers right, 60 questions, 2 runs each.</p><p class="key"><span><i class="m"></i>Messy file</span><span><i class="c"></i>Cleaned file</span></p><div class="grp"><span>Strong AI</span><div class="hb" title="Messy: 96 of 120 right"><div><i class="m" style="width:80.0%"></i></div><b>80%</b></div><div class="hb" title="Cleaned: 118 of 120 right"><div><i class="c" style="width:98.0%"></i></div><b>98%</b></div></div><div class="grp"><span>Basic AI</span><div class="hb" title="Messy: 69 of 120 right"><div><i class="m" style="width:58.0%"></i></div><b>58%</b></div><div class="hb" title="Cleaned: 83 of 120 right"><div><i class="c" style="width:69.0%"></i></div><b>69%</b></div></div></div>
-  <div class="chart"><h3>Reliability</h3><p class="sub">Share of questions the AI got right in both runs. On messy files, the same question often got a different answer the second time.</p><p class="key"><span><i class="m"></i>Messy file</span><span><i class="c"></i>Cleaned file</span></p><div class="grp"><span>Strong AI</span><div class="hb" title="Messy: 42 of 60 right both times"><div><i class="m" style="width:70.0%"></i></div><b>70%</b></div><div class="hb" title="Cleaned: 59 of 60 right both times"><div><i class="c" style="width:98.0%"></i></div><b>98%</b></div></div><div class="grp"><span>Basic AI</span><div class="hb" title="Messy: 25 of 60 right both times"><div><i class="m" style="width:42.0%"></i></div><b>42%</b></div><div class="hb" title="Cleaned: 32 of 60 right both times"><div><i class="c" style="width:53.0%"></i></div><b>53%</b></div></div></div>
-  <div class="chart"><h3>File size the AI reads (tokens)</h3><p class="sub">Cleaned files are 5 to 14% smaller, so each question costs a little less. The bigger saving is not having to ask twice.</p><p class="key"><span><i class="m"></i>Messy file</span><span><i class="c"></i>Cleaned file</span></p><div class="grp"><span>Hardware distributor</span><div class="hb" title="Messy: about 9,075 tokens"><div><i class="m" style="width:100.0%"></i></div><b>9,075</b></div><div class="hb" title="Cleaned: about 8,617 tokens (5% fewer)"><div><i class="c" style="width:95.0%"></i></div><b>8,617</b></div></div><div class="grp"><span>Online batik shop</span><div class="hb" title="Messy: about 6,494 tokens"><div><i class="m" style="width:71.6%"></i></div><b>6,494</b></div><div class="hb" title="Cleaned: about 5,767 tokens (11% fewer)"><div><i class="c" style="width:63.5%"></i></div><b>5,767</b></div></div><div class="grp"><span>Plastics manufacturer</span><div class="hb" title="Messy: about 4,037 tokens"><div><i class="m" style="width:44.5%"></i></div><b>4,037</b></div><div class="hb" title="Cleaned: about 3,464 tokens (14% fewer)"><div><i class="c" style="width:38.2%"></i></div><b>3,464</b></div></div></div>
+  <ul>
+   <li>The companies and the data are made up. Real files can be better or worse.</li>
+   <li>The test is small: 20 questions for each company, 2 runs.</li>
+   <li>We used 2 AI models. The strong AI could calculate. The basic AI could not.</li>
+   <li>One basic AI run read our notes about the test. Its score is less reliable.</li>
+   <li>Cleaning cannot add missing data. If a phone number is missing, it stays missing.</li>
+   <li>AI can still make mistakes. Check important answers.</li>
+  </ul>
  </div>
 </div></section>
 
 <section class="cs"><div class="wrap">
- <h2>Please read this test with care</h2>
- <ul>
-  <li>The businesses and their data are made up. Real files can be messier, or cleaner.</li>
-  <li>We used 2 AI models: a basic one that reads the file with no calculator, and a strong one that can run calculations. Each one answered every question twice per file.</li>
-  <li>Token counts are estimates (about 4 characters per token). Real cost depends on the AI tool.</li>
-  <li>20 questions per business is a small test. We will repeat it with other AI tools and publish what we find.</li>
- </ul>
-</div></section>
-
-<section class="cs"><div class="wrap">
- <h2>Next: what AI setup adds</h2>
+ <div><h2>We also tested the cost</h2></div>
  <div>
-  <p>Clean data fixes counting mistakes. But AI still has to guess what your words mean, like "key account" or "VIP". In a second test on the same 3 businesses, we added an AI setup: a glossary, a knowledge base, rules and tools. Right answers to business questions went from 58-67% to 100%, with the same answer in every repeat run.</p>
-  <p><a href="case-study-ai-setup"><b>See the AI setup test</b></a></p>
-  <p>We also tested the cost. With clean data and setup, the estimated AI cost of 1,000 questions fell from US$82 to US$47. <a href="case-study-tokens"><b>See the cost test</b></a></p>
+  <p>Clean data and our setup cut the estimated AI cost of 1,000 questions from US$82 to US$47. <a href="case-study-tokens"><b>See the cost test</b></a></p>
  </div>
 </div></section>
 
 <section class="contact"><div class="wrap">
- <div><h2>How many of your customers are in your system twice?</h2></div>
+ <div><h2>How many of your customers are in your system two times?</h2></div>
  <div>
-  <p>Free data cleaning for a limited number of companies, until 31 March 2027. Send us one question you wish your AI could answer.</p>
-  <a class="btn arrow light" href="/#start">Contact us</a>
+  <p>We clean your data for free. This offer is for a limited number of companies, until 31 March 2027.</p>
+  <a class="btn arrow light" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20to%20know%20more%20about%20your%20AI%20team.">WhatsApp us</a>
  </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
  <span>&copy; 2026 DataKnights, dataknights.my</span>
- <span>Your data stays yours. We use it only to clean it for you, we never sell or share it, and we delete our copies when you ask.</span>
+ <span>Your data stays yours. We use it only to clean it for you. We never sell or share it. We delete our copies when you ask.</span>
 </div></footer>
 <script>
 /* Video: tall poster on phones, plays only while on screen */
