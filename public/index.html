@@ -128,7 +128,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .ask ul{margin:28px 0 0;padding-left:1.2em;display:grid;gap:12px;font-size:1.2rem;color:var(--ink-2)}
 .chat{display:flex;flex-direction:column;gap:8px;border:1px solid var(--grid);border-radius:20px;padding:26px;box-shadow:0 30px 60px -40px rgba(23,34,46,.45)}
 .chat b{font-weight:500;font-size:.92rem}
-.chat b:first-child{align-self:flex-end}
+.chat b.u{align-self:flex-end}
 .chat p+b{margin-top:12px}
 .chat p{margin:0;max-width:86%;padding:13px 18px;border-radius:18px 18px 18px 5px;background:var(--ledger);align-self:flex-start}
 .chat p.u{align-self:flex-end;background:var(--ink);color:#fff;border-radius:18px 18px 5px 18px}
@@ -249,12 +249,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Your data stays yours. We never sell or share it.</p>
  </div>
  <div id="ai-team">
-  <h2>You do not know what to ask AI? Start with one question.</h2>
+  <h2>You do not know what to ask AI? It asks you first.</h2>
   <div class="chat">
-   <b>You</b><p class="u">What needs my attention?</p>
-   <b>Your AI</b><p>Hand soap will run out in 6 days. Shall I prepare an order for 100?</p>
+   <b>Your AI</b><p>Good morning. Your sales for last week are ready. Do you want to see them?</p>
+   <b class="u">You</b><p class="u">Yes.</p>
+   <b>Your AI</b><p>Here they are. Hand soap will also run out in 6 days. Shall I prepare an order?</p>
   </div>
-  <p class="eg">How does it know? We gave it the stock records and the reorder rule. Example with a made-up shop.</p>
+  <p class="eg">How does it know? We clean your data, write down your rules and set a daily check. Example with a made-up shop.</p>
  </div>
 </div></section>
 
