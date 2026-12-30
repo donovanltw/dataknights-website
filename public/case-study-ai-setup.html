@@ -313,6 +313,27 @@ details.data .tbl{margin-top:12px}
 .parts li:nth-child(even){padding-left:18px;border-left:1px solid var(--grid)}
 .parts b{display:block;color:var(--ink);font-weight:500}
 @media (max-width:880px){.grp,.axis{grid-template-columns:1fr}.grp>b{grid-row:auto}.axis>i{display:none}.stats{grid-template-columns:1fr}.stats div+div{border-left:0;border-top:1px solid var(--grid)}.parts{grid-template-columns:1fr}.parts li:nth-child(even){padding-left:0;border-left:0}}
+/* bar charts: one style on all test pages */
+.bgs{display:grid;gap:28px}
+.bg h3{font-size:1.1rem;font-weight:500;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--grid)}
+.cb{margin:0 0 14px}
+.cb p{margin:0 0 6px;color:var(--ink)}
+.cb div{display:flex;align-items:center;gap:12px;padding-right:72px;min-height:24px}
+.cb i{height:24px;border-radius:0 4px 4px 0;background:#6b7785}
+.cb.mid i{background:#58a99d}
+.cb.on i{background:var(--teal)}
+.cb b{font-weight:600;margin-right:-72px;white-space:nowrap;color:var(--ink)}
+.fine{font-size:.92rem;margin:14px 0 0}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.ans>div{border:1px solid var(--grid);border-radius:20px;padding:22px 24px}
+.ans small{display:block;font-size:.95rem;color:var(--ink-2)}
+.ans b{display:block;font:300 3rem/1.15 var(--display);letter-spacing:-.02em;margin:6px 0 10px}
+.ans p{margin:0}
+.ans strong{font-weight:600;color:var(--ink)}
+.ans svg{width:1.05em;height:1.05em;margin-right:6px;vertical-align:-.15em;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.no b{color:var(--red)}.no svg{stroke:var(--red)}
+.yes{border-color:var(--teal)!important}.yes b{color:var(--teal)}.yes svg{stroke:var(--teal)}
+@media (max-width:880px){.ans{grid-template-columns:1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -328,11 +349,19 @@ details.data .tbl{margin-top:12px}
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>The result</h2></div>
+ <div><h2>With our setup, more answers were right.</h2></div>
  <div>
-  <div class="stats">
-   <div><small>Basic AI, right answers</small><b><span>59%</span> → <em>86%</em></b></div>
-   <div><small>Strong AI, right answers</small><b><span>61%</span> → <em>88%</em></b></div>
+  <div class="bgs">
+  <div class="bg">
+   <h3>Basic AI, right answers</h3>
+   <div class="cb mid"><p>Clean data only</p><div><i style="width:59%"></i><b>59%</b></div></div>
+   <div class="cb on"><p>Clean data and our setup</p><div><i style="width:86%"></i><b>86%</b></div></div>
+  </div>
+  <div class="bg">
+   <h3>Strong AI, right answers</h3>
+   <div class="cb mid"><p>Clean data only</p><div><i style="width:61%"></i><b>61%</b></div></div>
+   <div class="cb on"><p>Clean data and our setup</p><div><i style="width:88%"></i><b>88%</b></div></div>
+  </div>
   </div>
   <ul style="margin-top:20px">
    <li><b>No wrong answers.</b> With our setup, both AIs gave zero wrong answers.</li>
@@ -383,13 +412,26 @@ details.data .tbl{margin-top:12px}
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>Company words and simple questions</h2></div>
+ <div><h2>All the gain is in your company words.</h2><p>Right answers of the two AIs together.</p></div>
  <div>
-  <ul>
-   <li><b>Company words that we explained (21 questions):</b> with our setup, both AIs were right each time.</li>
-   <li><b>Simple questions (30):</b> with clean data, both AIs were right each time. The setup did not change this.</li>
-   <li><b>Company words that nobody explained (9 questions):</b> the AIs were right less often with our setup. They guessed less.</li>
-  </ul>
+  <div class="bgs">
+  <div class="bg">
+   <h3>Company words that we explained (21 questions)</h3>
+   <div class="cb mid"><p>Clean data only</p><div><i style="width:16%"></i><b>16%</b></div></div>
+   <div class="cb on"><p>Clean data and our setup</p><div><i style="width:100%"></i><b>100%</b></div></div>
+  </div>
+  <div class="bg">
+   <h3>Simple questions (30)</h3>
+   <div class="cb mid"><p>Clean data only</p><div><i style="width:100%"></i><b>100%</b></div></div>
+   <div class="cb on"><p>Clean data and our setup</p><div><i style="width:100%"></i><b>100%</b></div></div>
+  </div>
+  <div class="bg">
+   <h3>Company words that nobody explained (9 questions)</h3>
+   <div class="cb mid"><p>Clean data only</p><div><i style="width:30%"></i><b>30%</b></div></div>
+   <div class="cb on"><p>Clean data and our setup</p><div><i style="width:13%"></i><b>13%</b></div></div>
+  </div>
+  </div>
+  <p class="fine">When nobody explained a word, the AIs guessed less with our setup. They said “I do not know”.</p>
  </div>
 </div></section>
 
