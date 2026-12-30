@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Without our setup, AI guesses | DataKnights</title>
-<meta name="description" content="We built 3 sample companies to test this. With clean data only, AI got 58% to 67% of business questions right. With our setup, it got 100% right in all 3 runs.">
+<meta name="description" content="With clean data only, AI got 58% to 67% of business questions right. With our setup, it got 100% right in all 3 runs.">
 <meta property="og:title" content="Without our setup, AI guesses">
-<meta property="og:description" content="We built 3 sample companies to test this. With clean data only, AI got 58% to 67% of business questions right. With our setup, it got 100% right in all 3 runs.">
+<meta property="og:description" content="With clean data only, AI got 58% to 67% of business questions right. With our setup, it got 100% right in all 3 runs.">
 <meta property="og:image" content="https://dataknights.my/images/link-preview-v2.jpg">
 <meta property="og:url" content="https://dataknights.my/case-study-ai-setup">
 <link rel="icon" href="images/favicon.png">
@@ -323,7 +323,7 @@ details.data .tbl{margin-top:12px}
 <main>
 <section class="cs-hero"><div class="wrap">
  <h1>Without our setup, AI guesses.</h1>
- <p class="lead">We built 3 sample companies to test this. We asked AI business questions, such as “How many key accounts do we have?” First, the AI had clean data only. Then we added our setup.</p>
+ <p class="lead">We asked AI business questions, such as “How many key accounts do we have?” First, the AI had clean data only. Then we added our setup.</p>
 </div></section>
 
 <section class="cs"><div class="wrap">
@@ -350,14 +350,13 @@ details.data .tbl{margin-top:12px}
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>Where AI guessed wrong</h2></div>
+ <div><h2>Where AI guessed wrong</h2><p>These are questions from our test files.</p></div>
  <div>
   <div class="tbl"><table>
-   <thead><tr><th>The question</th><th>The right answer</th><th>The AI guess</th></tr></thead>
+   <thead><tr><th>The question</th><th>The meaning in our test</th><th>The AI guess</th></tr></thead>
    <tbody>
     <tr><td>How many key accounts do we have?</td><td>Credit limit RM 50,000 or more: <b>70</b></td><td>RM 100,000 or more (23), or customers with merged codes (39)</td></tr>
     <tr><td>What is our total credit exposure?</td><td>Credit limits of credit customers, not cash (COD) customers: <b>RM 5,792,000</b></td><td>All credit limits: RM 7,287,000</td></tr>
-    <tr><td>How many customers are in Azman's territory?</td><td>His sales region, the South: <b>48</b></td><td>Accounts with Azman as agent: 60</td></tr>
     <tr><td>How many VIP customers do we have?</td><td>Spent RM 1,500 or more: <b>14</b></td><td>6 or more orders: 22</td></tr>
     <tr><td>What are our net sales?</td><td>Sales without 8% SST: <b>RM 110,954</b></td><td>Sales with SST: RM 119,831</td></tr>
     <tr><td>Price of a stretch film roll, with SST?</td><td>10% sales tax on plastics: <b>RM 68.99</b></td><td>8%: RM 67.74</td></tr>
@@ -384,28 +383,6 @@ details.data .tbl{margin-top:12px}
   <div class="grp"><b>Small AI<small>Claude Haiku</small></b>
    <div class="row" tabindex="0" data-tip="Small AI, clean data only: 52 of 90 right (58%)"><span class="track"><span class="fill" style="width:57.8%"></span></span><span class="v">58%</span></div>
    <div class="row on" tabindex="0" data-tip="Small AI, clean data + setup: 90 of 90 right (100%)"><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">100%</span></div>
-  </div>
-  <div class="axis"><i></i><span><span>0%</span><span>50%</span><span>100%</span></span></div>
-  </div>
- </div>
-</div></section>
-
-<section class="cs"><div class="wrap">
- <div><h2>Right answers, by company</h2><p>Each bar shows 60 answers: 10 questions, asked 3 times, to 2 AIs.</p></div>
- <div>
-  <div class="chart">
-  <ul class="legend"><li><i class="k-off"></i>Clean data only</li><li><i class="k-on"></i>Clean data + AI setup</li></ul>
-  <div class="grp"><b>Hardware distributor<small>AutoCount customer list</small></b>
-   <div class="row" tabindex="0" data-tip="Distributor, clean data only: 32 of 60 right (53%)"><span class="track"><span class="fill" style="width:53.3%"></span></span><span class="v">53%</span></div>
-   <div class="row on" tabindex="0" data-tip="Distributor, clean data + setup: 60 of 60 right (100%)"><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">100%</span></div>
-  </div>
-  <div class="grp"><b>Online batik shop<small>Shopify customers</small></b>
-   <div class="row" tabindex="0" data-tip="Online shop, clean data only: 36 of 60 right (60%)"><span class="track"><span class="fill" style="width:60.0%"></span></span><span class="v">60%</span></div>
-   <div class="row on" tabindex="0" data-tip="Online shop, clean data + setup: 60 of 60 right (100%)"><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">100%</span></div>
-  </div>
-  <div class="grp"><b>Plastics manufacturer<small>Excel price list</small></b>
-   <div class="row" tabindex="0" data-tip="Manufacturer, clean data only: 44 of 60 right (73%)"><span class="track"><span class="fill" style="width:73.3%"></span></span><span class="v">73%</span></div>
-   <div class="row on" tabindex="0" data-tip="Manufacturer, clean data + setup: 60 of 60 right (100%)"><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">100%</span></div>
   </div>
   <div class="axis"><i></i><span><span>0%</span><span>50%</span><span>100%</span></span></div>
   </div>
@@ -455,7 +432,7 @@ details.data .tbl{margin-top:12px}
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>What our setup contains</h2><p>We build the same parts for clients in <a href="/#ai-setup">step 2, AI setup</a>.</p></div>
+ <div><h2>What our setup contains</h2><p>We build the same parts in <a href="/#ai-setup">step 2, AI setup</a>.</p></div>
  <div>
   <ul class="parts">
    <li><b>Your words</b>What each business word means. The technical name is a glossary, or ontology.</li>
@@ -472,7 +449,7 @@ details.data .tbl{margin-top:12px}
  <div><h2>Simple questions</h2></div>
  <div>
   <ul>
-   <li>We also asked 4 simple questions for each company, such as “How many customers are in Selangor?”</li>
+   <li>We also asked 12 simple questions, such as “How many customers are in Selangor?”</li>
    <li>Both AIs were right each time, with and without our setup: 144 of 144 answers.</li>
   </ul>
   <details class="data"><summary>Show all the numbers</summary>
@@ -493,7 +470,7 @@ details.data .tbl{margin-top:12px}
  <div><h2>Limits of this test</h2></div>
  <div>
   <ul>
-   <li>The companies, the data and the rules are made up.</li>
+   <li>We made the test data and the business rules ourselves.</li>
    <li>The 100% does not mean that AI is always right. Check important answers.</li>
    <li>We tested 2 Claude models: Sonnet (large) and Haiku (small). Both could calculate.</li>
    <li>We did 36 runs. Each run was a new AI session with 14 questions.</li>
