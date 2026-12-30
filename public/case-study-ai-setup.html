@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Without our setup, AI guesses | DataKnights</title>
-<meta name="description" content="In our test, AI with clean data only got 58% to 67% of business questions right. With our setup, it got 100% right in all 3 runs.">
+<meta name="description" content="In our test, a basic AI with clean data got 59% of its answers right. With our setup, it got 86% right and gave no wrong answers.">
 <meta property="og:title" content="Without our setup, AI guesses">
-<meta property="og:description" content="In our test, AI with clean data only got 58% to 67% of business questions right. With our setup, it got 100% right in all 3 runs.">
+<meta property="og:description" content="In our test, a basic AI with clean data got 59% of its answers right. With our setup, it got 86% right and gave no wrong answers.">
 <meta property="og:image" content="https://dataknights.my/images/link-preview-v2.jpg">
 <meta property="og:url" content="https://dataknights.my/case-study-ai-setup">
 <link rel="icon" href="images/favicon.png">
@@ -323,21 +323,20 @@ details.data .tbl{margin-top:12px}
 <main>
 <section class="cs-hero"><div class="wrap">
  <h1>Without our setup, AI guesses.</h1>
- <p class="lead">In our test, we asked AI business questions, such as “How many key accounts do we have?” First, the AI had clean data only. Then we added our setup.</p>
+ <p class="lead">In our test, two AIs first had clean data only. Then we added our setup. We asked the same 60 questions.</p>
 </div></section>
 
 <section class="cs"><div class="wrap">
  <div><h2>The result</h2></div>
  <div>
   <div class="stats">
-   <div><small>Large AI, right answers</small><b><span>67%</span> → <em>100%</em></b></div>
-   <div><small>Small AI, right answers</small><b><span>58%</span> → <em>100%</em></b></div>
+   <div><small>Basic AI, right answers</small><b><span>59%</span> → <em>86%</em></b></div>
+   <div><small>Strong AI, right answers</small><b><span>61%</span> → <em>88%</em></b></div>
   </div>
   <ul style="margin-top:20px">
-   <li><b>Every answer was right.</b> This was true for both AIs, in all 3 runs.</li>
-   <li><b>The small, cheaper AI won.</b> With our setup, it beat the large AI without our setup.</li>
-   <li><b>The answers stayed the same.</b> Without our setup, they changed from run to run.</li>
-   <li><b>There was no extra AI use.</b> The AI used 2% to 3% fewer tokens.</li>
+   <li><b>No wrong answers.</b> With our setup, both AIs gave zero wrong answers.</li>
+   <li><b>Honest answers.</b> When the AI did not know, it said so.</li>
+   <li><b>The basic AI with our setup won.</b> It beat the strong AI without our setup.</li>
   </ul>
  </div>
 </div></section>
@@ -350,83 +349,20 @@ details.data .tbl{margin-top:12px}
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>Where AI guessed wrong</h2><p>These are questions from our test files.</p></div>
+ <div><h2>Where AI guessed wrong</h2><p>These are questions from our test. The AI had clean data, but no setup.</p></div>
  <div>
   <div class="tbl"><table>
    <thead><tr><th>The question</th><th>The meaning in our test</th><th>The AI guess</th></tr></thead>
    <tbody>
-    <tr><td>How many key accounts do we have?</td><td>Credit limit RM 50,000 or more: <b>70</b></td><td>RM 100,000 or more (23), or customers with merged codes (39)</td></tr>
-    <tr><td>What is our total credit exposure?</td><td>Credit limits of credit customers, not cash (COD) customers: <b>RM 5,792,000</b></td><td>All credit limits: RM 7,287,000</td></tr>
-    <tr><td>How many VIP customers do we have?</td><td>Spent RM 1,500 or more: <b>14</b></td><td>6 or more orders: 22</td></tr>
-    <tr><td>What are our net sales?</td><td>Sales without 8% SST: <b>RM 110,954</b></td><td>Sales with SST: RM 119,831</td></tr>
-    <tr><td>Price of a stretch film roll, with SST?</td><td>10% sales tax on plastics: <b>RM 68.99</b></td><td>8%: RM 67.74</td></tr>
-    <tr><td>How many products are below our target margin?</td><td>Target is 25%: <b>52</b></td><td>Assumed 20%: 28 or 29</td></tr>
+    <tr><td>How many products are in our range?</td><td>Active products only: <b>139</b></td><td>All products: 150</td></tr>
+    <tr><td>What is our stock value?</td><td>Active products only, at cost: <b>RM 4,040,358</b></td><td>All products: RM 4,189,109</td></tr>
+    <tr><td>What is the invoice price of an HDPE pipe, 63 mm?</td><td>List price with 10% SST: <b>RM 135.05</b></td><td>List price without SST: RM 122.77</td></tr>
    </tbody>
   </table></div>
   <ul style="margin-top:20px">
    <li>The data does not say what these words mean.</li>
    <li>A new employee would also guess on day one.</li>
    <li>We write the answer down one time. Then the AI does not guess.</li>
-  </ul>
- </div>
-</div></section>
-
-<section class="cs"><div class="wrap">
- <div><h2>Right answers, by AI</h2><p>Each bar shows 90 answers: 30 questions, asked 3 times.</p></div>
- <div>
-  <div class="chart">
-  <ul class="legend"><li><i class="k-off"></i>Clean data only</li><li><i class="k-on"></i>Clean data + AI setup</li></ul>
-  <div class="grp"><b>Large AI<small>Claude Sonnet</small></b>
-   <div class="row" tabindex="0" data-tip="Large AI, clean data only: 60 of 90 right (67%)"><span class="track"><span class="fill" style="width:66.7%"></span></span><span class="v">67%</span></div>
-   <div class="row on" tabindex="0" data-tip="Large AI, clean data + setup: 90 of 90 right (100%)"><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">100%</span></div>
-  </div>
-  <div class="grp"><b>Small AI<small>Claude Haiku</small></b>
-   <div class="row" tabindex="0" data-tip="Small AI, clean data only: 52 of 90 right (58%)"><span class="track"><span class="fill" style="width:57.8%"></span></span><span class="v">58%</span></div>
-   <div class="row on" tabindex="0" data-tip="Small AI, clean data + setup: 90 of 90 right (100%)"><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">100%</span></div>
-  </div>
-  <div class="axis"><i></i><span><span>0%</span><span>50%</span><span>100%</span></span></div>
-  </div>
- </div>
-</div></section>
-
-<section class="cs"><div class="wrap">
- <div><h2>The same answer each time</h2><p>We asked each question 3 times. Each bar shows how often all 3 answers were the same.</p></div>
- <div>
-  <div class="chart">
-  <ul class="legend"><li><i class="k-off"></i>Clean data only</li><li><i class="k-on"></i>Clean data + AI setup</li></ul>
-  <div class="grp"><b>Large AI<small>Claude Sonnet</small></b>
-   <div class="row" tabindex="0" data-tip="Large AI, clean data only: same answer in all 3 runs for 32 of 42 questions (76%)"><span class="track"><span class="fill" style="width:76.2%"></span></span><span class="v">76%</span></div>
-   <div class="row on" tabindex="0" data-tip="Large AI, clean data + setup: 42 of 42 (100%)"><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">100%</span></div>
-  </div>
-  <div class="grp"><b>Small AI<small>Claude Haiku</small></b>
-   <div class="row" tabindex="0" data-tip="Small AI, clean data only: same answer in all 3 runs for 27 of 42 questions (64%)"><span class="track"><span class="fill" style="width:64.3%"></span></span><span class="v">64%</span></div>
-   <div class="row on" tabindex="0" data-tip="Small AI, clean data + setup: 42 of 42 (100%)"><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="v">100%</span></div>
-  </div>
-  <div class="axis"><i></i><span><span>0%</span><span>50%</span><span>100%</span></span></div>
-  </div>
-  <p style="margin-top:20px">If AI says “70” today and “23” tomorrow, you cannot use it for a decision.</p>
- </div>
-</div></section>
-
-<section class="cs"><div class="wrap">
- <div><h2>AI use and speed</h2><p>Average for one run of 14 questions.</p></div>
- <div>
-  <div class="chart">
-  <ul class="legend"><li><i class="k-off"></i>Clean data only</li><li><i class="k-on"></i>Clean data + AI setup</li></ul>
-  <div class="grp"><b>Large AI<small>tokens per run</small></b>
-   <div class="row" tabindex="0" data-tip="Large AI, clean data only: 56,972 tokens per run on average"><span class="track"><span class="fill" style="width:81.4%"></span></span><span class="v">57.0k</span></div>
-   <div class="row on" tabindex="0" data-tip="Large AI, clean data + setup: 55,762 tokens per run on average"><span class="track"><span class="fill" style="width:79.7%"></span></span><span class="v">55.8k</span></div>
-  </div>
-  <div class="grp"><b>Small AI<small>tokens per run</small></b>
-   <div class="row" tabindex="0" data-tip="Small AI, clean data only: 64,159 tokens per run on average"><span class="track"><span class="fill" style="width:91.7%"></span></span><span class="v">64.2k</span></div>
-   <div class="row on" tabindex="0" data-tip="Small AI, clean data + setup: 62,409 tokens per run on average"><span class="track"><span class="fill" style="width:89.1%"></span></span><span class="v">62.4k</span></div>
-  </div>
-  <div class="axis"><i></i><span><span>0</span><span>35k</span><span>70k</span></span></div>
-  </div>
-  <ul style="margin-top:20px">
-   <li>AI companies charge for tokens. A token is a small piece of text.</li>
-   <li>The large AI was faster with our setup: 19.6 seconds, not 24.0.</li>
-   <li>The small AI took about the same time: 37 seconds, not 39.</li>
   </ul>
  </div>
 </div></section>
@@ -440,43 +376,32 @@ details.data .tbl{margin-top:12px}
    <li><b>Your rules</b>How to count and report. For example: “Do not count test accounts.”</li>
    <li><b>A guide</b>Short steps that the AI follows for each question. The technical name is a skill.</li>
    <li><b>Tools</b>Ready calculations that use your rules the same way each time.</li>
-   <li><b>An answer check</b>A check before the AI answers. The technical name is a hook.</li>
+   <li><b>Open questions</b>Words that nobody has explained yet. The AI does not guess them.</li>
   </ul>
  </div>
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>Simple questions</h2></div>
+ <div><h2>Company words and simple questions</h2></div>
  <div>
   <ul>
-   <li>We also asked 12 simple questions, such as “How many customers are in Selangor?”</li>
-   <li>Both AIs were right each time, with and without our setup: 144 of 144 answers.</li>
+   <li><b>Company words that we explained (21 questions):</b> with our setup, both AIs were right each time.</li>
+   <li><b>Simple questions (30):</b> with clean data, both AIs were right each time. The setup did not change this.</li>
+   <li><b>Company words that nobody explained (9 questions):</b> the AIs were right less often with our setup. They guessed less.</li>
   </ul>
-  <details class="data"><summary>Show all the numbers</summary>
-   <div class="tbl"><table>
-    <thead><tr><th>AI model</th><th>Setup</th><th class="num">Business questions right</th><th class="num">Plain questions right</th><th class="num">Same answer in all 3 runs</th><th class="num">Tokens per run</th><th class="num">Seconds per run</th></tr></thead>
-    <tbody>
-     <tr><td>Large (Sonnet)</td><td>Clean data only</td><td class="num">60 / 90</td><td class="num">36 / 36</td><td class="num">32 / 42</td><td class="num">56,972</td><td class="num">24.0</td></tr>
-     <tr><td>Large (Sonnet)</td><td>Clean data + setup</td><td class="num"><b>90 / 90</b></td><td class="num">36 / 36</td><td class="num"><b>42 / 42</b></td><td class="num">55,762</td><td class="num">19.6</td></tr>
-     <tr><td>Small (Haiku)</td><td>Clean data only</td><td class="num">52 / 90</td><td class="num">36 / 36</td><td class="num">27 / 42</td><td class="num">64,159</td><td class="num">39.4</td></tr>
-     <tr><td>Small (Haiku)</td><td>Clean data + setup</td><td class="num"><b>90 / 90</b></td><td class="num">36 / 36</td><td class="num"><b>42 / 42</b></td><td class="num">62,409</td><td class="num">37.3</td></tr>
-    </tbody>
-   </table></div>
-  </details>
  </div>
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>Limits of this test</h2></div>
+ <div><h2>Good to know</h2></div>
  <div>
   <ul>
-   <li>We made the test data and the business rules ourselves.</li>
-   <li>The 100% does not mean that AI is always right. Check important answers.</li>
-   <li>We tested 2 Claude models: Sonnet (large) and Haiku (small). Both could calculate.</li>
-   <li>We did 36 runs. Each run was a new AI session with 14 questions.</li>
-   <li>The AI could see general notes about our project. The notes did not contain the answers.</li>
-   <li>One price list item was a test item. We accepted the answer with it and without it.</li>
-   <li>This test is separate from our <a href="case-study">cleaning test</a>. The questions are different. We also have a <a href="case-study-tokens">cost test</a>.</li>
+   <li>We made the test companies, files and questions ourselves.</li>
+   <li>All the setup gain is in the 21 questions with words that we explained.</li>
+   <li>We asked each question three times. We tested Claude only: Haiku 5.5 (basic) and Sonnet 5.6 (strong).</li>
+   <li>The setup was in files. We did not test our live system.</li>
+   <li>Your result will be different.</li>
+   <li>See also the <a href="case-study">full test</a> and the <a href="case-study-tokens">cost test</a>.</li>
   </ul>
  </div>
 </div></section>
