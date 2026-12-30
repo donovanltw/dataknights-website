@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Set up Claude with DataKnights</title>
+<meta name="description" content="Five steps with pictures: put DataKnights in your own Claude.">
+<link rel="canonical" href="https://dataknights.my/claude">
+<meta property="og:title" content="Set up Claude with DataKnights">
+<meta property="og:description" content="Five steps with pictures: put DataKnights in your own Claude.">
+<meta property="og:image" content="https://dataknights.my/images/link-preview-ai-team.jpg">
+<link rel="icon" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Outfit";src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#17222e;--ink-2:#4d5866;--ledger:#f2f5f9;--grid:#dfe5ec;--teal:#0a6b5f;--marker:#2f6bf0;--grad:linear-gradient(110deg,#0d9488 0%,#2563eb 55%,#7c3aed 100%)}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.6 "Outfit",system-ui,sans-serif;color:var(--ink);background:#fff;border-top:4px solid transparent;border-image:var(--grad) 1}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+header{border-bottom:1px solid var(--grid)}
+header div,main{max-width:760px;margin:0 auto;padding:0 24px}
+header div{height:72px;display:flex;align-items:center}
+header img{height:30px;width:auto;display:block}
+main{padding-top:44px;padding-bottom:64px}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:300;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:1.6rem;font-weight:400;line-height:1.2;margin:0 0 10px}
+p{margin:0 0 1em}
+.lead{font-size:1.2rem;font-weight:300;color:var(--ink-2)}
+.small{font-size:.92rem;color:var(--ink-2)}
+.panel{border:1px solid var(--grid);border-radius:20px;padding:26px 28px 12px;margin:20px 0}
+.tint,.msg,.copy{background:var(--ledger)}
+.msg{border-radius:14px;padding:14px 18px}
+.copy{border:1px solid var(--grid);border-radius:12px;padding:12px 16px;margin:0 0 1em;overflow-wrap:anywhere}
+.btn{display:inline-block;font-weight:500;line-height:1;background:var(--ink);color:#fff;padding:15px 26px;border-radius:999px;text-decoration:none}
+.btn:hover{background:#2b3a4c}
+.steps{padding-left:1.3em}.steps li{margin:8px 0}
+.shot{display:block;max-width:100%;height:auto;margin:0 0 1em;border:1px solid var(--grid);border-radius:16px}
+@media (min-width:641px){.shot[src*="3-allow"]{width:480px}}
+@media (max-width:640px){main{padding:28px 16px 48px}header div{padding:0 16px;height:60px}header img{height:24px}.panel{padding:20px 16px 6px}}
+</style>
+</head>
+<body>
+<header><div><a href="/" aria-label="DataKnights home"><img src="images/logo.png" alt="DataKnights"></a></div></header>
+<main>
+<h1>Set up Claude with DataKnights</h1>
+<p class="lead">Five steps, one time. After that, you ask Claude about your business, and Claude asks you what needs you.</p>
+<p class="msg"><b>Use a computer for the setup.</b> When you finish, DataKnights is also in the Claude app on your phone. Sign in there with the same Claude account.</p>
+
+<section class="panel"><h2>1. Get a Claude account</h2>
+<p>Click the button. Sign in with Google, Apple or your email. The free account is enough for steps 1 to 4.</p>
+<p><a class="btn" href="https://claude.ai/login" target="_blank" rel="noopener">Open Claude</a></p>
+<picture><img class="shot" src="images/claude-setup/1-account.webp" width="590" height="472" alt="The Claude sign-in page: Continue with Google, Continue with Apple, or your email" loading="lazy"></picture>
+<p class="small">You have a Claude account? Sign in and go to step 2.</p></section>
+
+<section class="panel"><h2>2. Add DataKnights</h2>
+<p>Click the button. Claude opens a window with our address filled in. Click <b>Continue</b>, then <b>Add</b>.</p>
+<p><a class="btn" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=DataKnights&amp;connectorUrl=https%3A%2F%2Fconnect.dataknights.my%2Fmcp" target="_blank" rel="noopener">Add DataKnights to Claude</a></p>
+<picture><source media="(max-width:640px)" srcset="images/claude-setup/2-add-phone.webp" width="342" height="744"><img class="shot" src="images/claude-setup/2-add.webp" width="720" height="555" alt="The window Add custom connector, with the address connect.dataknights.my and the button Continue" loading="lazy"></picture>
+<p>Claude shows two warnings. The first says that a link (our button) filled in the address. The second says that Anthropic, the company behind Claude, has not checked our app. Go on only if the address is <b>https://connect.dataknights.my/mcp</b>.</p>
+<p class="small">You see an error after Continue? Our system can need two minutes to start. Wait two minutes, then click the button again.</p>
+<p class="small">Your company has a Claude Team or Enterprise plan? The Owner of the plan adds DataKnights first. <a href="https://connect.dataknights.my/guide/ai">See how</a>.</p></section>
+
+<section class="panel"><h2>3. Sign in and allow</h2>
+<ol class="steps"><li>In Claude, click <b>Connect</b>.</li>
+<li>Our page opens. Sign in with your <b>DataKnights</b> email and password, not your Claude password.</li>
+<li>Read what Claude can do. Click <b>Allow</b>.</li></ol>
+<picture><source media="(max-width:640px)" srcset="images/claude-setup/3-allow-phone.webp" width="684" height="1416"><img class="shot" src="images/claude-setup/3-allow.webp" width="960" height="1110" alt="The DataKnights page: Claude wants to read the clean data of Your Company. Buttons Allow and Do not allow" loading="lazy"></picture>
+<p>Claude opens again and shows <b>Connected</b>.</p>
+<picture><img class="shot" src="images/claude-setup/3-connected.webp" width="474" height="330" alt="The DataKnights page in Claude with the word Connected" loading="lazy"></picture>
+<p class="small">You see an error? Our system can need two minutes to start. Wait two minutes, then click Connect again. No DataKnights account? <a href="https://connect.dataknights.my/signup">Start free</a>.</p></section>
+
+<section class="panel"><h2>4. Say hi</h2>
+<p>Click the button. It copies this message and opens Claude. Paste the message in the box and send it.</p>
+<div class="copy">Hi. Use DataKnights. What needs me today?</div>
+<p><a class="btn" href="https://claude.ai/new" data-copy="Hi. Use DataKnights. What needs me today?" target="_blank" rel="noopener">Copy and open Claude</a></p>
+<picture><img class="shot" src="images/claude-setup/4-chat.webp" width="442" height="215" alt="A new chat in Claude. Paste the message in the box" loading="lazy"></picture>
+<p>Claude can ask if it may use DataKnights. Say yes. Then it reads your clean data and tells you what needs you.</p></section>
+
+<section class="panel"><h2>5. Say yes to the morning check</h2>
+<p>Claude offers to check your business each morning at 8:00. Say yes. When Claude shows <b>Schedule</b>, click it. After that, Claude starts by itself and has a question ready for you.</p>
+<p class="small">No question in the morning? Open Claude and send the message from step 4.</p>
+<p class="msg"><b>This step needs a paid Claude plan.</b> Pro is from US$20 each month, plus tax. You pay Claude, not us. No paid plan? Say no, and ask Claude when you want.</p></section>
+
+<div class="panel tint"><h2>You need help?</h2>
+<p>WhatsApp us on <a href="https://wa.me/60199352588" target="_blank" rel="noopener">019-935 2588</a>. Tell us the number of the step.</p>
+<p class="small">Through DataKnights, Claude can read your clean data, but it cannot change it. Orders and reminders wait for your yes on your DataKnights page.
+You use a different AI app? <a href="https://connect.dataknights.my/guide/ai">See the other steps</a>.</p></div>
+</main>
+<script>
+// copy the first message, then the link opens Claude
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){b.textContent='Copied'},function(){})});
+});
+// Connect sleeps after 15 quiet minutes and needs up to two minutes to start (100 seconds on 30 Dec 2026). Wake it now, so that it is ready at step 2.
+// While this page is on the screen, keep it awake for one hour at most.
+(function(){
+  var start=Date.now();
+  function wake(){fetch('https://connect.dataknights.my/healthz',{mode:'no-cors',cache:'no-store',credentials:'omit'}).catch(function(){})}
+  wake();setTimeout(wake,20000);setTimeout(wake,60000);
+  setInterval(function(){if(!document.hidden&&Date.now()-start<3600000)wake()},600000);
+})();
+</script>
+</body>
+</html>
