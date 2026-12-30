@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DataKnights | Don’t hire an AI team. Rent ours.</title>
-<meta name="description" content="Your AI tells you who owes you money, what to restock and how sales are going. We set it up. We improve it every month. The first data clean-up is free.">
+<meta name="description" content="Ask your AI who owes you money, what to restock and how sales are going. We set it up. We improve it every month. The first data clean-up is free.">
 <link rel="canonical" href="https://dataknights.my/">
 <meta property="og:title" content="Don’t hire an AI team. Rent ours.">
-<meta property="og:description" content="Your AI tells you who owes you money, what to restock and how sales are going. We set it up. We improve it every month. The first data clean-up is free.">
+<meta property="og:description" content="Ask your AI who owes you money, what to restock and how sales are going. We set it up. We improve it every month. The first data clean-up is free.">
 <meta property="og:image" content="https://dataknights.my/images/link-preview-ai-team.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -201,49 +201,48 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media (max-width:429px){nav .brand img{height:19px}nav .links{gap:12px}}
 @media (max-width:374px){nav .links{gap:9px}nav .links .btn{padding:10px;font-size:13px}nav .links .tab{font-size:14px}nav .brand img{height:16px}}
 @media (max-width:339px){nav .brand img{height:14px}}
+
+/* cost */
+.cost{padding:112px 0;scroll-margin-top:24px}
+.cost dl{margin:36px 0 44px}
+.cost dl>div{display:grid;grid-template-columns:1fr 1.4fr;gap:4px 28px;padding:18px 0;border-top:1px solid var(--grid);align-items:baseline}
+.cost dl>div:last-child{border-bottom:1px solid var(--grid)}
+.cost dt{font-size:1.2rem}
+.cost dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.cost dd b{font-weight:500;font-size:1.2rem}
+.cost dd span,.cost .person span:not(.avatar){color:var(--ink-2)}
+.cost .person b{display:block;font-weight:500;font-size:1.15rem}
+.contact .mail{border-color:#33445a;padding:18px 0;align-self:start}
+.contact .mail summary{color:#fff}
+.contact .mail .form{margin-top:24px}
+@media (max-width:880px){
+ .cost{padding:64px 0}
+ .cost dl{margin:24px 0 32px}
+ .cost dl>div{grid-template-columns:minmax(0,1fr);padding:16px 0}
+ .owners .plate{max-width:280px}
+}
+.hero h2{font-size:1.5rem;font-weight:400;line-height:1.25;margin-bottom:20px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+@media (max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
  <a class="brand" href="/"><img src="images/logo.png" alt="DataKnights" width="264" height="44"></a>
- <div class="links"><a class="tab" href="/#ai-team">AI team</a><a href="/#how">How it works</a><a href="/#faq">Questions</a><a href="case-study">Our tests</a><a class="btn" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp"><span>Talk to us<span class="ff"> for free</span></span></a></div>
+ <div class="links"><a class="tab" href="/#how">What we do</a><a href="/#cost">Cost</a><a href="/#faq">Questions</a><a href="case-study">Our tests</a><a class="btn" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp"><span>Talk to us<span class="ff"> for free</span></span></a></div>
 </nav></div></header>
 
 <main>
 <section class="hero"><div class="wrap">
  <div>
   <h1>Don’t hire an AI team. <span class="grad">Rent ours.</span></h1>
-  <p class="lead">We are AI and data experts. We fix your data. We teach your AI your business. Then it tells you who owes you money, what to restock and how sales are going.</p>
+  <p class="lead">We are AI and data experts. We fix your data. We teach your AI your business. Then you can ask it who owes you money, what to restock and how sales are going.</p>
   <a class="btn arrow" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp">Talk to us for free</a>
   <p class="first">Ask us anything about your AI. You do not pay for the first talk.</p>
   <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Your data stays yours. We never sell or share it.</p>
  </div>
-</div></section>
-
-<section class="setup owners" id="video" aria-labelledby="video-h"><div class="wrap">
- <div>
-  <h2 id="video-h">Which owner are you?</h2>
-  <ul>
-   <li>“I tried AI. The answers were too general.” <b>It does not know your business. We teach it.</b><span>We write down your products, words and rules.</span><span>Your AI reads them before it answers.</span></li>
-   <li>“AI gave me a wrong answer. It sounded sure.” <b>Give it your rules. Then we check it.</b><span>We clean your data and write your rules.</span><span>An AI can still be wrong.</span></li>
-   <li>“I have no time to learn AI. Should I hire someone?” <b>Don’t hire an AI team. Rent ours.</b><span>We set it up. You do not learn the setup.</span><span>We check it and keep improving it.</span></li>
-  </ul>
- </div>
- <div class="plate"><video id="ad" muted loop playsinline controls preload="none" poster="media/four-owners-v3-9x16.jpg" width="1080" height="1920" aria-label="23-second video, no sound. Three business owners talk about AI. One got answers that were too general. One got a wrong answer. One has no time to learn AI. DataKnights sets up the AI, checks it and keeps improving it.">
-  <source src="media/four-owners-v3-9x16.mp4" type="video/mp4">
- </video></div>
-</div></section>
-
-<section class="ask" id="ai-team" aria-labelledby="ask-h"><div class="wrap">
- <div>
-  <h2 id="ask-h">You do not know what to ask AI? Start with one question.</h2>
-  <ul>
-   <li>We fix your records and write down your rules.</li>
-   <li>You ask: “What needs my attention?”</li>
-   <li>Your AI shows what needs you. You decide.</li>
-  </ul>
- </div>
- <div>
+ <div id="ai-team">
+  <h2>You do not know what to ask AI? Start with one question.</h2>
   <div class="chat">
    <b>You</b><p class="u">What needs my attention?</p>
    <b>Your AI</b><p>Hand soap will run out in 6 days. Shall I prepare an order for 100?</p>
@@ -255,8 +254,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <!-- Ids how, cost, ai-setup and who keep old links working -->
 <section class="do" id="how" aria-labelledby="do-h"><div class="wrap" id="what">
  <h2 id="do-h">Your AI does not know your business. We fix that.</h2>
- <p class="sub">We are AI and data experts. We do two things:</p>
- <div class="two-things" id="cost">
+ <p class="sub">We do two things:</p>
+ <div class="two-things">
   <article>
    <h3>1. We fix your data <small>Data cleaning</small></h3>
    <div class="ba">
@@ -272,7 +271,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <li>A phone number is in the email column. <b>We find it.</b></li>
     <li>Not sure? <b>We ask you first.</b></li>
    </ul>
-   <p class="price"><b><mark class="free">Free</mark></b><span>For a limited number of companies, until 31 March 2027</span></p>
   </article>
   <article id="ai-setup">
    <h3>2. We teach your AI <small>AI setup</small></h3>
@@ -286,18 +284,53 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <li><b>Your rules:</b> who gets a discount?</li>
     <li><b>Your way of work:</b> the steps your team follows.</li>
    </ul>
-   <p class="price"><b>Fixed price</b><span>Agreed before we start</span></p>
   </article>
  </div>
  <p class="eg">Examples with made-up data.</p>
- <div class="more">
-  <div><b>Then we improve it every month</b><span>We check its answers. We update its knowledge. Monthly fee, agreed before we start.</span></div>
-  <div class="person" id="who"><span class="avatar" aria-hidden="true">JL</span><div><b>John Lim, Head of AI Data</b><span>John leads each clean-up and checks the results with you. We do not change your data without your approval.</span></div></div>
+</div></section>
+
+<section class="cost" id="cost" aria-labelledby="cost-h"><div class="wrap">
+ <h2 id="cost-h">What do you pay?</h2>
+ <dl>
+  <div><dt>First talk</dt><dd><b><mark class="free">Free</mark></b></dd></div>
+  <div><dt>We fix your data</dt><dd><b><mark class="free">Free</mark></b><span>For a limited number of companies, until 31 March 2027</span></dd></div>
+  <div><dt>We teach your AI</dt><dd><b>Fixed price</b><span>Agreed before we start</span></dd></div>
+  <div><dt>We check and improve it every month</dt><dd><b>Monthly fee</b><span>Agreed before we start</span></dd></div>
+ </dl>
+ <div class="person" id="who"><span class="avatar" aria-hidden="true">JL</span><div><b>John Lim, Head of AI Data</b><span>John leads each clean-up and checks the results with you. We do not change your data without your approval.</span></div></div>
+</div></section>
+
+<section class="proof" id="proof" aria-labelledby="proof-h"><div class="wrap">
+ <div>
+  <h2 id="proof-h">In our test, wrong answers went to zero.</h2>
+  <p>We asked a basic AI the same 60 questions, before and after our clean-up and setup.</p>
+  <p><a href="case-study">See our tests</a></p>
+ </div>
+ <div>
+ <dl class="bars">
+  <div class="bar"><dt>Right answers with messy data</dt><dd><span class="track"><span class="fill" style="width:46%"></span></span><b>46%</b></dd></div>
+  <div class="bar good"><dt>Right answers with clean data and our setup</dt><dd><span class="track"><span class="fill" style="width:86%"></span></span><b>86%</b></dd></div>
+ </dl>
+ <p class="eg">The other 14%: the AI said “I do not know”. We made up the companies and the questions.</p>
  </div>
 </div></section>
 
+<section class="setup owners" id="video" aria-labelledby="video-h"><div class="wrap">
+ <div>
+  <h2 id="video-h">Which owner are you?</h2>
+  <ul>
+   <li>“I tried AI. The answers were too general.” <b>It does not know your business. We teach it.</b></li>
+   <li>“AI gave me a wrong answer. It sounded sure.” <b>Give it your rules. Then we check it.</b><span>An AI can still be wrong.</span></li>
+   <li>“I have no time to learn AI. Should I hire someone?” <b>Don’t hire an AI team. Rent ours.</b></li>
+  </ul>
+ </div>
+ <div class="plate"><video id="ad" muted loop playsinline controls preload="none" poster="media/four-owners-v3-9x16.jpg" width="1080" height="1920" aria-label="23-second video, no sound. Three business owners talk about AI. One got answers that were too general. One got a wrong answer. One has no time to learn AI. DataKnights sets up the AI, checks it and keeps improving it.">
+  <source src="media/four-owners-v3-9x16.mp4" type="video/mp4">
+ </video></div>
+</div></section>
+
 <section class="faq" id="faq"><div class="wrap">
- <h2>Questions people ask us</h2>
+ <h2>Questions you may have</h2>
  <div>
   <details><summary>Is the clean-up really free?</summary><ul><li>Yes. The first clean-up of your data is <mark class="free">free</mark>.</li><li>You pay only if you want us to set up your AI, or to improve it every month.</li><li>Your data is not the payment. We never sell or share it.</li></ul></details>
   <details><summary>Will this work with the AI I already use?</summary><ul><li>Tell us which AI you use and where your records are.</li><li>We check the connection before you start.</li></ul></details>
@@ -306,25 +339,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  </div>
 </div></section>
 
-<section class="proof" id="proof" aria-labelledby="proof-h"><div class="wrap">
- <div>
-  <h2 id="proof-h">In our test, wrong answers went to zero.</h2>
-  <p>We asked a basic AI the same 60 questions, before and after our clean-up and setup. When it did not know, it said so.</p>
-  <p><a href="case-study">See our tests</a></p>
- </div>
- <dl class="bars">
-  <div class="bar"><dt>Right answers with messy data</dt><dd><span class="track"><span class="fill" style="width:46%"></span></span><b>46%</b></dd></div>
-  <div class="bar good"><dt>Right answers with clean data and our setup</dt><dd><span class="track"><span class="fill" style="width:86%"></span></span><b>86%</b></dd></div>
- </dl>
-</div></section>
-
 <section class="contact" id="start"><div class="wrap">
  <div>
   <h2>What do you want AI to do for you?</h2>
   <p style="margin-top:20px">Write one sentence. Do not send business records yet.</p>
   <p><a class="btn arrow" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp">Talk to us for free</a></p>
-  <p>John, 019-935 2588. You can also use the form. We reply by email.</p>
+  <p>The button opens WhatsApp. You talk to John, 019-935 2588.</p>
  </div>
+ <details class="mail"><summary>Or send us an email</summary>
  <form id="contact" class="form" action="/api/contact" method="post">
   <div class="two">
    <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
@@ -336,13 +358,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
   <button class="btn" type="submit">Send</button>
   <p class="status" role="status" aria-live="polite"></p>
- </form>
+ </form></details>
 </div></section>
 </main>
 
 <footer><div class="wrap">
  <span>&copy; 2026 DataKnights, dataknights.my</span>
- <span>Your data stays yours. We use it only to clean it for you. We never sell or share it. We delete our copies when you ask.</span>
+ <span>We use your data only for this work. We delete our copies when you ask.</span>
 </div></footer>
 
 <script>
