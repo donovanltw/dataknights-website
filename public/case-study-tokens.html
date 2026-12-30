@@ -307,9 +307,9 @@ details.data .tbl{margin-top:12px}
 .ans b{display:block;font:300 clamp(2.2rem,4.6vw,3.4rem)/1.15 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:6px 0 10px}
 .ans p{margin:0;color:var(--ink-2)}
 .ans strong{font-weight:600;color:var(--ink)}
-.ans svg{width:1.05em;height:1.05em;margin-right:6px;vertical-align:-.15em;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.no b{color:var(--red)}.no svg{stroke:var(--red)}
-.yes{border-color:var(--teal)!important}.yes b{color:var(--teal)}.yes svg{stroke:var(--teal)}
+.ans .mk{display:inline-block;width:28px;height:28px;margin-right:8px;vertical-align:-.45em;mix-blend-mode:multiply}
+.no b{color:var(--red)}
+.yes{border-color:var(--teal)!important}.yes b{color:var(--teal)}
 .k-on{background:var(--teal)}.k-no{background:#fff;box-shadow:inset 0 0 0 1.5px #6b7785}
 .ub{margin:0 0 22px}
 .ub p{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;color:var(--ink);max-width:none}
@@ -339,8 +339,8 @@ details.data .tbl{margin-top:12px}
  <div class="qa">
   <p class="ask"><small>We asked about a made-up company</small>“What is our total credit exposure, in RM?”<small class="m">It means: how much credit do we give our credit customers?</small></p>
   <div class="ans">
-   <div class="no"><small>With messy files</small><b>RM7,287,000</b><p><strong><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Wrong.</strong> RM1.5 million too high. It also counted customers who pay cash.</p></div>
-   <div class="yes"><small>With clean data and our setup</small><b>RM5,792,000</b><p><strong><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Right.</strong> It knew the company’s rule: count credit customers only.</p></div>
+   <div class="no"><small>With messy files</small><b>RM7,287,000</b><p><strong><img class="mk" src="images/mark-wrong.webp" width="28" height="28" alt="">Wrong.</strong> RM1.5 million too high. It also counted customers who pay cash.</p></div>
+   <div class="yes"><small>With clean data and our setup</small><b>RM5,792,000</b><p><strong><img class="mk" src="images/mark-right.webp" width="28" height="28" alt="">Right.</strong> It knew the company’s rule: count credit customers only.</p></div>
   </div>
  </div>
 </div></section>

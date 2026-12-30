@@ -295,13 +295,14 @@ details.nums{border:0;padding:0}details.nums summary{font:500 .95rem/1.3 var(--b
 .ans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
 .ans>div{border:1px solid var(--grid);border-radius:20px;padding:22px 24px}
 .ans small{display:block;font-size:.95rem;color:var(--ink-2)}
-.ans b{display:block;font:300 3rem/1.15 var(--display);letter-spacing:-.02em;margin:6px 0 10px}
+.ans .pic{display:block;width:160px;height:160px;margin:0 0 14px;mix-blend-mode:multiply}
+.ans b{display:block;font:300 3.6rem/1.1 var(--display);letter-spacing:-.02em;margin:6px 0 10px}
 .ans p{margin:0}
 .ans strong{font-weight:600;color:var(--ink)}
-.ans svg{width:1.05em;height:1.05em;margin-right:6px;vertical-align:-.15em;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.no b{color:var(--red)}.no svg{stroke:var(--red)}
-.yes{border-color:var(--teal)!important}.yes b{color:var(--teal)}.yes svg{stroke:var(--teal)}
-@media (max-width:880px){.ans{grid-template-columns:1fr;gap:12px}}
+.ans .mk{display:inline-block;width:28px;height:28px;margin-right:8px;vertical-align:-.45em;mix-blend-mode:multiply}
+.no b{color:var(--red)}
+.yes{border-color:var(--teal)!important}.yes b{color:var(--teal)}
+@media (max-width:880px){.ans{grid-template-columns:1fr;gap:12px}.ans .pic{float:right;width:120px;height:120px;margin:0 0 6px 12px}}
 </style>
 </head>
 <body>
@@ -391,8 +392,8 @@ details.nums{border:0;padding:0}details.nums summary{font:500 .95rem/1.3 var(--b
  <div>
   <h3>“How many customers are in Johor?”</h3>
   <div class="ans">
-   <div class="no"><small>Messy file: the AI said</small><b>26</b><p><strong><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Wrong.</strong> It counted some customers two times.</p></div>
-   <div class="yes"><small>Clean file: the AI said</small><b>23</b><p><strong><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Right.</strong></p></div>
+   <div class="no"><img class="pic" src="images/messy-list.webp" width="160" height="160" loading="lazy" alt="A messy customer list. The same customer is in it two times."><small>Messy file: the AI said</small><b>26</b><p><strong><img class="mk" src="images/mark-wrong.webp" width="28" height="28" alt="">Wrong.</strong> It counted some customers two times.</p></div>
+   <div class="yes"><img class="pic" src="images/clean-list.webp" width="160" height="160" loading="lazy" alt="A clean customer list. Each customer is in it one time."><small>Clean file: the AI said</small><b>23</b><p><strong><img class="mk" src="images/mark-right.webp" width="28" height="28" alt="">Right.</strong></p></div>
   </div>
  </div>
 </div></section>
