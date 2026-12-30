@@ -85,7 +85,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .owners li span{display:block;font-size:.95rem;margin-top:4px}
 
 /* faq */
-.faq{padding:128px 0}
+.faq{padding:0 0 112px}
 .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
 details{border-top:1px solid var(--grid);padding:20px 0}
 details:last-child{border-bottom:1px solid var(--grid)}
@@ -130,44 +130,51 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 /* what the AI team does: three jobs, each with an example message */
 .jobs{padding:112px 0;scroll-margin-top:24px}
-.jobs .sub{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:18px 0 44px}
-.jobs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.jobs ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 .jobs h3{font-size:1.4rem;font-weight:400;line-height:1.25;margin-bottom:16px}
 .jobs li p{margin:0;padding:16px 20px;border-radius:18px 18px 18px 5px;background:var(--ledger)}
 .jobs .eg{margin-top:24px}
 
-/* three steps, each with its price */
-.how{background:var(--ledger);padding:112px 0}
-.steps{list-style:none;margin:48px 0 0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:72px 1fr 15em;gap:28px;align-items:center;padding:30px 0;border-top:1px solid #cfd8e2;scroll-margin-top:96px}
-.steps li:last-child{border-bottom:1px solid #cfd8e2}
-.steps li::before{content:counter(s);font:200 3.4rem/.9 var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.steps h3{font-size:1.6rem;font-weight:400;line-height:1.2;margin-bottom:6px}
-.steps p{margin:0;color:var(--ink-2)}
-.steps .price b{display:block;font-weight:500;font-size:1.25rem;color:var(--ink)}
-.steps .price{line-height:1.45}
-.steps .price span{font-size:.95rem}
+/* the two things we do, each with a before and after */
+.do{background:var(--ledger);padding:112px 0}
+.do h2{max-width:20ch}
+.do .sub{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:18px 0 44px}
+.two-things{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two-things article{background:#fff;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:24px;min-width:0;scroll-margin-top:96px}
+.do h3{font-size:1.7rem;font-weight:400;line-height:1.2}
+.do h3 small{display:block;font-size:1rem;color:var(--ink-2);margin-top:4px}
+.ba{display:grid;gap:12px;align-content:start}
+.ba>div{border-radius:12px;padding:14px 18px;min-width:0}
+.ba>div>b{display:block;font-weight:600;font-size:.9rem}
+.ba p{margin:0}
+.ba .q{font-weight:500}
+.was{background:#fcf0f0}.was>b{color:var(--red)}
+.now{background:#e9f6f3}.now>b{color:var(--teal-d)}
+.ba table{width:100%;border-collapse:collapse;font-size:1rem}
+.ba td{padding:4px 0}.ba td+td{text-align:right;padding-left:10px}
+.do ul{margin:0;padding-left:1.2em;display:grid;gap:8px;color:var(--ink-2)}
+.do li b{color:var(--ink);font-weight:500}
+.do .price{margin:auto 0 0;padding-top:20px;border-top:1px solid var(--grid);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.do .price b{font-weight:500;font-size:1.2rem}
+.do .price span{color:var(--ink-2);font-size:.95rem}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;padding-top:32px;border-top:1px solid #cfd8e2;align-items:center}
+.more b{display:block;font-weight:500;font-size:1.15rem}
+.more div>span{color:var(--ink-2)}
+.person{display:flex;gap:20px;align-items:center;scroll-margin-top:96px}
+.person .avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.35rem}
 
 /* test result */
-.proof{padding:112px 0}
-.proof .wrap,.who .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.proof{background:var(--ledger);padding:96px 0}
+.proof .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .proof p{color:var(--ink-2);margin:18px 0 0}
 .bars{display:grid;gap:26px;margin:0}
 .bar dt{font-weight:500}
 .bar dd{margin:6px 0 0;display:flex;align-items:center;gap:18px}
-.bar .track{flex:1;height:16px;border-radius:8px;background:var(--ledger);overflow:hidden}
+.bar .track{flex:1;height:16px;border-radius:8px;background:#dbe2ea;overflow:hidden}
 .bar .fill{display:block;height:100%;border-radius:8px;background:var(--red)}
 .bar.good .fill{background:var(--grad)}
 .bar b{font:300 2.6rem/1 var(--display);letter-spacing:-.02em;min-width:3.4ch;text-align:right;color:var(--red)}
 .bar.good b{color:var(--teal)}
-
-/* who we are */
-.who{background:var(--ledger);padding:96px 0}
-.who p{color:var(--ink-2);font-size:1.125rem;margin:18px 0 0}
-.person{display:flex;gap:20px;align-items:center}
-.avatar{flex:none;width:72px;height:72px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.5rem}
-.person b{display:block;font-weight:500;font-size:1.15rem}
-.person div span{color:var(--ink-2)}
 
 @media (max-width:880px){
  .links{gap:16px}
@@ -176,24 +183,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .brand img{height:24px}
  .links .btn{padding:10px 14px;font-size:15px}
  .hero{padding:40px 0 56px}
- .hero .wrap,.proof .wrap,.who .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
+ .hero .wrap,.proof .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
  .hero p.lead{margin:20px 0 28px}
  .chat{padding:20px}
- .how,.setup,.proof,.who,.faq,.contact{padding:64px 0}
+ .do,.setup,.proof,.faq,.contact{padding:64px 0}
+ .faq{padding-top:0}
+ #staff{display:none}
+ .do .sub{font-size:1.15rem;margin:14px 0 28px}
+ .two-things,.more{grid-template-columns:minmax(0,1fr);gap:20px}
+ .two-things article{padding:24px 20px;gap:20px;scroll-margin-top:72px}
+ .more{margin-top:28px;padding-top:24px}
+ .ba table{font-size:.94rem}
  .setup{scroll-margin-top:56px}
  .jobs{padding:64px 0;scroll-margin-top:0}
  .owners{padding:56px 0 64px}
  .owners .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
  .owners ul{display:none}
  .owners .plate{width:100%;max-width:360px;margin:0 auto}
- .jobs .sub{font-size:1.15rem;margin:14px 0 28px}
  .jobs ul{grid-template-columns:1fr;gap:28px}
  .jobs h3{margin-bottom:10px}
- .steps{margin-top:28px}
- .steps li{grid-template-columns:40px 1fr;gap:8px 16px;align-items:start;padding:24px 0;scroll-margin-top:72px}
- .steps li::before{font-size:2.6rem}
- .steps h3{font-size:1.35rem}
- .steps .price{grid-column:2}
 }
 @media (max-width:429px){nav .brand img{height:19px}nav .links{gap:12px}}
 @media (max-width:374px){nav .links{gap:9px}nav .links .btn{padding:10px;font-size:13px}nav .links .tab{font-size:14px}nav .brand img{height:16px}}
@@ -203,14 +211,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 <header><div class="wrap"><nav>
  <a class="brand" href="/"><img src="images/logo.png" alt="DataKnights" width="264" height="44"></a>
- <div class="links"><a class="tab" href="/#ai-team">AI team</a><a href="/#how">How it works</a><a href="case-study">Our tests</a><a href="/#faq">Questions</a><a class="btn" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20to%20know%20more%20about%20your%20AI%20team.">WhatsApp us</a></div>
+ <div class="links"><a class="tab" href="/#ai-team">AI team</a><a href="/#how">How it works</a><a href="/#faq">Questions</a><a href="case-study">Our tests</a><a class="btn" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20to%20know%20more%20about%20your%20AI%20team.">WhatsApp us</a></div>
 </nav></div></header>
 
 <main>
 <section class="hero"><div class="wrap">
  <div>
   <h1>Don’t hire an AI team. <span class="grad">Rent ours.</span></h1>
-  <p class="lead">Your AI tells you who owes you money, what to restock and how sales are going. We set it up. We improve it every month.</p>
+  <p class="lead">We are AI and data experts. We fix your data. We teach your AI your business. Then it tells you who owes you money, what to restock and how sales are going.</p>
   <a class="btn arrow" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20to%20know%20more%20about%20your%20AI%20team.">WhatsApp us</a>
   <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Your data stays yours. We never sell or share it.</p>
  </div>
@@ -239,9 +247,52 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  </video></div>
 </div></section>
 
+<!-- Ids how, cost, ai-setup and who keep old links working -->
+<section class="do" id="how" aria-labelledby="do-h"><div class="wrap" id="what">
+ <h2 id="do-h">Your AI does not know your business. We fix that.</h2>
+ <p class="sub">We are AI and data experts. We do two things:</p>
+ <div class="two-things" id="cost">
+  <article>
+   <h3>1. We fix your data <small>Data cleaning</small></h3>
+   <div class="ba">
+    <div class="was"><b>Before</b><table>
+     <tr><td>Ah Seng Hardware</td><td>KL</td></tr>
+     <tr><td>AH SENG HARDWARE</td><td>K.L.</td></tr></table></div>
+    <div class="now"><b>After</b><table>
+     <tr><td>AH SENG HARDWARE</td><td>Kuala Lumpur</td></tr></table></div>
+   </div>
+   <ul>
+    <li>The same customer is in your list two times. <b>We make it one.</b></li>
+    <li>“KL”, “K.L.” and “Kuala Lumpur” <b>become one name.</b></li>
+    <li>A phone number is in the email column. <b>We find it.</b></li>
+    <li>Not sure? <b>We ask you first.</b></li>
+   </ul>
+   <p class="price"><b><mark class="free">Free</mark></b><span>For a limited number of companies, until 31 March 2027</span></p>
+  </article>
+  <article id="ai-setup">
+   <h3>2. We teach your AI <small>AI setup</small></h3>
+   <div class="ba">
+    <p class="q">How many VIPs do we have?</p>
+    <div class="was"><b>Before</b><p>I do not know.</p></div>
+    <div class="now"><b>After</b><p>14. A VIP is a customer who spent RM1,500 or more.</p></div>
+   </div>
+   <ul>
+    <li><b>Your words:</b> what is a “slow payer”?</li>
+    <li><b>Your rules:</b> who gets a discount?</li>
+    <li><b>Your way of work:</b> the steps your team follows.</li>
+   </ul>
+   <p class="price"><b>Fixed price</b><span>Agreed before we start</span></p>
+  </article>
+ </div>
+ <p class="eg">Examples with made-up data.</p>
+ <div class="more">
+  <div><b>Then we improve it every month</b><span>We check its answers. We update its knowledge. Monthly fee, agreed before we start.</span></div>
+  <div class="person" id="who"><span class="avatar" aria-hidden="true">JL</span><div><b>John Lim, Head of AI Data</b><span>John leads each clean-up and checks the results with you. We do not change your data without your approval.</span></div></div>
+ </div>
+</div></section>
+
 <section class="jobs" id="ai-team" aria-labelledby="jobs-h"><div class="wrap">
  <h2 id="jobs-h">What your AI team does for you</h2>
- <p class="sub">You do not need to hire anyone or learn AI.</p>
  <ul>
   <li><h3>Tells you who has not paid</h3><p>3 customers are late. They owe you RM8,400. Shall I write the reminders?</p></li>
   <li><h3>Tells you what to restock</h3><p>Cooking oil will run out on Friday. Shall I prepare the order?</p></li>
@@ -250,14 +301,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <p class="eg">Example messages from a made-up shop.</p>
 </div></section>
 
-<!-- Ids what, cost and ai-setup keep old links working -->
-<section class="how" id="how" aria-labelledby="how-h"><div class="wrap" id="what">
- <h2 id="how-h">How it works</h2>
- <ol class="steps" id="cost">
-  <li><div><h3>We clean up your records</h3><p>Duplicate entries and old numbers cause wrong answers. We correct them. Then we connect your apps to your AI.</p></div><p class="price"><b><mark class="free">Free</mark></b><span>For a limited number of companies, until 31 March 2027</span></p></li>
-  <li id="ai-setup"><div><h3>We set up your AI</h3><p>We teach it your words, your rules and your jobs.</p></div><p class="price"><b>Fixed price</b><span>Agreed before we start</span></p></li>
-  <li><div><h3>We improve it every month</h3><p>We check its answers. We update its knowledge.</p></div><p class="price"><b>Monthly fee</b><span>Agreed before we start</span></p></li>
- </ol>
+<section class="faq" id="faq"><div class="wrap">
+ <h2>Questions people ask us</h2>
+ <div>
+  <details><summary>Is the clean-up really free?</summary><ul><li>Yes. The first clean-up of your data is <mark class="free">free</mark>.</li><li>You pay only if you want us to set up your AI, or to improve it every month.</li><li>Your data is not the payment. We never sell or share it.</li></ul></details>
+  <details><summary>Will this work with the AI I already use?</summary><ul><li>Tell us which AI you use and where your records are.</li><li>We check the connection before you start.</li></ul></details>
+  <details><summary>Who can see our data?</summary><ul><li>You choose the records that we connect.</li><li>You choose the people in your company who can see them.</li><li>We use your data only for this work. We delete our copies when you ask.</li></ul></details>
+  <details><summary>Will the AI always be right?</summary><ul><li>No. AI can still make mistakes.</li><li>Clean data and a good setup remove the most common causes.</li><li>Check important answers against the original report.</li></ul></details>
+ </div>
 </div></section>
 
 <section class="proof" id="proof" aria-labelledby="proof-h"><div class="wrap">
@@ -270,21 +321,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="bar"><dt>Right answers with messy data</dt><dd><span class="track"><span class="fill" style="width:46%"></span></span><b>46%</b></dd></div>
   <div class="bar good"><dt>Right answers with clean data and our setup</dt><dd><span class="track"><span class="fill" style="width:86%"></span></span><b>86%</b></dd></div>
  </dl>
-</div></section>
-
-<section class="who" id="who" aria-labelledby="who-h"><div class="wrap">
- <div><h2 id="who-h">Who we are</h2><p>We are a team of AI data specialists in Malaysia. We do not change your data without your approval.</p></div>
- <div class="person"><span class="avatar" aria-hidden="true">JL</span><div><b>John Lim</b><span>Head of AI Data. John leads each clean-up and checks the results with you.</span></div></div>
-</div></section>
-
-<section class="faq" id="faq"><div class="wrap">
- <h2>Questions people ask us</h2>
- <div>
-  <details><summary>Is the clean-up really free?</summary><ul><li>Yes. The first clean-up of your data is <mark class="free">free</mark>.</li><li>You pay only if you want us to set up your AI, or to improve it every month.</li><li>Your data is not the payment. We never sell or share it.</li></ul></details>
-  <details><summary>Will this work with the AI I already use?</summary><ul><li>Tell us which AI you use and where your records are.</li><li>We check the connection before you start.</li></ul></details>
-  <details><summary>Who can see our data?</summary><ul><li>You choose the records that we connect.</li><li>You choose the people in your company who can see them.</li><li>We use your data only for this work. We delete our copies when you ask.</li></ul></details>
-  <details><summary>Will the AI always be right?</summary><ul><li>No. AI can still make mistakes.</li><li>Clean data and a good setup remove the most common causes.</li><li>Check important answers against the original report.</li></ul></details>
- </div>
 </div></section>
 
 <section class="contact" id="start"><div class="wrap">
