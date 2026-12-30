@@ -214,8 +214,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .cost dd b{font-weight:500;font-size:1.2rem}
 .cost dd span,.cost .person span:not(.avatar){color:var(--ink-2)}
 .cost .person b{display:block;font-weight:500;font-size:1.15rem}
-.contact .mail{border-color:#33445a;padding:18px 0;align-self:start}
-.contact .mail summary{color:#fff}
+.contact .mail h3{color:#fff;font-weight:400}
 .contact .mail .form{margin-top:24px}
 @media (max-width:880px){
  .cost{padding:64px 0}
@@ -350,10 +349,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="contact" id="start"><div class="wrap">
  <div>
   <h2>What do you want AI to do for you?</h2>
-  <p style="margin-top:20px">Write one sentence. Do not send business records yet.</p>
+  <p style="margin-top:20px">Write one sentence.</p>
   <p><a class="btn arrow" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp">Talk to us for free</a></p>
  </div>
- <details class="mail"><summary>Or send us an email</summary>
+ <div class="mail"><h3>Or send us an email</h3>
  <form id="contact" class="form" action="/api/contact" method="post">
   <div class="two">
    <label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
@@ -365,7 +364,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
   <button class="btn" type="submit">Send</button>
   <p class="status" role="status" aria-live="polite"></p>
- </form></details>
+ </form></div>
 </div></section>
 </main>
 
