@@ -62,8 +62,6 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 
 /* hero */
 .hero{padding:88px 0 96px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-.hero h1{max-width:12ch}
 .hero p.lead{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:28px 0 36px;max-width:56ch}
 .hero .first{margin:16px 0 0}
 .hero .promise{margin-top:14px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
@@ -86,7 +84,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .owners li span{display:block;font-size:.95rem;margin-top:4px}
 
 /* faq */
-.faq{padding:0 0 112px}
+.faq{padding:112px 0}
 .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
 details{border-top:1px solid var(--grid);padding:20px 0}
 details:last-child{border-bottom:1px solid var(--grid)}
@@ -122,19 +120,17 @@ footer{padding:36px 0;font-size:.92rem;color:#97a3b3;background:var(--night);bor
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 
-/* the example chat in the hero */
-.chat{display:flex;flex-direction:column;gap:14px;border:1px solid var(--grid);border-radius:20px;padding:26px;box-shadow:0 30px 60px -40px rgba(23,34,46,.45)}
-.chat b{font-weight:500;padding-bottom:14px;border-bottom:1px solid var(--grid)}
+/* one question to ask, with an example chat */
+.ask{padding:112px 0;scroll-margin-top:24px}
+.ask .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ask ul{margin:28px 0 0;padding-left:1.2em;display:grid;gap:12px;font-size:1.2rem;color:var(--ink-2)}
+.chat{display:flex;flex-direction:column;gap:8px;border:1px solid var(--grid);border-radius:20px;padding:26px;box-shadow:0 30px 60px -40px rgba(23,34,46,.45)}
+.chat b{font-weight:500;font-size:.92rem}
+.chat b:first-child{align-self:flex-end}
+.chat p+b{margin-top:12px}
 .chat p{margin:0;max-width:86%;padding:13px 18px;border-radius:18px 18px 18px 5px;background:var(--ledger);align-self:flex-start}
 .chat p.u{align-self:flex-end;background:var(--ink);color:#fff;border-radius:18px 18px 5px 18px}
 .eg{margin:14px 0 0;font-size:.92rem;color:var(--ink-2)}
-
-/* what the AI team does: three jobs, each with an example message */
-.jobs{padding:112px 0;scroll-margin-top:24px}
-.jobs ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.jobs h3{font-size:1.4rem;font-weight:400;line-height:1.25;margin-bottom:16px}
-.jobs li p{margin:0;padding:16px 20px;border-radius:18px 18px 18px 5px;background:var(--ledger)}
-.jobs .eg{margin-top:24px}
 
 /* the two things we do, each with a before and after */
 .do{background:var(--ledger);padding:112px 0}
@@ -184,25 +180,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .brand img{height:24px}
  .links .btn{padding:10px 14px;font-size:15px}
  .hero{padding:40px 0 56px}
- .hero .wrap,.proof .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
+ .ask .wrap,.proof .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
  .hero p.lead{margin:20px 0 28px}
  .chat{padding:20px}
  .do,.setup,.proof,.faq,.contact{padding:64px 0}
- .faq{padding-top:0}
- #staff{display:none}
  .do .sub{font-size:1.15rem;margin:14px 0 28px}
  .two-things,.more{grid-template-columns:minmax(0,1fr);gap:20px}
  .two-things article{padding:24px 20px;gap:20px;scroll-margin-top:72px}
  .more{margin-top:28px;padding-top:24px}
  .ba table{font-size:.94rem}
  .setup{scroll-margin-top:56px}
- .jobs{padding:64px 0;scroll-margin-top:0}
+ .ask{padding:64px 0;scroll-margin-top:0}
+ .ask ul{font-size:1.1rem;margin-top:20px}
  .owners{padding:56px 0 64px}
  .owners .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
  .owners ul{display:none}
  .owners .plate{width:100%;max-width:360px;margin:0 auto}
- .jobs ul{grid-template-columns:1fr;gap:28px}
- .jobs h3{margin-bottom:10px}
 }
 @media (max-width:880px){.ff{display:none}}
 @media (max-width:429px){nav .brand img{height:19px}nav .links{gap:12px}}
@@ -225,15 +218,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <p class="first">Ask us anything about your AI. You do not pay for the first talk.</p>
   <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Your data stays yours. We never sell or share it.</p>
  </div>
- <div id="staff">
-  <div class="chat">
-   <b>Your AI</b>
-   <p>Good morning. Hand soap will run out in 6 days. Shall I prepare an order for 100?</p>
-   <p class="u">Yes, prepare it</p>
-   <p>Done. The order is ready for you to check.</p>
-  </div>
-  <p class="eg">Example with a made-up shop.</p>
- </div>
 </div></section>
 
 <section class="setup owners" id="video" aria-labelledby="video-h"><div class="wrap">
@@ -248,6 +232,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div class="plate"><video id="ad" muted loop playsinline controls preload="none" poster="media/four-owners-v3-9x16.jpg" width="1080" height="1920" aria-label="23-second video, no sound. Three business owners talk about AI. One got answers that were too general. One got a wrong answer. One has no time to learn AI. DataKnights sets up the AI, checks it and keeps improving it.">
   <source src="media/four-owners-v3-9x16.mp4" type="video/mp4">
  </video></div>
+</div></section>
+
+<section class="ask" id="ai-team" aria-labelledby="ask-h"><div class="wrap">
+ <div>
+  <h2 id="ask-h">You do not know what to ask AI? Start with one question.</h2>
+  <ul>
+   <li>We fix your records and write down your rules.</li>
+   <li>You ask: “What needs my attention?”</li>
+   <li>Your AI shows what needs you. You decide.</li>
+  </ul>
+ </div>
+ <div>
+  <div class="chat">
+   <b>You</b><p class="u">What needs my attention?</p>
+   <b>Your AI</b><p>Hand soap will run out in 6 days. Shall I prepare an order for 100?</p>
+  </div>
+  <p class="eg">How does it know? We gave it the stock records and the reorder rule. Example with a made-up shop.</p>
+ </div>
 </div></section>
 
 <!-- Ids how, cost, ai-setup and who keep old links working -->
@@ -292,16 +294,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div><b>Then we improve it every month</b><span>We check its answers. We update its knowledge. Monthly fee, agreed before we start.</span></div>
   <div class="person" id="who"><span class="avatar" aria-hidden="true">JL</span><div><b>John Lim, Head of AI Data</b><span>John leads each clean-up and checks the results with you. We do not change your data without your approval.</span></div></div>
  </div>
-</div></section>
-
-<section class="jobs" id="ai-team" aria-labelledby="jobs-h"><div class="wrap">
- <h2 id="jobs-h">What your AI team does for you</h2>
- <ul>
-  <li><h3>Tells you who has not paid</h3><p>3 customers are late. They owe you RM8,400. Shall I write the reminders?</p></li>
-  <li><h3>Tells you what to restock</h3><p>Cooking oil will run out on Friday. Shall I prepare the order?</p></li>
-  <li><h3>Tells you how sales are going</h3><p>Sales are up 12% this week. Dish soap sold the most.</p></li>
- </ul>
- <p class="eg">Example messages from a made-up shop.</p>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
