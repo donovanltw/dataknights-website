@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DataKnights | Don’t hire an AI team. Rent ours.</title>
-<meta name="description" content="Ask your AI who owes you money, what to restock and how sales are going. We set it up. We improve it every month. The first data clean-up is free.">
+<meta name="description" content="We set up your AI to do admin work for your team. Ask it which invoices are late and what to restock. The first data clean-up is free.">
 <link rel="canonical" href="https://dataknights.my/">
 <meta property="og:title" content="Don’t hire an AI team. Rent ours.">
-<meta property="og:description" content="Ask your AI who owes you money, what to restock and how sales are going. We set it up. We improve it every month. The first data clean-up is free.">
+<meta property="og:description" content="We set up your AI to do admin work for your team. Ask it which invoices are late and what to restock. The first data clean-up is free.">
 <meta property="og:image" content="https://dataknights.my/images/link-preview-ai-team.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -62,7 +62,9 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 
 /* hero */
 .hero{padding:88px 0 96px}
-.hero p.lead{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:28px 0 36px;max-width:56ch}
+.hero p.lead{font-size:1.3rem;font-weight:300;color:var(--ink-2);margin:28px 0 18px;max-width:56ch}
+.pts{margin:0 0 32px;padding-left:1.2em;display:grid;gap:10px;font-size:1.125rem;color:var(--ink-2)}
+.pts b{font-weight:500;color:var(--ink)}
 .hero .first{margin:16px 0 0}
 .hero .promise{margin-top:14px;font-size:.95rem;color:var(--ink-2);display:flex;gap:10px;align-items:center}
 .hero .promise svg{flex:none}
@@ -181,7 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .links .btn{padding:10px 14px;font-size:15px}
  .hero{padding:40px 0 56px}
  .ask .wrap,.proof .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
- .hero p.lead{margin:20px 0 28px}
+ .hero p.lead{margin:20px 0 16px}
  .chat{padding:20px}
  .do,.setup,.proof,.faq,.contact{padding:64px 0}
  .do .sub{font-size:1.15rem;margin:14px 0 28px}
@@ -236,7 +238,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="hero"><div class="wrap">
  <div>
   <h1>Don’t hire an AI team. <span class="grad">Rent ours.</span></h1>
-  <p class="lead">We are AI and data experts. We fix your data. We teach your AI your business. Then you can ask it who owes you money, what to restock and how sales are going.</p>
+  <p class="lead">We set up your AI to do admin work for your team.</p>
+  <ul class="pts">
+   <li><b>Ask it.</b> Which invoices are late? What must you restock?</li>
+   <li><b>You decide.</b> Your team checks and approves.</li>
+   <li><b>We do all the technical work.</b> You do not have to learn it.</li>
+  </ul>
   <a class="btn arrow" href="https://wa.me/60199352588?text=Hi%20John%2C%20I%20want%20a%20free%20first%20talk%20about%20my%20AI." aria-label="Talk to us for free on WhatsApp">Talk to us for free</a>
   <p class="first">Ask us anything about your AI. You do not pay for the first talk.</p>
   <p class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Your data stays yours. We never sell or share it.</p>
@@ -254,7 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <!-- Ids how, cost, ai-setup and who keep old links working -->
 <section class="do" id="how" aria-labelledby="do-h"><div class="wrap" id="what">
  <h2 id="do-h">Your AI does not know your business. We fix that.</h2>
- <p class="sub">We do two things:</p>
+ <p class="sub">We are AI and data experts. We do two things:</p>
  <div class="two-things">
   <article>
    <h3>1. We fix your data <small>Data cleaning</small></h3>
@@ -354,7 +361,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <label><span class="lt">Company <span class="opt">(optional)</span></span><input name="company" maxlength="150" autocomplete="organization"></label>
    <label><span class="lt">AI tool you use <span class="opt">(optional)</span></span><input name="ai_tool" maxlength="100" placeholder="ChatGPT, Copilot, Gemini"></label>
   </div>
-  <label>Your message<textarea name="question" required maxlength="2000" rows="4" placeholder="Write quotes from our price list. Tell us who owes us money."></textarea></label>
+  <label>Your message<textarea name="question" required maxlength="2000" rows="4" placeholder="Write quotes from our price list. Tell us which invoices are late."></textarea></label>
   <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
   <button class="btn" type="submit">Send</button>
   <p class="status" role="status" aria-live="polite"></p>
