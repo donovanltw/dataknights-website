@@ -122,13 +122,18 @@ footer{padding:36px 0;font-size:.92rem;color:#97a3b3;background:var(--night);bor
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 
-/* example chat */
-.chat{display:flex;flex-direction:column;gap:8px;border:1px solid var(--grid);border-radius:20px;padding:26px;box-shadow:0 30px 60px -40px rgba(23,34,46,.45)}
-.chat b{font-weight:500;font-size:.92rem}
-.chat b.u{align-self:flex-end}
-.chat p+b{margin-top:12px}
-.chat p{margin:0;max-width:86%;padding:13px 18px;border-radius:18px 18px 18px 5px;background:var(--ledger);align-self:flex-start}
-.chat p.u{align-self:flex-end;background:var(--ink);color:#fff;border-radius:18px 18px 5px 18px}
+/* example team: owner at the top, the jobs below */
+.hero #ai-team h2{margin-bottom:6px}
+.each{color:var(--ink-2);font-size:1.125rem;margin:0 0 20px}
+.team .who{border:1px solid var(--grid);border-radius:16px;padding:14px 18px;background:#fff}
+.team .top{background:var(--ink);border-color:var(--ink);color:#fff}
+.team b{display:block;font-weight:600;font-size:.92rem;color:var(--teal-d)}
+.team .top b{color:#7fe0d2}
+.team p{margin:2px 0 0;line-height:1.5}
+.team ul{list-style:none;margin:0 0 0 22px;padding:0}
+.team li{position:relative;margin:14px 0 0 26px}
+.team li::before{content:"";position:absolute;left:-27px;top:-15px;width:26px;height:calc(50% + 15px);border:solid #b9c5d6;border-width:0 0 2px 2px;border-radius:0 0 0 10px}
+.team li:not(:last-child)::after{content:"";position:absolute;left:-27px;top:0;bottom:-1px;border-left:2px solid #b9c5d6}
 .eg{margin:14px 0 0;font-size:.92rem;color:var(--ink-2)}
 
 /* the two things we do, each with a before and after */
@@ -179,7 +184,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .hero{padding:40px 0 56px}
  .faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
  .hero p.lead{margin:20px 0 16px}
- .chat{padding:20px}
  .do,.setup,.faq,.contact{padding:64px 0}
  .do .sub{font-size:1.15rem;margin:14px 0 28px}
  .two-things,.more{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -242,12 +246,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  </div>
  <div id="ai-team">
   <h2>You do not know what to ask AI? It asks you first.</h2>
-  <div class="chat">
-   <b>Your AI</b><p>Good morning. Your sales for last week are ready. Do you want to see them?</p>
-   <b class="u">You</b><p class="u">Yes.</p>
-   <b>Your AI</b><p>Here they are. Hand soap will also run out in 6 days. Shall I prepare an order?</p>
+  <p class="each">Each person gets their own questions.</p>
+  <div class="team">
+   <div class="who top"><b>Owner</b><p>“Sales for last week are ready. Do you want to see them?”</p></div>
+   <ul>
+    <li class="who"><b>Finance</b><p>“Three invoices are late. Do you want to see them?”</p></li>
+    <li class="who"><b>Sales</b><p>“Two of your customers pay late. Do you want to talk to them today?”</p></li>
+    <li class="who"><b>Inventory</b><p>“Hand soap is low. Do you want to make a restock plan today?”</p></li>
+   </ul>
   </div>
-  <p class="eg">How does it know? We clean your data, write down your rules and set a daily check. Example with a made-up shop.</p>
+  <p class="eg">How does it know? We clean your data, write down your rules and set a daily check. Example with a made-up company.</p>
  </div>
  <div class="proof" id="proof">
   <div class="say">
