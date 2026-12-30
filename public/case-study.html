@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>We tested AI before and after our work | DataKnights</title>
-<meta name="description" content="In our tests, a large AI went from 67% to 100% right with our AI setup. With clean data only, a strong AI went from 80% to 98%.">
+<meta name="description" content="In our test, a basic AI went from 46% to 86% right with our data cleaning and AI setup. Its wrong answers went to zero.">
 <meta property="og:title" content="We tested AI before and after our work">
-<meta property="og:description" content="In our tests, a large AI went from 67% to 100% right with our AI setup. With clean data only, a strong AI went from 80% to 98%.">
+<meta property="og:description" content="In our test, a basic AI went from 46% to 86% right with our data cleaning and AI setup. Its wrong answers went to zero.">
 <meta property="og:image" content="https://dataknights.my/images/link-preview-v2.jpg">
 <meta property="og:url" content="https://dataknights.my/case-study">
 <link rel="icon" href="images/favicon.png">
@@ -284,6 +284,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .hb div{height:14px;background:#eef2f6;border-radius:0 4px 4px 0}
 .hb div i{display:block;height:100%;border-radius:0 4px 4px 0}
 .hb b{font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.n{background:#6b7785}.hl{margin:8px 0 2px;font-size:.92rem;line-height:1.4}
+details.nums{border:0;padding:0}details.nums summary{font:500 .95rem/1.3 var(--body);color:var(--teal);justify-content:flex-start}details.nums summary::after{content:none}details.nums .tbl{margin-top:12px}
 .m{background:var(--red)}.c{background:var(--teal)}
 @media (max-width:880px){.cs .wrap{grid-template-columns:1fr;gap:20px}.cs-hero{padding:40px 0 32px}.cs{padding:44px 0}.big{grid-template-columns:1fr}.big div+div{border-left:0;border-top:1px solid var(--grid)}}
 </style>
@@ -296,36 +298,65 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <main>
 <section class="cs-hero"><div class="wrap">
- <h1>In our test, our setup took AI from 67% to 100% right.</h1>
- <p class="lead">We did two tests. One test shows our AI setup. The other test shows our data cleaning.</p>
+ <h1>In our test, a basic AI went from 46% to 86% right.</h1>
+ <p class="lead">We asked two AIs the same 60 questions about three test companies.</p>
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>Test 1: our AI setup</h2><p>The data was already clean. Then we added our setup.</p></div>
+ <div><h2>Right answers</h2></div>
  <div>
-  <div class="big">
-   <div><small>Large AI</small><b><span style="color:var(--red)">67%</span> → <span style="color:var(--teal)">100%</span></b></div>
-   <div><small>Small AI</small><b><span style="color:var(--red)">58%</span> → <span style="color:var(--teal)">100%</span></b></div>
+  <div class="chart">
+  <div class="grp"><span>Basic AI</span>
+   <p class="hl">Messy files</p><div class="hb"><div><i class="m" style="width:46%"></i></div><b>46%</b></div>
+   <p class="hl">After data cleaning</p><div class="hb"><div><i class="n" style="width:59%"></i></div><b>59%</b></div>
+   <p class="hl">After cleaning and AI setup</p><div class="hb"><div><i class="c" style="width:86%"></i></div><b>86%</b></div>
   </div>
-  <ul>
-   <li><b>Without our setup, AI guesses.</b> It does not know what “VIP” means in your business.</li>
-   <li><b>With our setup, AI knows.</b> It gave the same right answer in all 3 runs.</li>
-  </ul>
-  <p style="margin-top:20px"><a href="case-study-ai-setup"><b>See the full setup test</b></a></p>
+  <div class="grp"><span>Strong AI</span>
+   <p class="hl">Messy files</p><div class="hb"><div><i class="m" style="width:61%"></i></div><b>61%</b></div>
+   <p class="hl">After data cleaning</p><div class="hb"><div><i class="n" style="width:61%"></i></div><b>61%</b></div>
+   <p class="hl">After cleaning and AI setup</p><div class="hb"><div><i class="c" style="width:88%"></i></div><b>88%</b></div>
+  </div>
+  </div>
+  <details class="nums"><summary>Show all the numbers</summary>
+   <div class="tbl"><table>
+    <thead><tr><th>AI</th><th>Files</th><th class="num">Right</th><th class="num">Wrong</th><th class="num">“I do not know”</th></tr></thead>
+    <tbody>
+     <tr><td>Basic (Haiku 5.5)</td><td>Messy</td><td class="num">82</td><td class="num">40</td><td class="num">58</td></tr>
+     <tr><td>Basic (Haiku 5.5)</td><td>Clean</td><td class="num">106</td><td class="num">13</td><td class="num">61</td></tr>
+     <tr><td>Basic (Haiku 5.5)</td><td>Clean + setup</td><td class="num"><b>154</b></td><td class="num"><b>0</b></td><td class="num">26</td></tr>
+     <tr><td>Strong (Sonnet 5.6)</td><td>Messy</td><td class="num">110</td><td class="num">5</td><td class="num">65</td></tr>
+     <tr><td>Strong (Sonnet 5.6)</td><td>Clean</td><td class="num">110</td><td class="num">7</td><td class="num">63</td></tr>
+     <tr><td>Strong (Sonnet 5.6)</td><td>Clean + setup</td><td class="num"><b>159</b></td><td class="num"><b>0</b></td><td class="num">21</td></tr>
+    </tbody>
+   </table></div>
+   <p>Each row shows 180 answers: 60 questions, asked 3 times.</p>
+  </details>
  </div>
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>Test 2: our data cleaning</h2><p>We asked a strong AI the same 60 questions, before and after we cleaned our test files. There was no AI setup in this test.</p></div>
+ <div><h2>Wrong answers went to zero</h2></div>
  <div>
-  <div class="big one">
-   <div><small>Strong AI, right answers</small><b><span style="color:var(--red)">80%</span> → <span style="color:var(--teal)">98%</span></b></div>
+  <div class="big">
+   <div class="bad"><small>Basic AI, messy files</small><b>40 wrong</b></div>
+   <div class="ok"><small>Basic AI, cleaning and setup</small><b>0 wrong</b></div>
   </div>
   <ul>
-   <li><b>Messy data fools AI.</b> It counts the same customer two times.</li>
-   <li><b>Strong AI + clean data = answers you can trust.</b> It got 98% of the answers right.</li>
-   <li><b>Do not compare the two tests.</b> They used different questions.</li>
+   <li><b>We counted 180 answers.</b> We asked 60 questions, 3 times each.</li>
+   <li><b>When the AI did not know, it said so.</b></li>
   </ul>
+ </div>
+</div></section>
+
+<section class="cs"><div class="wrap">
+ <div><h2>What each step does</h2></div>
+ <div>
+  <ul>
+   <li><b>Cleaning</b> removes double entries. The basic AI then counts correctly.</li>
+   <li><b>Setup</b> teaches the AI your company words, such as “VIP” or “dead stock”.</li>
+   <li>The strong AI found the double entries itself. It still needed the setup.</li>
+  </ul>
+  <p style="margin-top:20px"><a href="case-study-ai-setup"><b>See what the setup did</b></a></p>
  </div>
 </div></section>
 
@@ -340,26 +371,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div><h2>Why duplicates fool AI</h2></div>
  <div>
   <ul>
-   <li>We put 39 customers in our test list two times.</li>
-   <li>We asked: “What is the total credit limit?”</li>
-   <li>AI counted the duplicates. Its total was RM158,000 too high.</li>
+   <li>Our messy test file had some customers in it two times.</li>
+   <li>We asked: “How many customers are in Johor?”</li>
+   <li>The basic AI counted the duplicates.</li>
   </ul>
   <div class="big">
-   <div class="bad"><small>AI with the messy test file</small><b>RM7,445,000</b></div>
-   <div class="ok"><small>AI with the clean test file</small><b>RM7,287,000</b></div>
+   <div class="bad"><small>Basic AI with the messy file</small><b>26</b></div>
+   <div class="ok"><small>Basic AI with the clean file</small><b>23</b></div>
   </div>
  </div>
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>Limits of the cleaning test</h2></div>
+ <div><h2>Good to know</h2></div>
  <div>
   <ul>
-   <li>We made the test files ourselves. Real files can be better or worse.</li>
-   <li>The test is small. It has only 60 questions.</li>
-   <li>We also tested a basic AI. That result is not reliable, so we do not show it.</li>
-   <li>Cleaning cannot add missing data. If a phone number is missing, it stays missing.</li>
-   <li>AI can still make mistakes. Check important answers.</li>
+   <li>We made the test companies, files and questions ourselves.</li>
+   <li>The setup explained the words in 21 of the 60 questions. All the setup gain is there.</li>
+   <li>If nobody explains a word, the AI says “I do not know”. It guessed right more often before.</li>
+   <li>We asked each question three times. We tested Claude only.</li>
+   <li>The setup was in files. We did not test our live system.</li>
+   <li>Your result will be different.</li>
   </ul>
  </div>
 </div></section>
