@@ -281,6 +281,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 details.nums{border:0;padding:0}details.nums summary{font:500 .95rem/1.3 var(--body);color:var(--teal);justify-content:flex-start}details.nums summary::after{content:none}details.nums .tbl{margin-top:12px}
 .m{background:var(--red)}.c{background:var(--teal)}
 @media (max-width:880px){.cs .wrap{grid-template-columns:1fr;gap:20px}.cs-hero{padding:40px 0 32px}.cs{padding:44px 0}.big{grid-template-columns:1fr}.big div+div{border-left:0;border-top:1px solid var(--grid)}}
+/* bar charts: one style on all test pages */
+.bgs{display:grid;gap:28px}
+.bg h3{font-size:1.1rem;font-weight:500;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--grid)}
+.cb{margin:0 0 14px}
+.cb p{margin:0 0 6px;color:var(--ink)}
+.cb div{display:flex;align-items:center;gap:12px;padding-right:72px;min-height:24px}
+.cb i{height:24px;border-radius:0 4px 4px 0;background:#6b7785}
+.cb.mid i{background:#58a99d}
+.cb.on i{background:var(--teal)}
+.cb b{font-weight:600;margin-right:-72px;white-space:nowrap;color:var(--ink)}
+.fine{font-size:.92rem;margin:14px 0 0}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.ans>div{border:1px solid var(--grid);border-radius:20px;padding:22px 24px}
+.ans small{display:block;font-size:.95rem;color:var(--ink-2)}
+.ans b{display:block;font:300 3rem/1.15 var(--display);letter-spacing:-.02em;margin:6px 0 10px}
+.ans p{margin:0}
+.ans strong{font-weight:600;color:var(--ink)}
+.ans svg{width:1.05em;height:1.05em;margin-right:6px;vertical-align:-.15em;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.no b{color:var(--red)}.no svg{stroke:var(--red)}
+.yes{border-color:var(--teal)!important}.yes b{color:var(--teal)}.yes svg{stroke:var(--teal)}
+@media (max-width:880px){.ans{grid-template-columns:1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -296,18 +317,20 @@ details.nums{border:0;padding:0}details.nums summary{font:500 .95rem/1.3 var(--b
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>Right answers</h2></div>
+ <div><h2>With our setup, more answers were right.</h2></div>
  <div>
-  <div class="chart">
-  <div class="grp"><span>Basic AI</span>
-   <p class="hl">Messy files</p><div class="hb"><div><i class="m" style="width:46%"></i></div><b>46%</b></div>
-   <p class="hl">After data cleaning</p><div class="hb"><div><i class="n" style="width:59%"></i></div><b>59%</b></div>
-   <p class="hl">After cleaning and AI setup</p><div class="hb"><div><i class="c" style="width:86%"></i></div><b>86%</b></div>
+  <div class="bgs">
+  <div class="bg">
+   <h3>Basic AI</h3>
+   <div class="cb"><p>Messy files</p><div><i style="width:46%"></i><b>46%</b></div></div>
+   <div class="cb mid"><p>After data cleaning</p><div><i style="width:59%"></i><b>59%</b></div></div>
+   <div class="cb on"><p>After cleaning and AI setup</p><div><i style="width:86%"></i><b>86%</b></div></div>
   </div>
-  <div class="grp"><span>Strong AI</span>
-   <p class="hl">Messy files</p><div class="hb"><div><i class="m" style="width:61%"></i></div><b>61%</b></div>
-   <p class="hl">After data cleaning</p><div class="hb"><div><i class="n" style="width:61%"></i></div><b>61%</b></div>
-   <p class="hl">After cleaning and AI setup</p><div class="hb"><div><i class="c" style="width:88%"></i></div><b>88%</b></div>
+  <div class="bg">
+   <h3>Strong AI</h3>
+   <div class="cb"><p>Messy files</p><div><i style="width:61%"></i><b>61%</b></div></div>
+   <div class="cb mid"><p>After data cleaning</p><div><i style="width:61%"></i><b>61%</b></div></div>
+   <div class="cb on"><p>After cleaning and AI setup</p><div><i style="width:88%"></i><b>88%</b></div></div>
   </div>
   </div>
   <details class="nums"><summary>Show all the numbers</summary>
@@ -328,13 +351,23 @@ details.nums{border:0;padding:0}details.nums summary{font:500 .95rem/1.3 var(--b
 </div></section>
 
 <section class="cs"><div class="wrap">
- <div><h2>Wrong answers went to zero</h2></div>
+ <div><h2>Wrong answers went to zero.</h2><p>Wrong answers in 180 answers. A shorter bar is better.</p></div>
  <div>
-  <div class="big">
-   <div class="bad"><small>Basic AI, messy files</small><b>40 wrong</b></div>
-   <div class="ok"><small>Basic AI, cleaning and setup</small><b>0 wrong</b></div>
+  <div class="bgs">
+  <div class="bg">
+   <h3>Basic AI</h3>
+   <div class="cb"><p>Messy files</p><div><i style="width:100.0%"></i><b>40</b></div></div>
+   <div class="cb mid"><p>After data cleaning</p><div><i style="width:32.5%"></i><b>13</b></div></div>
+   <div class="cb on"><p>After cleaning and AI setup</p><div><i style="width:0%"></i><b>0</b></div></div>
   </div>
-  <ul>
+  <div class="bg">
+   <h3>Strong AI</h3>
+   <div class="cb"><p>Messy files</p><div><i style="width:12.5%"></i><b>5</b></div></div>
+   <div class="cb mid"><p>After data cleaning</p><div><i style="width:17.5%"></i><b>7</b></div></div>
+   <div class="cb on"><p>After cleaning and AI setup</p><div><i style="width:0%"></i><b>0</b></div></div>
+  </div>
+  </div>
+  <ul style="margin-top:20px">
    <li><b>We counted 180 answers.</b> We asked 60 questions, 3 times each.</li>
    <li><b>When the AI did not know, it said so.</b></li>
   </ul>
@@ -357,9 +390,9 @@ details.nums{border:0;padding:0}details.nums summary{font:500 .95rem/1.3 var(--b
  <div><h2>Why duplicates fool AI</h2></div>
  <div>
   <h3>“How many customers are in Johor?”</h3>
-  <div class="big">
-   <div class="bad"><small>Messy file: the AI said</small><b>26</b><p class="v"><strong>❌ Wrong.</strong> It counted some customers two times.</p></div>
-   <div class="ok"><small>Clean file: the AI said</small><b>23</b><p class="v"><strong>✅ Right.</strong></p></div>
+  <div class="ans">
+   <div class="no"><small>Messy file: the AI said</small><b>26</b><p><strong><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Wrong.</strong> It counted some customers two times.</p></div>
+   <div class="yes"><small>Clean file: the AI said</small><b>23</b><p><strong><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Right.</strong></p></div>
   </div>
  </div>
 </div></section>
