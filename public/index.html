@@ -122,10 +122,7 @@ footer{padding:36px 0;font-size:.92rem;color:#97a3b3;background:var(--night);bor
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 
-/* one question to ask, with an example chat */
-.ask{padding:112px 0;scroll-margin-top:24px}
-.ask .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.ask ul{margin:28px 0 0;padding-left:1.2em;display:grid;gap:12px;font-size:1.2rem;color:var(--ink-2)}
+/* example chat */
 .chat{display:flex;flex-direction:column;gap:8px;border:1px solid var(--grid);border-radius:20px;padding:26px;box-shadow:0 30px 60px -40px rgba(23,34,46,.45)}
 .chat b{font-weight:500;font-size:.92rem}
 .chat b.u{align-self:flex-end}
@@ -162,18 +159,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .person{display:flex;gap:20px;align-items:center;scroll-margin-top:96px}
 .person .avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.35rem}
 
-/* test result */
-.proof{background:var(--ledger);padding:96px 0}
-.proof .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.proof p{color:var(--ink-2);margin:18px 0 0}
-.bars{display:grid;gap:26px;margin:0}
-.bar dt{font-weight:500}
-.bar dd{margin:6px 0 0;display:flex;align-items:center;gap:18px}
-.bar .track{flex:1;height:16px;border-radius:8px;background:#dbe2ea;overflow:hidden}
-.bar .fill{display:block;height:100%;border-radius:8px;background:var(--red)}
-.bar.good .fill{background:var(--grad)}
-.bar b{font:300 2.6rem/1 var(--display);letter-spacing:-.02em;min-width:3.4ch;text-align:right;color:var(--red)}
-.bar.good b{color:var(--teal)}
+/* test result, below the headline */
+.hero .proof{grid-column:1/-1;border-top:1px solid var(--grid);padding-top:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px 64px;align-items:center;scroll-margin-top:96px}
+.hero .proof h2{margin:0;font-size:1.9rem;font-weight:300}
+.proof .say p{color:var(--ink-2);margin:10px 0 0}
+.proof dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.proof dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.proof dd{margin:0;font:300 3.6rem/1 var(--display);letter-spacing:-.03em}
+.proof dt{margin-top:8px;font-size:.95rem;line-height:1.4;color:var(--ink-2)}
+.proof .bad dd{color:var(--red)}.proof .good dd{color:var(--teal)}
+.proof .eg{grid-column:1/-1;margin:0;max-width:none}
 
 @media (max-width:880px){
  .links{gap:16px}
@@ -182,18 +177,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .brand img{height:24px}
  .links .btn{padding:10px 14px;font-size:15px}
  .hero{padding:40px 0 56px}
- .ask .wrap,.proof .wrap,.faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
+ .faq .wrap,.contact .wrap,.form .two{grid-template-columns:minmax(0,1fr);gap:32px}
  .hero p.lead{margin:20px 0 16px}
  .chat{padding:20px}
- .do,.setup,.proof,.faq,.contact{padding:64px 0}
+ .do,.setup,.faq,.contact{padding:64px 0}
  .do .sub{font-size:1.15rem;margin:14px 0 28px}
  .two-things,.more{grid-template-columns:minmax(0,1fr);gap:20px}
  .two-things article{padding:24px 20px;gap:20px;scroll-margin-top:72px}
  .more{margin-top:28px;padding-top:24px}
  .ba table{font-size:.94rem}
  .setup{scroll-margin-top:56px}
- .ask{padding:64px 0;scroll-margin-top:0}
- .ask ul{font-size:1.1rem;margin-top:20px}
  .owners{padding:56px 0 64px}
  .owners .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
  .owners ul{display:none}
@@ -224,7 +217,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 }
 .hero h2{font-size:1.5rem;font-weight:400;line-height:1.25;margin-bottom:20px}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-@media (max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media (max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.hero .proof{order:1;grid-template-columns:minmax(0,1fr);padding-top:32px}.hero #ai-team{order:2}.hero .proof h2{font-size:1.6rem}.proof dl{gap:20px}.proof dd{font-size:3.2rem}}
 </style>
 </head>
 <body>
@@ -255,6 +248,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <b>Your AI</b><p>Here they are. Hand soap will also run out in 6 days. Shall I prepare an order?</p>
   </div>
   <p class="eg">How does it know? We clean your data, write down your rules and set a daily check. Example with a made-up shop.</p>
+ </div>
+ <div class="proof" id="proof">
+  <div class="say">
+   <h2>In our test, wrong answers went to zero.</h2>
+   <p>We asked a basic AI the same 60 questions, before and after our clean-up and setup.</p>
+  </div>
+  <dl>
+   <div class="bad"><dt>Right answers with messy data</dt><dd>46%</dd></div>
+   <div class="good"><dt>Right answers with clean data and our setup</dt><dd>86%</dd></div>
+  </dl>
+  <p class="eg">The other 14%: the AI said “I do not know”. We made up the companies and the questions. <a href="case-study">See our tests</a></p>
  </div>
 </div></section>
 
@@ -305,21 +309,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div><dt>We check and improve it every month</dt><dd><b>Monthly fee</b><span>Agreed before we start</span></dd></div>
  </dl>
  <div class="person" id="who"><span class="avatar" aria-hidden="true">JL</span><div><b>John Lim, Head of AI Data</b><span>John leads each clean-up and checks the results with you. We do not change your data without your approval.</span></div></div>
-</div></section>
-
-<section class="proof" id="proof" aria-labelledby="proof-h"><div class="wrap">
- <div>
-  <h2 id="proof-h">In our test, wrong answers went to zero.</h2>
-  <p>We asked a basic AI the same 60 questions, before and after our clean-up and setup.</p>
-  <p><a href="case-study">See our tests</a></p>
- </div>
- <div>
- <dl class="bars">
-  <div class="bar"><dt>Right answers with messy data</dt><dd><span class="track"><span class="fill" style="width:46%"></span></span><b>46%</b></dd></div>
-  <div class="bar good"><dt>Right answers with clean data and our setup</dt><dd><span class="track"><span class="fill" style="width:86%"></span></span><b>86%</b></dd></div>
- </dl>
- <p class="eg">The other 14%: the AI said “I do not know”. We made up the companies and the questions.</p>
- </div>
 </div></section>
 
 <section class="setup owners" id="video" aria-labelledby="video-h"><div class="wrap">
